@@ -19,11 +19,25 @@ import {
   ProductDetails,
 } from '../../shared/models/product.models';
 
+/**
+ * The shop keeps readable sort values in its URLs (e.g. ?sort=priceLowToHigh); the catalog API
+ * expects its own names for the price sorts. Unknown values pass through unchanged.
+ */
+const API_SORT_VALUES: Readonly<Record<string, string>> = {
+  priceLowToHigh: 'price-low-to-high',
+  priceHighToLow: 'price-high-to-low',
+};
+
+function toApiSort(sort: string): string {
+  return API_SORT_VALUES[sort] ?? sort;
+}
+
 @Injectable({
   providedIn: 'root',
 })
 export class ProductsService {
   private readonly guestCartStorageKey = 'rich_house_guest_cart';
+  private readonly sessionCartMetaStorageKey = 'rich_house_cart_meta';
   private readonly catalogCacheTtlMs = 60_000;
   private http = inject(HttpClient);
   private authService = inject(Auth);
@@ -163,7 +177,9 @@ export class ProductsService {
       return of(this.readGuestCart());
     }
 
-    return this.http.get<CartResponse>(`${apiConfig.cart}/GetCart`);
+    return this.http
+      .get<CartResponse>(`${apiConfig.cart}/GetCart`)
+      .pipe(map((cart) => this.applySessionCartMeta(cart)));
   }
 
   addToCart(cartItem: AddToCartRequest): Observable<{ message: string }> {
@@ -188,6 +204,7 @@ export class ProductsService {
           quantity: cartItem.quantity,
           size: normalizedSize,
           color: normalizedColor,
+          productSlug: cartItem.productSlug ?? null,
           totalItemPrice: unitPrice * cartItem.quantity,
         });
       }
@@ -202,7 +219,12 @@ export class ProductsService {
         quantity: cartItem.quantity,
         selectedSize: cartItem.selectedSize,
       })
-      .pipe(tap(() => this.updateCartCount()));
+      .pipe(
+        tap(() => {
+          this.rememberSessionCartMeta(cartItem);
+          this.updateCartCount();
+        }),
+      );
   }
 
   updateQuantity(
@@ -260,7 +282,8 @@ export class ProductsService {
 
     Object.entries(query).forEach(([key, value]) => {
       if (value !== undefined && value !== null && value !== '') {
-        params = params.set(key, String(value));
+        const apiValue = key === 'sort' ? toApiSort(String(value)) : String(value);
+        params = params.set(key, apiValue);
       }
     });
 
@@ -356,7 +379,57 @@ export class ProductsService {
       quantity,
       size: item?.size ?? '',
       color: item?.color ?? null,
+      productSlug: item?.productSlug ?? null,
       totalItemPrice: unitPrice * quantity,
     };
+  }
+
+  /**
+   * The signed-in cart API stores product, size and quantity only. To keep the chosen
+   * colour (and the product link) for the bag and the WhatsApp message, the storefront
+   * remembers them locally per product and size. No API contract change.
+   */
+  private rememberSessionCartMeta(cartItem: AddToCartRequest): void {
+    if (!cartItem.color && !cartItem.productSlug) {
+      return;
+    }
+
+    const meta = this.readSessionCartMeta();
+    meta[`${cartItem.productId}-${cartItem.selectedSize || ''}`] = {
+      color: cartItem.color ?? null,
+      productSlug: cartItem.productSlug ?? null,
+    };
+
+    try {
+      localStorage.setItem(this.sessionCartMetaStorageKey, JSON.stringify(meta));
+    } catch {
+      // Storage unavailable: the bag still works, only the colour label is lost.
+    }
+  }
+
+  private applySessionCartMeta(cart: CartResponse): CartResponse {
+    const meta = this.readSessionCartMeta();
+    if (!cart?.items?.length || Object.keys(meta).length === 0) {
+      return cart;
+    }
+
+    return {
+      ...cart,
+      items: cart.items.map((item) => {
+        const entry = meta[`${item.productId}-${item.size || ''}`];
+        return entry
+          ? { ...item, color: item.color ?? entry.color, productSlug: item.productSlug ?? entry.productSlug }
+          : item;
+      }),
+    };
+  }
+
+  private readSessionCartMeta(): Record<string, { color: string | null; productSlug: string | null }> {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(this.sessionCartMetaStorageKey) ?? '{}');
+      return parsed && typeof parsed === 'object' ? parsed : {};
+    } catch {
+      return {};
+    }
   }
 }

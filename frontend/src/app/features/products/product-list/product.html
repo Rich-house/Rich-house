@@ -1,161 +1,236 @@
-<section class="catalog-page rh-page-section">
-  <div class="rh-container rh-container--wide">
-    <div class="catalog-page__hero rh-surface-card">
-      <div class="catalog-page__hero-copy">
-        <span class="rh-eyebrow">{{ mode === 'offers' ? 'Offers' : 'Shop' }}</span>
-        <h1>{{ heading }}</h1>
-        <p>{{ subheading }}</p>
-      </div>
+<section class="plp">
+  <header class="plp__head rh-wrap">
+    <nav class="crumbs" [attr.aria-label]="'common.breadcrumb' | t">
+      <ol>
+        <li><a routerLink="/">{{ 'nav.home' | t }}</a></li>
+        @if (mode === 'offers') {
+          <li aria-current="page">{{ 'nav.offers' | t }}</li>
+        } @else if (selectedCategory) {
+          <li><a routerLink="/shop">{{ 'nav.shop' | t }}</a></li>
+          <li aria-current="page">{{ selectedCategory.name | categoryName }}</li>
+        } @else {
+          <li aria-current="page">{{ 'nav.shop' | t }}</li>
+        }
+      </ol>
+    </nav>
+    <h1 class="plp__title">{{ heading }}</h1>
+    <p class="plp__intro">{{ subheading }}</p>
+  </header>
 
-      <div class="catalog-page__hero-meta">
-        <div>
-          <span>Results</span>
-          <strong>{{ meta.totalItems }}</strong>
-        </div>
-        <div>
-          <span>Page</span>
-          <strong>{{ meta.page }} / {{ meta.totalPages || 1 }}</strong>
-        </div>
+  @if (mode === 'shop' && categoryLinks.length) {
+    <nav class="pills rh-wrap" [attr.aria-label]="'shop.category' | t">
+      <ul class="pills__list">
+        <li>
+          <a class="pill" [class.is-active]="!categorySlug" routerLink="/shop" [queryParams]="filters.search ? { search: filters.search } : {}" [attr.aria-current]="!categorySlug ? 'page' : null">
+            {{ 'shop.all' | t }}
+          </a>
+        </li>
+        @for (category of categoryLinks; track category.id) {
+          <li>
+            <a
+              class="pill"
+              [class.is-active]="categorySlug === category.slug"
+              [routerLink]="['/shop', category.slug]"
+              [attr.aria-current]="categorySlug === category.slug ? 'page' : null">
+              {{ category.name | categoryName }}
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+  }
+
+  <div class="plp__toolbar rh-wrap">
+    <button class="plp__filter-btn" type="button" (click)="openFilters()" aria-controls="plp-filters" [attr.aria-expanded]="mobileFiltersOpen">
+      <app-icon name="menu" />
+      {{ 'shop.filterButton' | t }}
+      @if (filterCount) {
+        <span class="plp__filter-count">{{ filterCount }}</span>
+      }
+    </button>
+    <p class="plp__count" aria-live="polite">
+      @if (!loading && !errorMessage) {
+        {{ resultLabel }}
+      }
+    </p>
+    <div class="plp__sort">
+      <label for="plp-sort">{{ 'shop.sort' | t }}</label>
+      <div class="select">
+        <select id="plp-sort" [(ngModel)]="filters.sort" (ngModelChange)="applyFilters()">
+          @for (option of sortOptions; track option.value) {
+            <option [value]="option.value">{{ option.label | t }}</option>
+          }
+        </select>
+        <app-icon class="select__chev" name="chevron-down" />
       </div>
     </div>
+  </div>
 
-    <div class="catalog-page__category-strip" *ngIf="mode === 'shop' && categoryLinks.length > 0">
-      <button class="rh-chip" type="button" [class.rh-chip--active]="!categorySlug" (click)="changeCategory(null)">
-        All Categories
-      </button>
-
-      <button
-        class="rh-chip"
-        type="button"
-        *ngFor="let category of categoryLinks; trackBy: trackById"
-        [class.rh-chip--active]="category.slug === categorySlug"
-        (click)="changeCategory(category.slug)">
-        {{ category.name }}
-      </button>
-    </div>
-
-    <div class="catalog-page__toolbar">
-      <div class="catalog-page__toolbar-copy">
-        <strong>{{ meta.totalItems }} products</strong>
-        <span *ngIf="activeChips.length === 0">Browse the currently visible Rich House catalog.</span>
-      </div>
-
-      <div class="catalog-page__toolbar-actions">
-        <div class="catalog-page__sort">
-          <label class="rh-visually-hidden" for="catalog-sort">Sort products</label>
-          <select id="catalog-sort" class="rh-select" [(ngModel)]="filters.sort" (change)="applyFilters()">
-            <option *ngFor="let option of sortOptions" [value]="option.value">{{ option.label }}</option>
-          </select>
-        </div>
-
-        <button class="rh-button rh-button--secondary catalog-page__filter-toggle" type="button" (click)="toggleMobileFilters()">
-          <i class="bi bi-sliders2"></i>
-          Filters
+  <div class="plp__body rh-wrap">
+    <div class="plp__backdrop" [class.is-open]="mobileFiltersOpen" (click)="closeFilters()" aria-hidden="true"></div>
+    <aside
+      class="filters"
+      id="plp-filters"
+      [class.is-open]="mobileFiltersOpen"
+      [attr.aria-label]="'shop.filters' | t">
+      <div class="filters__head">
+        <h2 class="filters__title">{{ 'shop.filters' | t }}</h2>
+        <button class="filters__close" type="button" [attr.aria-label]="'common.close' | t" (click)="closeFilters()">
+          <app-icon name="close" />
         </button>
       </div>
-    </div>
 
-    <div class="catalog-page__chips" *ngIf="activeChips.length > 0">
-      <span class="rh-chip rh-chip--active" *ngFor="let chip of activeChips">{{ chip }}</span>
-      <button class="catalog-page__clear-link" type="button" (click)="clearFilters()">Clear filters</button>
-    </div>
-
-    <div class="catalog-page__layout">
-      <div class="catalog-page__backdrop" *ngIf="mobileFiltersOpen" (click)="toggleMobileFilters()"></div>
-
-      <aside class="catalog-page__filters rh-surface-card" [class.is-open]="mobileFiltersOpen" aria-label="Catalog filters">
-        <div class="catalog-page__filters-header">
-          <h2>Filters</h2>
-          <button class="catalog-page__filters-close" type="button" (click)="toggleMobileFilters()" aria-label="Close filters">
-            <i class="bi bi-x-lg"></i>
-          </button>
-        </div>
-
-        <div class="catalog-page__filter-group">
-          <label for="catalog-search">Search</label>
-          <input
-            id="catalog-search"
-            class="rh-input"
-            type="search"
-            [(ngModel)]="filters.search"
-            placeholder="Search the collection" />
-        </div>
-
-        <div class="catalog-page__filter-group">
-          <label for="catalog-size">Size</label>
-          <select id="catalog-size" class="rh-select" [(ngModel)]="filters.size">
-            <option value="">All sizes</option>
-            <option *ngFor="let size of sizeOptions" [value]="size">{{ size }}</option>
-          </select>
-        </div>
-
-        <div class="catalog-page__filter-group">
-          <label>Price Range</label>
-          <div class="catalog-page__price-range">
-            <input class="rh-input" type="number" [(ngModel)]="filters.minPrice" placeholder="Min EGP" min="0" />
-            <input class="rh-input" type="number" [(ngModel)]="filters.maxPrice" placeholder="Max EGP" min="0" />
+      <form class="filters__form" (ngSubmit)="applyFilters()">
+        <div class="filters__group">
+          <label class="rh-label" for="plp-search">{{ 'shop.searchLabel' | t }}</label>
+          <div class="filters__search">
+            <input
+              id="plp-search"
+              class="rh-control"
+              type="search"
+              name="search"
+              [(ngModel)]="filters.search"
+              [placeholder]="'header.searchPlaceholder' | t" />
+            <button class="filters__search-btn" type="submit" [attr.aria-label]="'header.searchSubmit' | t">
+              <app-icon name="search" />
+            </button>
           </div>
         </div>
 
-        <label class="catalog-page__check">
-          <input type="checkbox" [(ngModel)]="filters.inStock" />
-          <span>In stock only</span>
-        </label>
+        <fieldset class="filters__group">
+          <legend class="rh-label">{{ 'shop.size' | t }}</legend>
+          <div class="sizes">
+            @for (size of sizeOptions; track size) {
+              <button
+                type="button"
+                class="size"
+                [class.is-active]="filters.size === size"
+                [attr.aria-pressed]="filters.size === size"
+                (click)="toggleSize(size)">
+                {{ size }}
+              </button>
+            }
+          </div>
+        </fieldset>
 
-        <label class="catalog-page__check" *ngIf="mode !== 'offers'">
-          <input type="checkbox" [(ngModel)]="filters.onOffer" />
-          <span>Offers only</span>
-        </label>
+        <fieldset class="filters__group">
+          <legend class="rh-label">{{ 'shop.price' | t }}</legend>
+          <div class="filters__price">
+            <label class="rh-sr-only" for="plp-min">{{ 'shop.min' | t }}</label>
+            <input id="plp-min" class="rh-control" type="number" inputmode="numeric" min="0" name="minPrice" [(ngModel)]="filters.minPrice" [placeholder]="'shop.min' | t" />
+            <span aria-hidden="true">–</span>
+            <label class="rh-sr-only" for="plp-max">{{ 'shop.max' | t }}</label>
+            <input id="plp-max" class="rh-control" type="number" inputmode="numeric" min="0" name="maxPrice" [(ngModel)]="filters.maxPrice" [placeholder]="'shop.max' | t" />
+          </div>
+        </fieldset>
 
-        <div class="catalog-page__filter-actions">
-          <button class="rh-button rh-button--primary" type="button" (click)="applyFilters()">Apply filters</button>
-          <button class="rh-button rh-button--secondary" type="button" (click)="clearFilters()">Reset</button>
+        <fieldset class="filters__group">
+          <legend class="rh-label">{{ 'shop.availability' | t }}</legend>
+          <label class="check">
+            <input type="checkbox" name="inStock" [(ngModel)]="filters.inStock" (ngModelChange)="applyFilters()" />
+            <span class="check__box" aria-hidden="true"><app-icon name="check" /></span>
+            {{ 'shop.inStock' | t }}
+          </label>
+          @if (mode !== 'offers') {
+            <label class="check">
+              <input type="checkbox" name="onOffer" [(ngModel)]="filters.onOffer" (ngModelChange)="applyFilters()" />
+              <span class="check__box" aria-hidden="true"><app-icon name="check" /></span>
+              {{ 'shop.onOffer' | t }}
+            </label>
+          }
+        </fieldset>
+
+        <div class="filters__actions">
+          <button class="rh-btn rh-btn--block" type="submit" (click)="closeFilters()">{{ 'shop.apply' | t }}</button>
+          @if (filterCount) {
+            <button class="rh-textlink" type="button" (click)="clearFilters()">{{ 'shop.clear' | t }}</button>
+          }
         </div>
-      </aside>
+      </form>
+    </aside>
 
-      <div class="catalog-page__content">
-        <div class="catalog-page__results" *ngIf="loading">
-          <div class="catalog-page__skeleton rh-skeleton" *ngFor="let item of [1, 2, 3, 4, 5, 6]"></div>
+    <div class="plp__results">
+      @if (chips.length) {
+        <ul class="chips" [attr.aria-label]="'shop.activeFilters' | t">
+          @for (chip of chips; track chip.id) {
+            <li>
+              <button class="chip" type="button" [attr.aria-label]="'shop.removeFilter' | t: { name: chip.label }" (click)="removeChip(chip.id)">
+                {{ chip.label }}
+                <app-icon name="close" />
+              </button>
+            </li>
+          }
+          <li><button class="rh-textlink" type="button" (click)="clearFilters()">{{ 'shop.clear' | t }}</button></li>
+        </ul>
+      }
+
+      @if (loading) {
+        <div class="rh-product-grid" aria-busy="true">
+          <p class="rh-sr-only" role="status">{{ 'common.loading' | t }}</p>
+          @for (item of skeletonItems; track item) {
+            <div class="skeleton" aria-hidden="true">
+              <div class="skeleton__media rh-shimmer"></div>
+              <div class="skeleton__line rh-shimmer"></div>
+              <div class="skeleton__line skeleton__line--short rh-shimmer"></div>
+            </div>
+          }
+        </div>
+      } @else if (errorMessage) {
+        <div class="rh-state" role="alert">
+          <span class="rh-state__mark" aria-hidden="true"><app-icon name="hanger" /></span>
+          <h2>{{ 'shop.errorTitle' | t }}</h2>
+          <p>{{ 'shop.errorCopy' | t }}</p>
+          <div class="rh-state__actions">
+            <button class="rh-btn" type="button" (click)="retry()">{{ 'common.retry' | t }}</button>
+          </div>
+        </div>
+      } @else if (!products.length) {
+        <div class="rh-state">
+          <span class="rh-state__mark" aria-hidden="true"><app-icon name="search" /></span>
+          <h2>{{ (mode === 'offers' && !filterCount ? 'shop.offersEmptyTitle' : 'shop.emptyTitle') | t }}</h2>
+          <p>{{ (mode === 'offers' && !filterCount ? 'shop.offersEmptyCopy' : 'shop.emptyCopy') | t }}</p>
+          <div class="rh-state__actions">
+            @if (filterCount) {
+              <button class="rh-btn" type="button" (click)="clearFilters()">{{ 'shop.clear' | t }}</button>
+            }
+            <a class="rh-btn rh-btn--outline" routerLink="/shop">{{ 'common.browse' | t }}</a>
+          </div>
+        </div>
+      } @else {
+        <div class="rh-product-grid">
+          @for (product of products; track product.id; let index = $index) {
+            <app-product-card [product]="product" [priority]="index < 2" />
+          }
         </div>
 
-        <div class="rh-error-state" *ngIf="!loading && errorMessage">
-          <h2>Catalog unavailable</h2>
-          <p>{{ errorMessage }}</p>
-          <button class="rh-button rh-button--primary" type="button" (click)="retry()">Try again</button>
-        </div>
-
-        <div class="catalog-page__results" *ngIf="!loading && !errorMessage && products.length > 0">
-          <app-product-card
-            *ngFor="let product of products; trackBy: trackById; let index = index"
-            [product]="product"
-            [priority]="index < 2"></app-product-card>
-        </div>
-
-        <div class="rh-empty-state" *ngIf="!loading && !errorMessage && products.length === 0">
-          <h2>No products matched these filters.</h2>
-          <p>Try broadening your search, clearing the price range, or viewing the full collection.</p>
-          <button class="rh-button rh-button--primary" type="button" (click)="clearFilters()">Show all products</button>
-        </div>
-
-        <nav class="catalog-page__pagination" *ngIf="!loading && !errorMessage && showPagination" aria-label="Pagination">
-          <button class="rh-button rh-button--secondary" type="button" [disabled]="!meta.hasPreviousPage" (click)="goToPage(meta.page - 1)">
-            Previous
-          </button>
-
-          <button
-            class="catalog-page__page-button"
-            type="button"
-            *ngFor="let page of pageNumbers"
-            [class.is-active]="page === meta.page"
-            (click)="goToPage(page)">
-            {{ page }}
-          </button>
-
-          <button class="rh-button rh-button--secondary" type="button" [disabled]="!meta.hasNextPage" (click)="goToPage(meta.page + 1)">
-            Next
-          </button>
-        </nav>
-      </div>
+        @if (showPagination) {
+          <nav class="pager" [attr.aria-label]="'shop.pagination' | t">
+            <button class="pager__step" type="button" [disabled]="!meta.hasPreviousPage" (click)="goToPage(meta.page - 1)">
+              <app-icon class="rh-flip-rtl" name="chevron-left" />
+              {{ 'shop.prev' | t }}
+            </button>
+            <ul class="pager__pages">
+              @for (page of pageNumbers; track page) {
+                <li>
+                  <button
+                    class="pager__page"
+                    type="button"
+                    [class.is-active]="page === meta.page"
+                    [attr.aria-current]="page === meta.page ? 'page' : null"
+                    [attr.aria-label]="'shop.pageN' | t: { page: page }"
+                    (click)="goToPage(page)">
+                    {{ page }}
+                  </button>
+                </li>
+              }
+            </ul>
+            <button class="pager__step" type="button" [disabled]="!meta.hasNextPage" (click)="goToPage(meta.page + 1)">
+              {{ 'shop.next' | t }}
+              <app-icon class="rh-flip-rtl" name="chevron-right" />
+            </button>
+          </nav>
+        }
+      }
     </div>
   </div>
 </section>

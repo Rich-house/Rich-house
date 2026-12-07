@@ -1,103 +1,103 @@
-.rh-whatsapp-button {
+:host {
+  display: contents;
+}
+
+.rh-wa {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.7rem;
-  min-height: 3.35rem;
-  padding: 0.9rem 1.25rem;
-  border: 1px solid rgba(31, 87, 57, 0.18);
-  border-radius: 999px;
-  background:
-    radial-gradient(circle at top, rgba(255, 255, 255, 0.22), transparent 38%),
-    linear-gradient(135deg, #1f6a46 0%, #25d366 100%);
-  color: #f9f8f3;
-  font-size: 0.95rem;
-  font-weight: 700;
-  letter-spacing: 0.01em;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0.85rem 1.5rem;
+  border: 1px solid #1f5f45;
+  background: #1f5f45;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
   text-decoration: none;
-  box-shadow: 0 18px 45px rgba(16, 58, 39, 0.18);
+  text-transform: uppercase;
   transition:
-    transform 180ms ease,
-    box-shadow 180ms ease,
-    filter 180ms ease,
-    background-color 180ms ease,
-    border-color 180ms ease,
-    color 180ms ease;
+    background-color 220ms ease,
+    transform 220ms ease,
+    box-shadow 220ms ease;
 }
 
-.rh-whatsapp-button:hover,
-.rh-whatsapp-button:focus-visible {
-  color: #f9f8f3;
-  transform: translateY(-1px);
-  filter: saturate(1.04);
-  box-shadow: 0 22px 50px rgba(16, 58, 39, 0.22);
+:host-context(.rh-lang-ar) .rh-wa {
+  font-size: 0.875rem;
+  letter-spacing: 0;
 }
 
-.rh-whatsapp-button i {
-  font-size: 1.25rem;
+.rh-wa:hover {
+  background: #174d38;
 }
 
-.rh-whatsapp-button--subtle {
-  border-color: rgba(31, 106, 70, 0.16);
-  background: rgba(37, 211, 102, 0.1);
-  color: #1f6a46;
-  box-shadow: none;
-}
-
-.rh-whatsapp-button--subtle:hover,
-.rh-whatsapp-button--subtle:focus-visible {
-  color: #184f35;
-  box-shadow: none;
-}
-
-.rh-whatsapp-button--compact {
-  min-height: 2.55rem;
-  padding: 0.58rem 0.88rem;
-  gap: 0.55rem;
-  font-size: 0.78rem;
-  box-shadow: none;
-}
-
-.rh-whatsapp-button--compact i {
-  font-size: 1.05rem;
-}
-
-.rh-whatsapp-button--block {
+.rh-wa--block {
   width: 100%;
 }
 
-.rh-whatsapp-button--floating {
+.rh-wa--floating {
   position: fixed;
-  right: calc(1rem + env(safe-area-inset-right, 0px));
-  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
-  z-index: 1040;
-  min-height: 2.5rem;
-  padding: 0.52rem 0.82rem;
-  gap: 0.45rem;
-  border-color: rgba(21, 95, 60, 0.1);
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(16px);
-  color: #155f3c;
-  font-size: 0.78rem;
-  font-weight: 600;
-  box-shadow: 0 10px 22px rgba(18, 18, 18, 0.08);
+  inset-inline-end: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 900;
+  min-height: 3rem;
+  padding: 0 1.1rem;
+  border-color: rgba(27, 26, 24, 0.12);
+  border-radius: 999px;
+  background: #fbfaf7;
+  color: #1b1a18;
+  box-shadow: 0 10px 30px rgba(27, 26, 24, 0.14);
+  animation: rh-wa-in 480ms cubic-bezier(0.22, 0.61, 0.36, 1) 600ms both;
 }
 
-.rh-whatsapp-button--floating i {
-  font-size: 1rem;
+.rh-wa--floating app-icon {
+  color: #1f5f45;
 }
 
-@media (max-width: 48rem) {
-  .rh-whatsapp-button--floating {
-    right: calc(0.8rem + env(safe-area-inset-right, 0px));
-    bottom: calc(0.8rem + env(safe-area-inset-bottom, 0px));
-    min-width: 2.9rem;
-    min-height: 2.9rem;
+.rh-wa--floating:hover {
+  background: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(27, 26, 24, 0.18);
+}
+
+.rh-wa--floating:focus-visible {
+  outline: 2px solid #1b1a18;
+  outline-offset: 3px;
+}
+
+@media (max-width: 47.99rem) {
+  .rh-wa--floating {
+    width: 3.25rem;
+    height: 3.25rem;
     padding: 0;
-    border-radius: 50%;
   }
 
-  .rh-whatsapp-button--floating span {
-    display: none;
+  .rh-wa--floating .rh-wa__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+}
+
+@keyframes rh-wa-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rh-wa,
+  .rh-wa--floating {
+    animation: none;
+    transition: none;
   }
 }

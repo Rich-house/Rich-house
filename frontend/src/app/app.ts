@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, DestroyRef, computed, inject } from '@angular/core';
+import { Component, DestroyRef, computed, effect, inject } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRouteSnapshot, NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, map, startWith } from 'rxjs';
@@ -8,6 +8,8 @@ import { Header } from './shared/components/header/header';
 import { RouteSeoConfig, SeoService } from './core/services/seo.service';
 import { WhatsAppButtonComponent } from './shared/components/whatsapp-button/whatsapp-button';
 import { ProductsService } from './core/services/product';
+import { I18nService } from './core/i18n/i18n.service';
+import { TranslatePipe } from './core/i18n/translate.pipe';
 import {
   resolveCatalogResponsiveThumbnailUrl,
   resolveCatalogThumbnailUrl,
@@ -17,7 +19,7 @@ import {
 
 @Component({
   selector: 'app-root',
-  imports: [CommonModule, RouterOutlet, Header, Footer, WhatsAppButtonComponent],
+  imports: [CommonModule, RouterOutlet, Header, Footer, WhatsAppButtonComponent, TranslatePipe],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
@@ -26,6 +28,7 @@ export class App {
   private readonly router = inject(Router);
   private readonly seoService = inject(SeoService);
   private readonly productsService = inject(ProductsService);
+  private readonly i18n = inject(I18nService);
 
   private readonly currentUrl = toSignal(
     this.router.events.pipe(
@@ -46,6 +49,8 @@ export class App {
   );
 
   constructor() {
+    // Admin and auth screens are never translated: keep them English / LTR.
+    effect(() => this.i18n.setStorefrontActive(this.showCustomerChrome()));
     this.warmInitialStorefrontData();
 
     this.router.events
@@ -57,6 +62,11 @@ export class App {
       .subscribe(() => {
         this.applyRouteSeo();
       });
+  }
+
+  skipToContent(event: Event): void {
+    event.preventDefault();
+    document.getElementById('main-content')?.focus();
   }
 
   private warmInitialStorefrontData(): void {

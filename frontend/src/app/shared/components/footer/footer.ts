@@ -1,55 +1,72 @@
-import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, inject } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { ProductsService } from '../../../core/services/product';
+import { catchError, map, of } from 'rxjs';
 import {
-  footerInformationLinks,
-  primaryNavigationLinks,
+  buildMailtoUrl,
+  buildWhatsAppUrl,
   publicSiteSettings,
-  richHouseBrand,
-  richHouseStoreLocations,
 } from '../../../core/config/site-settings.config';
-import { CategoryItem } from '../../models/category.models';
+import { I18nService } from '../../../core/i18n/i18n.service';
+import { CategoryNamePipe, TranslatePipe } from '../../../core/i18n/translate.pipe';
+import { ProductsService } from '../../../core/services/product';
+import { IconComponent } from '../icon/icon';
+import { LogoComponent } from '../logo/logo';
+import { sortCategoriesByBrandPriority } from '../../../core/utils/category-priority';
+
+type FooterSection = 'company' | 'collections' | 'contact';
 
 @Component({
   selector: 'app-footer',
-  imports: [CommonModule, RouterLink],
+  imports: [RouterLink, TranslatePipe, CategoryNamePipe, IconComponent, LogoComponent],
   templateUrl: './footer.html',
   styleUrl: './footer.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Footer {
-  private readonly destroyRef = inject(DestroyRef);
-  private readonly productService = inject(ProductsService);
-  private readonly cdr = inject(ChangeDetectorRef);
+  readonly i18n = inject(I18nService);
+  readonly year = new Date().getFullYear();
+  readonly settings = publicSiteSettings;
+  readonly mailto = buildMailtoUrl();
+  readonly categories = toSignal(
+    inject(ProductsService)
+      .getCategories()
+      .pipe(
+        map((categories) =>
+          sortCategoriesByBrandPriority(categories.filter((category) => !!category.slug)),
+        ),
+        catchError(() => of([])),
+      ),
+    { initialValue: [] },
+  );
 
-  readonly brand = richHouseBrand;
-  readonly navigationLinks = primaryNavigationLinks;
-  readonly informationLinks = footerInformationLinks.filter((link) => link.route !== '/about');
-  readonly currentYear = new Date().getFullYear();
-  readonly publicSiteSettings = publicSiteSettings;
-  readonly storeLocations = richHouseStoreLocations;
-
-  categories: CategoryItem[] = [];
+  /** Below 48rem the three link groups collapse into accordions; above it they are plain columns. */
+  readonly compact = signal(false);
+  private readonly openSections = signal<ReadonlySet<FooterSection>>(new Set());
 
   constructor() {
-    this.productService
-      .getCategories()
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe({
-        next: (categories) => {
-          this.categories = categories.slice(0, 4);
-          this.cdr.markForCheck();
-        },
-        error: () => {
-          this.categories = [];
-          this.cdr.markForCheck();
-        },
-      });
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const query = window.matchMedia('(max-width: 47.99rem)');
+    const sync = () => this.compact.set(query.matches);
+    sync();
+    query.addEventListener('change', sync);
+    inject(DestroyRef).onDestroy(() => query.removeEventListener('change', sync));
   }
 
-  trackByCategoryId(_index: number, category: CategoryItem): number {
-    return category.id;
+  isOpen(section: FooterSection): boolean {
+    return this.openSections().has(section);
+  }
+
+  toggle(section: FooterSection): void {
+    this.openSections.update((current) => {
+      const next = new Set(current);
+      if (next.has(section)) next.delete(section);
+      else next.add(section);
+      return next;
+    });
+  }
+
+  get whatsAppUrl(): string | null {
+    return buildWhatsAppUrl(this.settings.WhatsAppNumber, this.i18n.t('wa.inquiry'));
   }
 }

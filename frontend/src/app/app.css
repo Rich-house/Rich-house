@@ -6,8 +6,16 @@
     linear-gradient(180deg, var(--rh-color-ivory-50) 0%, #f2ebe3 100%);
 }
 
+.app-shell.rh-store {
+  background: var(--rh-ivory);
+}
+
 .site-main {
   min-height: 100vh;
+}
+
+.site-main:focus {
+  outline: none;
 }
 
 .site-main--standalone {

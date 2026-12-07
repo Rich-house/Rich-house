@@ -1,14 +1,12 @@
-import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { richHouseBrand } from '../../core/config/site-settings.config';
+import { TranslatePipe } from '../../core/i18n/translate.pipe';
 
 @Component({
   selector: 'app-not-found',
-  imports: [CommonModule, RouterLink],
+  imports: [RouterLink, TranslatePipe],
   templateUrl: './not-found.html',
   styleUrl: './not-found.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class NotFound {
-  readonly brand = richHouseBrand;
-}
+export class NotFound {}

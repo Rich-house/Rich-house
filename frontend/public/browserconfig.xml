@@ -2,8 +2,8 @@
 <browserconfig>
   <msapplication>
     <tile>
-      <square150x150logo src="/assets/brand/rich-house-icon-192.png" />
-      <TileColor>#171614</TileColor>
+      <square150x150logo src="/assets/brand/rh-icon-192.png" />
+      <TileColor>#1B1A18</TileColor>
     </tile>
   </msapplication>
 </browserconfig>

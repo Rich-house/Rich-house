@@ -549,3 +549,680 @@ main {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ==========================================================================
+   RICH HOUSE storefront design system (2026 redesign)
+   Scoped to `.rh-store` (the public shell) so the admin dashboard keeps its
+   established look. Tokens re-map the shared `--rh-*` variables inside the
+   storefront and add editorial tokens used by the redesigned pages.
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Bodoni Moda';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('/assets/fonts/bodoni-moda-latin-normal-400-600.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Bodoni Moda';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/assets/fonts/bodoni-moda-latin-italic-400.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 300 600;
+  font-display: swap;
+  src: url('/assets/fonts/inter-latin-normal-300-600.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/assets/fonts/ibm-plex-sans-arabic-arabic-normal-400.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/assets/fonts/ibm-plex-sans-arabic-arabic-normal-500.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/assets/fonts/ibm-plex-sans-arabic-arabic-normal-600.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+.rh-store {
+  /* Palette */
+  --rh-ink: #1b1a18;
+  --rh-ink-soft: #2a2825;
+  --rh-ivory: #f6f3ee;
+  --rh-paper: #fbfaf7;
+  --rh-sand: #ede8e0;
+  --rh-line: #e4dfd7;
+  --rh-line-strong: #cfc8bd;
+  --rh-stone: #8a847b;
+  --rh-taupe: #b5a999;
+  --rh-muted: #5f5a53;
+  --rh-accent: #6b4f3a;
+  --rh-sale: #8e3b2f;
+  --rh-ok: #3f5e4a;
+  --rh-whatsapp: #1f5f45;
+
+  /* Typography */
+  --rh-font-display: 'Bodoni Moda', 'IBM Plex Sans Arabic', 'Didot', 'Bodoni 72', 'Times New Roman', serif;
+  --rh-font-body: 'Inter', 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --rh-text-2xs: 0.6875rem;
+  --rh-text-xs: 0.75rem;
+  --rh-text-sm: 0.875rem;
+  --rh-text-md: 1rem;
+  --rh-text-lg: 1.125rem;
+  --rh-display-sm: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  --rh-display-md: clamp(2rem, 1.55rem + 1.9vw, 3rem);
+  --rh-display-lg: clamp(2.5rem, 1.8rem + 3vw, 4.5rem);
+  --rh-display-xl: clamp(2.75rem, 1.7rem + 4.6vw, 6rem);
+  --rh-tracking-caps: 0.16em;
+
+  /* Layout */
+  --rh-gutter: clamp(1rem, 0.55rem + 2.2vw, 3rem);
+  --rh-max: 90rem;
+  --rh-section: clamp(3.5rem, 2.4rem + 5vw, 7.5rem);
+  --rh-header-h: 4rem;
+  --rh-announce-h: 2rem;
+  --rh-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --rh-dur: 220ms;
+  --rh-dur-slow: 520ms;
+
+  /* Re-map shared tokens inside the storefront */
+  --rh-color-text: var(--rh-ink);
+  --rh-color-text-muted: var(--rh-muted);
+  --rh-color-border: var(--rh-line);
+  --rh-color-border-strong: var(--rh-line-strong);
+  --rh-color-surface: var(--rh-paper);
+  --rh-color-surface-soft: var(--rh-ivory);
+  --rh-color-danger: var(--rh-sale);
+  --rh-color-success: var(--rh-ok);
+  --rh-font-sans: var(--rh-font-body);
+  --rh-font-serif: var(--rh-font-display);
+  --rh-font-price: var(--rh-font-body);
+  --rh-radius-xs: 0;
+  --rh-radius-sm: 0;
+  --rh-radius-md: 0;
+  --rh-radius-lg: 0;
+  --rh-radius-xl: 0;
+  --rh-control-radius: 0;
+  --rh-card-radius: 0;
+  --rh-shadow-sm: none;
+  --rh-shadow-md: 0 18px 40px rgba(27, 26, 24, 0.08);
+
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--rh-ivory);
+  color: var(--rh-ink);
+  font-family: var(--rh-font-body);
+  font-size: var(--rh-text-md);
+  font-weight: 400;
+  line-height: 1.6;
+  font-feature-settings: 'kern', 'liga', 'calt';
+}
+
+@media (min-width: 64rem) {
+  .rh-store {
+    --rh-header-h: 5rem;
+  }
+}
+
+.rh-lang-ar .rh-store {
+  --rh-font-display: 'IBM Plex Sans Arabic', 'Bodoni Moda', serif;
+  --rh-font-body: 'IBM Plex Sans Arabic', 'Inter', system-ui, sans-serif;
+  --rh-tracking-caps: 0;
+  line-height: 1.75;
+}
+
+.rh-store .site-main {
+  flex: 1 0 auto;
+}
+
+.rh-store h1,
+.rh-store h2,
+.rh-store h3,
+.rh-store h4 {
+  font-family: var(--rh-font-display);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.08;
+  color: var(--rh-ink);
+}
+
+.rh-lang-ar .rh-store h1,
+.rh-lang-ar .rh-store h2,
+.rh-lang-ar .rh-store h3,
+.rh-lang-ar .rh-store h4 {
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+
+.rh-store a {
+  text-decoration: none;
+}
+
+.rh-store ::selection {
+  background: var(--rh-ink);
+  color: var(--rh-ivory);
+}
+
+.rh-store :focus-visible {
+  outline: 2px solid var(--rh-ink);
+  outline-offset: 3px;
+}
+
+.rh-store .rh-on-dark :focus-visible,
+.rh-store .rh-on-dark:focus-visible {
+  outline-color: var(--rh-ivory);
+}
+
+/* Layout primitives */
+.rh-wrap {
+  width: 100%;
+  max-width: var(--rh-max);
+  margin-inline: auto;
+  padding-inline: var(--rh-gutter);
+}
+
+.rh-wrap--narrow {
+  max-width: 60rem;
+}
+
+.rh-section {
+  padding-block: var(--rh-section);
+}
+
+.rh-section--tight {
+  padding-block: clamp(2.5rem, 2rem + 3vw, 4.5rem);
+}
+
+.rh-section--paper {
+  background: var(--rh-paper);
+}
+
+.rh-section--sand {
+  background: var(--rh-sand);
+}
+
+.rh-section--ink {
+  background: var(--rh-ink);
+  color: var(--rh-ivory);
+}
+
+.rh-section--ink h1,
+.rh-section--ink h2,
+.rh-section--ink h3 {
+  color: var(--rh-ivory);
+}
+
+/* Type helpers */
+.rh-kicker {
+  display: inline-block;
+  margin: 0 0 0.9rem;
+  color: var(--rh-muted);
+  font-family: var(--rh-font-body);
+  font-size: var(--rh-text-2xs);
+  font-weight: 500;
+  letter-spacing: var(--rh-tracking-caps);
+  text-transform: uppercase;
+}
+
+.rh-lang-ar .rh-kicker {
+  font-size: var(--rh-text-xs);
+}
+
+.rh-section--ink .rh-kicker {
+  color: var(--rh-taupe);
+}
+
+.rh-display {
+  font-size: var(--rh-display-lg);
+}
+
+.rh-title {
+  font-size: var(--rh-display-md);
+}
+
+.rh-lede {
+  max-width: 38rem;
+  color: var(--rh-muted);
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  line-height: 1.7;
+}
+
+.rh-section--ink .rh-lede {
+  color: #cfc8bd;
+}
+
+.rh-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: clamp(1.75rem, 1.3rem + 2vw, 3rem);
+}
+
+.rh-head h2 {
+  font-size: var(--rh-display-md);
+  max-width: 20ch;
+}
+
+.rh-head .rh-lede {
+  margin-top: 0.75rem;
+}
+
+/* Buttons */
+.rh-btn {
+  --btn-bg: var(--rh-ink);
+  --btn-fg: var(--rh-ivory);
+  --btn-border: var(--rh-ink);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0.85rem 1.75rem;
+  border: 1px solid var(--btn-border);
+  border-radius: 0;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-family: var(--rh-font-body);
+  font-size: var(--rh-text-xs);
+  font-weight: 500;
+  letter-spacing: var(--rh-tracking-caps);
+  line-height: 1.2;
+  text-align: center;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color var(--rh-dur) var(--rh-ease),
+    color var(--rh-dur) var(--rh-ease),
+    border-color var(--rh-dur) var(--rh-ease),
+    transform var(--rh-dur) var(--rh-ease);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.rh-lang-ar .rh-btn {
+  font-size: var(--rh-text-sm);
+}
+
+.rh-btn:hover {
+  --btn-bg: var(--rh-ink-soft);
+}
+
+.rh-btn:active {
+  transform: translateY(1px);
+}
+
+.rh-btn:disabled,
+.rh-btn[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.45;
+  transform: none;
+}
+
+.rh-btn--outline {
+  --btn-bg: transparent;
+  --btn-fg: var(--rh-ink);
+}
+
+.rh-btn--outline:hover {
+  --btn-bg: var(--rh-ink);
+  --btn-fg: var(--rh-ivory);
+}
+
+.rh-btn--light {
+  --btn-bg: var(--rh-ivory);
+  --btn-fg: var(--rh-ink);
+  --btn-border: var(--rh-ivory);
+}
+
+.rh-btn--light:hover {
+  --btn-bg: #fff;
+}
+
+.rh-btn--ghost-light {
+  --btn-bg: transparent;
+  --btn-fg: var(--rh-ivory);
+  --btn-border: rgba(246, 243, 238, 0.7);
+}
+
+.rh-btn--ghost-light:hover {
+  --btn-bg: var(--rh-ivory);
+  --btn-fg: var(--rh-ink);
+}
+
+.rh-btn--whatsapp {
+  --btn-bg: var(--rh-whatsapp);
+  --btn-border: var(--rh-whatsapp);
+  --btn-fg: #fff;
+}
+
+.rh-btn--whatsapp:hover {
+  --btn-bg: #174d38;
+}
+
+.rh-btn--block {
+  width: 100%;
+}
+
+.rh-btn svg {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.rh-textlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-block: 0.35rem;
+  border: 0;
+  background: none;
+  color: var(--rh-ink);
+  font-size: var(--rh-text-xs);
+  font-weight: 500;
+  letter-spacing: var(--rh-tracking-caps);
+  text-transform: uppercase;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 100% 1px;
+  cursor: pointer;
+  transition: background-size var(--rh-dur) var(--rh-ease);
+}
+
+.rh-lang-ar .rh-textlink {
+  font-size: var(--rh-text-sm);
+  background-position: 100% 100%;
+}
+
+.rh-textlink:hover {
+  background-size: 35% 1px;
+}
+
+.rh-section--ink .rh-textlink {
+  color: var(--rh-ivory);
+}
+
+.rh-icon {
+  display: inline-block;
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  vertical-align: middle;
+}
+
+[dir='rtl'] .rh-flip-rtl {
+  transform: scaleX(-1);
+}
+
+/* Form controls */
+.rh-field {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.rh-label {
+  color: var(--rh-ink);
+  font-size: var(--rh-text-xs);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.rh-lang-ar .rh-label {
+  font-size: var(--rh-text-sm);
+  letter-spacing: 0;
+}
+
+.rh-control {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--rh-line-strong);
+  border-radius: 0;
+  background: var(--rh-paper);
+  color: var(--rh-ink);
+  font-size: 1rem;
+  transition: border-color var(--rh-dur) var(--rh-ease);
+}
+
+.rh-control::placeholder {
+  color: #8f897f;
+}
+
+.rh-control:hover {
+  border-color: var(--rh-stone);
+}
+
+.rh-control:focus {
+  border-color: var(--rh-ink);
+  outline: none;
+  box-shadow: 0 0 0 1px var(--rh-ink);
+}
+
+textarea.rh-control {
+  min-height: 6.5rem;
+  resize: vertical;
+  line-height: 1.55;
+}
+
+/* Media frames */
+.rh-frame {
+  position: relative;
+  overflow: hidden;
+  background: var(--rh-sand);
+}
+
+.rh-frame > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rh-frame--portrait {
+  aspect-ratio: 4 / 5;
+}
+
+.rh-frame--tall {
+  aspect-ratio: 2 / 3;
+}
+
+/* Status, empty and error states */
+.rh-state {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  max-width: 34rem;
+  margin-inline: auto;
+  padding: clamp(2.5rem, 2rem + 4vw, 5rem) 1rem;
+  text-align: center;
+}
+
+.rh-state h2,
+.rh-state h1 {
+  font-size: var(--rh-display-sm);
+}
+
+.rh-state p {
+  color: var(--rh-muted);
+}
+
+.rh-state__mark {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 1px solid var(--rh-line-strong);
+  color: var(--rh-stone);
+}
+
+.rh-state__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.rh-shimmer {
+  position: relative;
+  overflow: hidden;
+  background: var(--rh-sand);
+}
+
+.rh-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(251, 250, 247, 0.6), transparent);
+  transform: translateX(-100%);
+  animation: rh-shimmer 1.6s var(--rh-ease) infinite;
+}
+
+@keyframes rh-shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.rh-sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.rh-skip-link {
+  position: fixed;
+  inset-inline-start: 1rem;
+  top: 0.75rem;
+  z-index: 2000;
+  padding: 0.75rem 1rem;
+  background: var(--rh-ink);
+  color: var(--rh-ivory);
+  font-size: var(--rh-text-sm);
+  transform: translateY(-200%);
+  transition: transform var(--rh-dur) var(--rh-ease);
+}
+
+.rh-skip-link:focus {
+  transform: none;
+}
+
+/* Product grid used by home, shop and related products */
+.rh-product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 0.75rem;
+}
+
+@media (min-width: 48rem) {
+  .rh-product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.75rem 1.25rem;
+  }
+}
+
+@media (min-width: 80rem) {
+  .rh-product-grid--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Reveal-on-load micro animation (CSS only) */
+@keyframes rh-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes rh-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.rh-rise {
+  animation: rh-rise var(--rh-dur-slow) var(--rh-ease) both;
+}
+
+.rh-rise--2 {
+  animation-delay: 90ms;
+}
+
+.rh-rise--3 {
+  animation-delay: 180ms;
+}
+
+.rh-rise--4 {
+  animation-delay: 270ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rh-store *,
+  .rh-store *::before,
+  .rh-store *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Router-driven scroll restoration should jump, not animate, on the storefront. */
+html:has(.app-shell.rh-store) {
+  scroll-behavior: auto;
+}
+
+/* Latin product text inside the Arabic layout: isolate its direction, keep RTL alignment. */
+[dir='rtl'] .rh-store [dir='auto'] {
+  text-align: right;
+}
+
+/* Header bar icons (menu, search, bag): slightly larger for clarity. */
+.rh-store .rh-header .rh-iconbtn .rh-icon {
+  width: 1.375rem;
+  height: 1.375rem;
+}

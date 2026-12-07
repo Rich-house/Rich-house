@@ -138,7 +138,7 @@ export class SeoService {
         seller: {
           '@type': 'Organization',
           name: richHouseBrand.name,
-          logo: this.resolvePageUrl(richHouseBrand.logoPath),
+          logo: this.resolvePageUrl(richHouseBrand.publicLogoPath),
           url: this.resolvePageUrl('/'),
         },
         offers: {
@@ -162,7 +162,7 @@ export class SeoService {
     const imageUrl = this.resolveAbsoluteImageUrl(
       config.image ? resolveImageUrl(config.image) : richHouseBrand.socialImagePath,
     );
-    const organizationLogoUrl = this.resolveAbsoluteImageUrl(richHouseBrand.logoPath);
+    const organizationLogoUrl = this.resolveAbsoluteImageUrl(richHouseBrand.publicLogoPath);
     const keywords = this.normalizeKeywords(config.keywords);
 
     this.title.setTitle(config.title);
@@ -274,6 +274,13 @@ export class SeoService {
         url: buildCanonicalUrl('/'),
         logo: organizationLogoUrl,
         image: imageUrl,
+        email: publicSiteSettings.PublicEmail,
+        contactPoint: {
+          '@type': 'ContactPoint',
+          contactType: 'customer service',
+          email: publicSiteSettings.PublicEmail,
+          availableLanguage: ['English', 'Arabic'],
+        },
         sameAs: [
           publicSiteSettings.FacebookUrl,
           publicSiteSettings.InstagramUrl,
@@ -293,9 +300,10 @@ export class SeoService {
           `https://wa.me/${publicSiteSettings.WhatsAppNumber}`,
         ].filter(Boolean),
         areaServed: 'EG',
+        email: publicSiteSettings.PublicEmail,
         department: richHouseStoreLocations.map((location) => ({
           '@type': 'Place',
-          name: location.name,
+          name: `${richHouseBrand.name} ${location.name}`,
           url: location.directionsUrl,
           address: {
             '@type': 'PostalAddress',

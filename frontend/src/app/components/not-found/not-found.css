@@ -1,36 +1,37 @@
-.not-found-page {
-  display: grid;
-  align-items: center;
-  min-height: 70vh;
+:host {
+  display: block;
 }
 
-.not-found-page__card {
+.nf {
   display: grid;
-  justify-items: start;
-  gap: var(--rh-space-4);
-  padding: clamp(var(--rh-space-8), 5vw, var(--rh-space-12));
+  justify-items: center;
+  align-content: center;
+  min-height: 65vh;
+  padding-block: 4rem;
+  text-align: center;
 }
 
-.not-found-page__code {
-  margin: 0;
-  font-family: var(--rh-font-serif);
-  font-size: clamp(4rem, 9vw, 7rem);
+.nf__code {
+  margin: 0 0 1rem;
+  color: var(--rh-line-strong);
+  font-family: var(--rh-font-display);
+  font-size: clamp(5rem, 3rem + 10vw, 10rem);
   line-height: 1;
-  color: var(--rh-color-gold-500);
 }
 
-.not-found-page__card h1 {
-  max-width: 15ch;
-  font-size: var(--rh-font-size-2xl);
+.nf__title {
+  max-width: 18ch;
+  font-size: var(--rh-display-md);
 }
 
-.not-found-page__card p:last-of-type {
-  max-width: 38rem;
-  color: var(--rh-color-text-muted);
+.nf__copy {
+  margin: 1rem 0 2rem;
+  color: var(--rh-muted);
 }
 
-.not-found-page__actions {
+.nf__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--rh-space-3);
+  justify-content: center;
+  gap: 0.75rem;
 }

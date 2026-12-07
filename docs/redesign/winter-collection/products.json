@@ -1,0 +1,564 @@
+{
+  "products": [
+    {
+      "name": "Flap-Pocket Bomber Jacket",
+      "slug": "flap-pocket-bomber-jacket",
+      "category": "Winter Collection",
+      "price": 2450,
+      "stockQuantity": 6,
+      "shortDescription": "Point-collar bomber with buttoned chest flap pockets.",
+      "description": "A bomber jacket with a point collar, full-length zip, two buttoned chest flap pockets, side pockets and elasticated cuffs and hem. Offered in burgundy, stone and sage.",
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        "Burgundy",
+        "Stone",
+        "Sage"
+      ],
+      "images": [
+        {
+          "path": "./images/flap-pocket-bomber-burgundy.jpg",
+          "order": 0,
+          "isMain": true
+        },
+        {
+          "path": "./images/flap-pocket-bomber-stone.jpg",
+          "order": 1
+        },
+        {
+          "path": "./images/flap-pocket-bomber-sage.jpg",
+          "order": 2
+        }
+      ],
+      "status": "Active",
+      "isActive": true,
+      "isFeatured": true,
+      "isBestSeller": false,
+      "isNewArrival": true
+    },
+    {
+      "name": "Embroidered Zip Jacket",
+      "slug": "embroidered-zip-jacket",
+      "category": "Winter Collection",
+      "price": 2250,
+      "stockQuantity": 6,
+      "shortDescription": "Zip-through jacket with a small chest embroidery.",
+      "description": "A zip-through jacket with a spread collar, small chest embroidery and a clean, straight hem. Offered in light grey, sage and camel brown.",
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        "Light Grey",
+        "Sage",
+        "Camel Brown"
+      ],
+      "images": [
+        {
+          "path": "./images/embroidered-zip-jacket-light-grey.jpg",
+          "order": 0,
+          "isMain": true
+        },
+        {
+          "path": "./images/embroidered-zip-jacket-sage.jpg",
+          "order": 1
+        },
+        {
+          "path": "./images/embroidered-zip-jacket-camel-brown.jpg",
+          "order": 2
+        }
+      ],
+      "status": "Active",
+      "isActive": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "isNewArrival": true
+    },
+    {
+      "name": "Contrast-Collar Half-Zip Sweatshirt",
+      "slug": "contrast-collar-half-zip-sweatshirt",
+      "category": "Winter Collection",
+      "price": 1450,
+      "stockQuantity": 6,
+      "shortDescription": "Half-zip sweatshirt with a contrast collar.",
+      "description": "A half-zip sweatshirt with a contrast stand collar, small chest emblem and ribbed cuffs and hem. Offered in ivory, black and sage.",
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        "Ivory",
+        "Black",
+        "Sage"
+      ],
+      "images": [
+        {
+          "path": "./images/contrast-collar-half-zip-ivory.jpg",
+          "order": 0,
+          "isMain": true
+        },
+        {
+          "path": "./images/contrast-collar-half-zip-black.jpg",
+          "order": 1
+        },
+        {
+          "path": "./images/contrast-collar-half-zip-sage.jpg",
+          "order": 2
+        }
+      ],
+      "status": "Active",
+      "isActive": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "isNewArrival": true
+    },
+    {
+      "name": "Contrast-Collar Overshirt Jacket",
+      "slug": "contrast-collar-overshirt-jacket",
+      "category": "Winter Collection",
+      "price": 2150,
+      "stockQuantity": 6,
+      "shortDescription": "Overshirt jacket with contrast collar and placket.",
+      "description": "An overshirt-style jacket with a contrast collar and placket trim and a zip front. Offered in charcoal with sage trim and sage with charcoal trim.",
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        "Charcoal / Sage",
+        "Sage / Charcoal"
+      ],
+      "images": [
+        {
+          "path": "./images/contrast-collar-overshirt-charcoal-sage.jpg",
+          "order": 0,
+          "isMain": true
+        },
+        {
+          "path": "./images/contrast-collar-overshirt-sage-charcoal.jpg",
+          "order": 1
+        }
+      ],
+      "status": "Active",
+      "isActive": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "isNewArrival": true
+    },
+    {
+      "name": "Diagonal-Stripe Zip Jacket",
+      "slug": "diagonal-stripe-zip-jacket",
+      "category": "Winter Collection",
+      "price": 1950,
+      "stockQuantity": 6,
+      "shortDescription": "Zip jacket with an all-over diagonal stripe texture.",
+      "description": "A zip-through jacket with an all-over diagonal stripe texture, spread collar and straight hem. Offered in ivory and charcoal.",
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        "Ivory",
+        "Charcoal"
+      ],
+      "images": [
+        {
+          "path": "./images/diagonal-stripe-zip-jacket-ivory.jpg",
+          "order": 0,
+          "isMain": true
+        },
+        {
+          "path": "./images/diagonal-stripe-zip-jacket-charcoal.jpg",
+          "order": 1
+        }
+      ],
+      "status": "Active",
+      "isActive": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "isNewArrival": true
+    },
+    {
+      "name": "Utility Bomber Jacket",
+      "slug": "utility-bomber-jacket",
+      "category": "Winter Collection",
+      "price": 2850,
+      "stockQuantity": 6,
+      "shortDescription": "Smooth-finish bomber with buttoned flap pockets.",
+      "description": "A smooth-finish utility bomber with a point collar, zip front, buttoned flap pockets and a gathered hem. Offered in taupe, graphite, mocha and cream.",
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        "Taupe",
+        "Graphite",
+        "Mocha",
+        "Cream"
+      ],
+      "images": [
+        {
+          "path": "./images/utility-bomber-taupe.jpg",
+          "order": 0,
+          "isMain": true
+        },
+        {
+          "path": "./images/utility-bomber-graphite.jpg",
+          "order": 1
+        },
+        {
+          "path": "./images/utility-bomber-mocha.jpg",
+          "order": 2
+        },
+        {
+          "path": "./images/utility-bomber-cream.jpg",
+          "order": 3
+        }
+      ],
+      "status": "Active",
+      "isActive": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "isNewArrival": true
+    },
+    {
+      "name": "Waffle-Knit Henley Sweater",
+      "slug": "waffle-knit-henley-sweater",
+      "category": "Winter Collection",
+      "price": 1250,
+      "stockQuantity": 6,
+      "shortDescription": "Textured waffle-knit with a painted-effect pattern.",
+      "description": "A long-sleeve knit with a waffle texture and a tonal painted-effect pattern. Offered in tobacco, heather grey and navy.",
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        "Tobacco",
+        "Heather Grey",
+        "Navy"
+      ],
+      "images": [
+        {
+          "path": "./images/waffle-knit-henley-tobacco.jpg",
+          "order": 0,
+          "isMain": true
+        },
+        {
+          "path": "./images/waffle-knit-henley-heather-grey.jpg",
+          "order": 1
+        },
+        {
+          "path": "./images/waffle-knit-henley-navy.jpg",
+          "order": 2
+        }
+      ],
+      "status": "Active",
+      "isActive": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "isNewArrival": true
+    },
+    {
+      "name": "Textured Knit Track Jacket",
+      "slug": "textured-knit-track-jacket",
+      "category": "Winter Collection",
+      "price": 1850,
+      "stockQuantity": 6,
+      "shortDescription": "Stand-collar knit track jacket in six colours.",
+      "description": "A textured knit track jacket with a stand collar, full-length zip and ribbed cuffs and hem. Offered in six colours.",
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        "Slate Grey",
+        "Ecru",
+        "Mocha",
+        "Navy",
+        "Stone",
+        "Black"
+      ],
+      "images": [
+        {
+          "path": "./images/textured-knit-track-jacket-slate-grey.jpg",
+          "order": 0,
+          "isMain": true
+        },
+        {
+          "path": "./images/textured-knit-track-jacket-ecru.jpg",
+          "order": 1
+        },
+        {
+          "path": "./images/textured-knit-track-jacket-mocha.jpg",
+          "order": 2
+        },
+        {
+          "path": "./images/textured-knit-track-jacket-navy.jpg",
+          "order": 3
+        },
+        {
+          "path": "./images/textured-knit-track-jacket-stone.jpg",
+          "order": 4
+        },
+        {
+          "path": "./images/textured-knit-track-jacket-black.jpg",
+          "order": 5
+        }
+      ],
+      "status": "Active",
+      "isActive": true,
+      "isFeatured": true,
+      "isBestSeller": false,
+      "isNewArrival": true
+    },
+    {
+      "name": "Marled Knit Zip Jacket",
+      "slug": "marled-knit-zip-jacket",
+      "category": "Winter Collection",
+      "price": 1750,
+      "stockQuantity": 6,
+      "shortDescription": "Marled knit jacket with a zip front.",
+      "description": "A marled knit jacket with a spread collar, zip front and ribbed cuffs and hem. Offered in navy.",
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        "Navy"
+      ],
+      "images": [
+        {
+          "path": "./images/marled-knit-zip-jacket-navy.jpg",
+          "order": 0,
+          "isMain": true
+        }
+      ],
+      "status": "Active",
+      "isActive": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "isNewArrival": true
+    },
+    {
+      "name": "Contrast-Collar Marled Zip Jacket",
+      "slug": "contrast-collar-marled-zip-jacket",
+      "category": "Winter Collection",
+      "price": 1750,
+      "stockQuantity": 6,
+      "shortDescription": "Marled zip jacket with a contrast collar.",
+      "description": "A marled knit zip jacket with a dark contrast collar and welt pocket. Offered in blue marl and mustard marl.",
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        "Blue Marl",
+        "Mustard Marl"
+      ],
+      "images": [
+        {
+          "path": "./images/contrast-collar-marled-zip-jacket-blue-marl.jpg",
+          "order": 0,
+          "isMain": true
+        },
+        {
+          "path": "./images/contrast-collar-marled-zip-jacket-mustard-marl.jpg",
+          "order": 1
+        }
+      ],
+      "status": "Active",
+      "isActive": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "isNewArrival": true
+    },
+    {
+      "name": "Ribbed Crewneck Sweater",
+      "slug": "ribbed-crewneck-sweater",
+      "category": "Winter Collection",
+      "price": 1350,
+      "stockQuantity": 6,
+      "shortDescription": "Relaxed rib-textured crewneck.",
+      "description": "A relaxed crewneck sweater with an all-over rib texture and ribbed neckline, cuffs and hem. Offered in charcoal, burgundy and dusty rose.",
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        "Charcoal",
+        "Burgundy",
+        "Dusty Rose"
+      ],
+      "images": [
+        {
+          "path": "./images/ribbed-crewneck-sweater-charcoal.jpg",
+          "order": 0,
+          "isMain": true
+        },
+        {
+          "path": "./images/ribbed-crewneck-sweater-burgundy.jpg",
+          "order": 1
+        },
+        {
+          "path": "./images/ribbed-crewneck-sweater-dusty-rose.jpg",
+          "order": 2
+        }
+      ],
+      "status": "Active",
+      "isActive": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "isNewArrival": true
+    },
+    {
+      "name": "Contrast-Collar Knit Polo",
+      "slug": "contrast-collar-knit-polo",
+      "category": "Winter Collection",
+      "price": 1150,
+      "stockQuantity": 6,
+      "shortDescription": "Long-sleeve knit polo with a contrast collar.",
+      "description": "A long-sleeve knit polo with a contrast collar, button placket and small chest emblem. Offered in black, cream and plum.",
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        "Black",
+        "Cream",
+        "Plum"
+      ],
+      "images": [
+        {
+          "path": "./images/contrast-collar-knit-polo-black.jpg",
+          "order": 0,
+          "isMain": true
+        },
+        {
+          "path": "./images/contrast-collar-knit-polo-cream.jpg",
+          "order": 1
+        },
+        {
+          "path": "./images/contrast-collar-knit-polo-plum.jpg",
+          "order": 2
+        }
+      ],
+      "status": "Active",
+      "isActive": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "isNewArrival": true
+    },
+    {
+      "name": "Panelled Bomber Jacket",
+      "slug": "panelled-bomber-jacket",
+      "category": "Winter Collection",
+      "price": 2950,
+      "stockQuantity": 6,
+      "shortDescription": "Washed-effect bomber with seam panelling.",
+      "description": "A washed-effect bomber with seam panelling, a point collar and zip front. Offered in grey, camel, taupe and pistachio.",
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        "Grey",
+        "Camel",
+        "Taupe",
+        "Pistachio"
+      ],
+      "images": [
+        {
+          "path": "./images/panelled-bomber-grey.jpg",
+          "order": 0,
+          "isMain": true
+        },
+        {
+          "path": "./images/panelled-bomber-camel.jpg",
+          "order": 1
+        },
+        {
+          "path": "./images/panelled-bomber-taupe.jpg",
+          "order": 2
+        },
+        {
+          "path": "./images/panelled-bomber-pistachio.jpg",
+          "order": 3
+        }
+      ],
+      "status": "Active",
+      "isActive": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "isNewArrival": true
+    },
+    {
+      "name": "Piped Bomber Jacket",
+      "slug": "piped-bomber-jacket",
+      "category": "Winter Collection",
+      "price": 2350,
+      "stockQuantity": 6,
+      "shortDescription": "Textured bomber with contrast piping.",
+      "description": "A textured bomber with contrast piping, a contrast collar and zip front. Offered in mustard, mauve and charcoal.",
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        "Mustard",
+        "Mauve",
+        "Charcoal"
+      ],
+      "images": [
+        {
+          "path": "./images/piped-bomber-mustard.jpg",
+          "order": 0,
+          "isMain": true
+        },
+        {
+          "path": "./images/piped-bomber-mauve.jpg",
+          "order": 1
+        },
+        {
+          "path": "./images/piped-bomber-charcoal.jpg",
+          "order": 2
+        }
+      ],
+      "status": "Active",
+      "isActive": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "isNewArrival": true
+    }
+  ]
+}

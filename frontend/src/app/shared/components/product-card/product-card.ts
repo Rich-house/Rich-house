@@ -1,5 +1,4 @@
-import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
   resolveCatalogThumbnailUrl,
@@ -10,10 +9,12 @@ import {
 import { ProductCard as CatalogProductCard } from '../../models/product.models';
 import { ImageFallbackDirective } from '../../directives/image-fallback.directive';
 import { EgpPricePipe } from '../../pipes/egp-price.pipe';
+import { I18nService } from '../../../core/i18n/i18n.service';
+import { CategoryNamePipe, TranslatePipe } from '../../../core/i18n/translate.pipe';
 
 @Component({
   selector: 'app-product-card',
-  imports: [CommonModule, RouterLink, EgpPricePipe, ImageFallbackDirective],
+  imports: [RouterLink, EgpPricePipe, ImageFallbackDirective, TranslatePipe, CategoryNamePipe],
   templateUrl: './product-card.html',
   styleUrl: './product-card.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -21,6 +22,10 @@ import { EgpPricePipe } from '../../pipes/egp-price.pipe';
 export class ProductCardComponent {
   @Input({ required: true }) product!: CatalogProductCard;
   @Input() priority = false;
+  /** Responsive `sizes` hint; defaults to the 2 / 3 / 4-column product grid. */
+  @Input() sizes = '(max-width: 47.99rem) calc(50vw - 1.5rem), (max-width: 79.99rem) calc(33vw - 2rem), 21rem';
+
+  private readonly i18n = inject(I18nService);
 
   readonly fallbackImage = productPlaceholderImage;
   readonly canHover =
@@ -74,11 +79,23 @@ export class ProductCardComponent {
     return Math.round(((this.product.compareAtPrice - this.product.price) / this.product.compareAtPrice) * 100);
   }
 
-  get categoryLabel(): string {
-    return this.product.categoryName || 'Rich House';
+  get isSoldOut(): boolean {
+    return this.product.stockQuantity <= 0;
+  }
+
+  get badgeKey(): 'card.offer' | 'card.new' | 'card.best' | null {
+    if (this.product.isOnOffer) {
+      return 'card.offer';
+    }
+
+    if (this.product.isNewArrival) {
+      return 'card.new';
+    }
+
+    return this.product.isBestSeller ? 'card.best' : null;
   }
 
   get altText(): string {
-    return `${this.product.name} by Rich House`;
+    return this.product.name;
   }
 }

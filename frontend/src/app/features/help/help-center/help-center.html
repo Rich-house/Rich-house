@@ -1,100 +1,75 @@
-<section class="contact-page rh-page-section">
-  <div class="rh-container rh-container--wide">
-    <div class="contact-page__hero rh-surface-card">
-      <div class="contact-page__copy">
-        <span class="rh-eyebrow">Contact Rich House</span>
-        <h1>Visit our stores or reach Rich House through the official channels below.</h1>
-        <p>
-          Use WhatsApp or social messaging for product questions, or visit one of the Rich House
-          branches in person.
-        </p>
-        <p>
-          For questions about sizing, availability, or a specific product, include the product name
-          or route when you message the team.
-        </p>
-      </div>
+<section class="contact-head rh-wrap">
+  <p class="rh-kicker rh-rise">{{ 'contact.kicker' | t }}</p>
+  <h1 class="contact-head__title rh-rise rh-rise--2">{{ 'contact.title' | t }}</h1>
+  <p class="contact-head__lede rh-rise rh-rise--3">{{ 'contact.intro' | t }}</p>
+</section>
 
-      <div class="contact-page__guidance">
-        <h2>Helpful details to include</h2>
-        <ul>
-          <li *ngFor="let note of contactNotes">{{ note }}</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="contact-page__grid">
-      <a
-        class="contact-page__channel rh-surface-card"
-        *ngFor="let channel of channels"
-        [href]="channel.url"
-        target="_blank"
-        rel="noreferrer noopener"
-      >
-        <div class="contact-page__channel-icon">
-          <i class="bi" [ngClass]="channel.icon"></i>
-        </div>
-        <div>
-          <h2>{{ channel.label }}</h2>
-          <p>{{ channel.copy }}</p>
-        </div>
-      </a>
-
-      <a
-        class="contact-page__channel rh-surface-card"
-        *ngIf="whatsAppUrl"
-        [href]="whatsAppUrl"
-        target="_blank"
-        rel="noreferrer noopener"
-      >
-        <div class="contact-page__channel-icon">
-          <i class="bi bi-whatsapp"></i>
-        </div>
-        <div>
-          <h2>WhatsApp</h2>
-          <p>Message Rich House directly through the configured WhatsApp number.</p>
-        </div>
-      </a>
-    </div>
-
-    <section class="contact-page__stores">
-      <div class="rh-section-heading">
-        <span class="rh-eyebrow">Our Stores</span>
-        <h2>Visit Rich House in person.</h2>
-      </div>
-
-      <div class="rh-location-grid">
-        <article class="rh-location-card rh-surface-card" *ngFor="let location of storeLocations">
-          <div>
-            <h3>{{ location.name }}</h3>
-            <p>{{ location.address }}</p>
-          </div>
-
+<section id="stores" class="rh-section stores-section" aria-labelledby="stores-heading">
+  <div class="rh-wrap">
+    <p class="rh-kicker">{{ 'contact.storesKicker' | t }}</p>
+    <h2 id="stores-heading" class="rh-title stores-section__title">{{ 'contact.storesTitle' | t }}</h2>
+    <ul class="branches">
+      @for (store of stores; track store.id; let index = $index) {
+        <li class="branch">
+          <span class="branch__num" aria-hidden="true">0{{ index + 1 }}</span>
+          <h3 class="branch__name">{{ i18n.pick(store.name, store.nameAr) }}</h3>
+          <p class="branch__area">{{ i18n.pick(store.area, store.areaAr) }}</p>
+          <address class="branch__address">{{ i18n.pick(store.address, store.addressAr) }}</address>
           <a
-            class="rh-button rh-button--secondary"
-            [href]="location.directionsUrl"
+            class="rh-btn rh-btn--outline branch__cta"
+            [href]="store.directionsUrl"
             target="_blank"
             rel="noopener noreferrer"
-          >
-            Get Directions
+            [attr.aria-label]="'contact.directionsAria' | t: { name: i18n.pick(store.name, store.nameAr) }">
+            <app-icon name="pin" />
+            {{ 'contact.directions' | t }}
           </a>
-        </article>
-      </div>
-    </section>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
 
-    <div class="contact-page__support rh-surface-card">
-      <div class="rh-section-heading">
-        <span class="rh-eyebrow">Customer Support Focus</span>
-        <h2>What Rich House can help with through these channels.</h2>
-      </div>
-
-      <ul>
-        <li *ngFor="let topic of helpTopics">{{ topic }}</li>
-      </ul>
-
-      <div class="contact-page__actions">
-        <a class="rh-button rh-button--primary" routerLink="/shop">Browse the collection</a>
-        <a class="rh-button rh-button--secondary" routerLink="/about">Read the brand story</a>
-      </div>
-    </div>
+<section class="rh-section rh-section--paper" aria-labelledby="channels-heading">
+  <div class="rh-wrap">
+    <p class="rh-kicker">{{ 'contact.channelsKicker' | t }}</p>
+    <h2 id="channels-heading" class="rh-title stores-section__title">{{ 'contact.channelsTitle' | t }}</h2>
+    <ul class="channels">
+      @if (whatsAppUrl) {
+        <li class="channel channel--primary">
+          <app-icon class="channel__icon" name="whatsapp" />
+          <h3 class="channel__name">{{ 'contact.whatsapp' | t }}</h3>
+          <p class="channel__copy">{{ 'contact.whatsappCopy' | t }}</p>
+          <a class="rh-btn rh-btn--whatsapp" [href]="whatsAppUrl" target="_blank" rel="noopener noreferrer">
+            {{ 'contact.whatsappCta' | t }}
+            <span class="rh-sr-only">{{ 'common.newTab' | t }}</span>
+          </a>
+        </li>
+      }
+      <li class="channel">
+        <app-icon class="channel__icon" name="mail" />
+        <h3 class="channel__name">{{ 'contact.email' | t }}</h3>
+        <p class="channel__copy">{{ 'contact.emailCopy' | t }}</p>
+        <a class="rh-textlink channel__link" [href]="mailto" dir="ltr">{{ settings.PublicEmail }}</a>
+      </li>
+      <li class="channel">
+        <app-icon class="channel__icon" name="instagram" />
+        <h3 class="channel__name">{{ 'contact.instagram' | t }}</h3>
+        <p class="channel__copy">{{ 'contact.instagramCopy' | t }}</p>
+        <a class="rh-textlink channel__link" [href]="settings.InstagramUrl" target="_blank" rel="noopener noreferrer">
+          <span dir="ltr">&#64;rich_houseeg</span>
+          <span class="rh-sr-only">{{ 'common.newTab' | t }}</span>
+        </a>
+      </li>
+      <li class="channel">
+        <app-icon class="channel__icon" name="facebook" />
+        <h3 class="channel__name">{{ 'contact.facebook' | t }}</h3>
+        <p class="channel__copy">{{ 'contact.facebookCopy' | t }}</p>
+        <a class="rh-textlink channel__link" [href]="settings.FacebookUrl" target="_blank" rel="noopener noreferrer">
+          {{ 'contact.follow' | t }}
+          <span class="rh-sr-only">{{ 'common.newTab' | t }}</span>
+        </a>
+      </li>
+    </ul>
   </div>
 </section>

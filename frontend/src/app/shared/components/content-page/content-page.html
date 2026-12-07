@@ -1,20 +1,41 @@
-<section class="content-page rh-page-section">
-  <div class="rh-container">
-    <div class="content-page__hero rh-surface-card">
-      <span class="rh-eyebrow">{{ content.eyebrow }}</span>
-      <h1>{{ content.title }}</h1>
-      <p>{{ content.intro }}</p>
-      <a class="rh-button rh-button--secondary" routerLink="/shop">Explore the collection</a>
+@if (content(); as page) {
+  <article class="doc rh-wrap rh-wrap--narrow">
+    <nav class="crumbs" [attr.aria-label]="'common.breadcrumb' | t">
+      <ol>
+        <li><a routerLink="/">{{ 'nav.home' | t }}</a></li>
+        <li aria-current="page">{{ page.eyebrow }}</li>
+      </ol>
+    </nav>
+    <header class="doc__head">
+      <p class="rh-kicker">{{ page.eyebrow }}</p>
+      <h1 class="doc__title">{{ page.title }}</h1>
+      <p class="doc__intro">{{ page.intro }}</p>
+    </header>
+
+    <div class="doc__body">
+      @for (section of page.sections; track section.title; let index = $index) {
+        <section class="doc__section">
+          <span class="doc__num" aria-hidden="true">0{{ index + 1 }}</span>
+          <div>
+            <h2 class="doc__h2">{{ section.title }}</h2>
+            @for (paragraph of section.paragraphs ?? []; track $index) {
+              <p>{{ paragraph }}</p>
+            }
+            @if (section.bullets?.length) {
+              <ul class="doc__bullets">
+                @for (bullet of section.bullets; track $index) {
+                  <li>{{ bullet }}</li>
+                }
+              </ul>
+            }
+          </div>
+        </section>
+      }
     </div>
 
-    <div class="content-page__grid">
-      <article class="content-page__section rh-surface-card" *ngFor="let section of content.sections">
-        <h2>{{ section.title }}</h2>
-        <p *ngFor="let paragraph of section.paragraphs">{{ paragraph }}</p>
-        <ul *ngIf="section.bullets?.length">
-          <li *ngFor="let bullet of section.bullets">{{ bullet }}</li>
-        </ul>
-      </article>
+    <div class="doc__actions">
+      <a class="rh-btn" routerLink="/shop">{{ 'common.browse' | t }}</a>
+      <a class="rh-btn rh-btn--outline" routerLink="/contact">{{ 'nav.contact' | t }}</a>
     </div>
-  </div>
-</section>
+  </article>
+}

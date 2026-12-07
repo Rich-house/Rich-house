@@ -132,6 +132,98 @@ const termsContent: ContentPageData = {
   ],
 };
 
+const sizeGuideContentAr: ContentPageData = {
+  eyebrow: 'دليل المقاسات',
+  title: 'اختر المقاس المدروس، دون تعقيد.',
+  intro:
+    'استخدم نطاقات المقاسات المبدئية هذه كمرجع سريع إلى أن يتم إعداد دليل القياسات الكامل لريتش هاوس.',
+  sections: [
+    {
+      title: 'التفصيل',
+      paragraphs: ['تتبع البدل والمعاطف والقطع الخارجية المفصّلة عادةً المقاسات الأوروبية الرقمية.'],
+      bullets: ['46، 48، 50، 52، 54، 56، 58، 60'],
+    },
+    {
+      title: 'القمصان والتريكو',
+      paragraphs: ['تأتي القمصان الأنيقة والبولو والطبقات الخفيفة حاليًا بالمقاسات القياسية بالحروف.'],
+      bullets: ['S، M، L، XL، XXL'],
+    },
+    {
+      title: 'تحتاج مساعدة في الاختيار؟',
+      paragraphs: [
+        'إذا كنت محتارًا بين مقاسين، اختر الأقرب للقَصّة التي تفضلها وراجع وصف المنتج لأي ملاحظات عن البنية أو الاتساع.',
+      ],
+    },
+  ],
+};
+const returnsContentAr: ContentPageData = {
+  eyebrow: 'الاسترجاع والاستبدال',
+  title: 'تجربة استبدال أسهل تبدأ بتوقعات واضحة.',
+  intro:
+    'نص الاسترجاع والاستبدال الحالي مبدئي، ومُعدّ ليُستبدل لاحقًا من إعدادات الموقع أو لوحة التحكم.',
+  sections: [
+    {
+      title: 'الحالة',
+      paragraphs: ['يجب إرجاع القطع بحالتها الأصلية، دون ارتداء، مع الاحتفاظ بالتغليف أو البطاقات عند وجودها.'],
+    },
+    {
+      title: 'راجع قبل الإرسال',
+      paragraphs: ['تحقق من المقاس والتشطيب والقَصّة بعد الاستلام مباشرة ليتم التعامل مع أي طلب استبدال بكفاءة.'],
+    },
+    {
+      title: 'الدعم',
+      paragraphs: [
+        'عند اعتماد إجراءات التواصل في ريتش هاوس، يمكن تحديث هذه الصفحة بالخطوات والمواعيد الدقيقة وأي استثناءات خاصة بأقسام معينة.',
+      ],
+    },
+  ],
+};
+const privacyContentAr: ContentPageData = {
+  eyebrow: 'الخصوصية',
+  title: 'معلوماتك تخدم تجربة الطلب، لا أكثر.',
+  intro:
+    'هذه نظرة عامة مبدئية على الخصوصية تتجنب أي ادعاءات قانونية غير مؤكدة، وهي جاهزة للاستبدال بالنص النهائي المعتمد.',
+  sections: [
+    {
+      title: 'المعلومات المستخدمة',
+      paragraphs: [
+        'قد تُستخدم تفاصيل الطلب وبيانات التواصل والحساب لمعالجة المشتريات ودعم خدمة العملاء وتحسين تجربة المتجر.',
+      ],
+    },
+    {
+      title: 'الأمان',
+      paragraphs: ['تُعالج بيانات المصادقة الحساسة من خلال الخادم ولا تُعرض في واجهة العميل.'],
+    },
+    {
+      title: 'السياسة النهائية',
+      paragraphs: [
+        'ستنشر ريتش هاوس سياسة خصوصية نهائية معتمدة تعكس العمليات الفعلية والمتطلبات القانونية وترتيبات الاستضافة.',
+      ],
+    },
+  ],
+};
+const termsContentAr: ContentPageData = {
+  eyebrow: 'الشروط',
+  title: 'شروط واضحة تُبقي التوقعات متوافقة للطرفين.',
+  intro: 'هذه الشروط المبدئية عامة عن قصد، وسيتم استبدالها بالنص المعتمد.',
+  sections: [
+    {
+      title: 'الطلب',
+      paragraphs: ['قد يتغير التوفر والأسعار والعروض الظاهرة مع تحديث المجموعة ومعلومات المنتجات.'],
+    },
+    {
+      title: 'عرض المنتجات',
+      paragraphs: [
+        'صور المنتجات وملاحظات المقاس وأوصاف التنسيق مصممة لإرشادك أثناء التسوق، وتبقى التفاصيل النهائية قابلة للتعديل من فريق ريتش هاوس.',
+      ],
+    },
+    {
+      title: 'تحديثات المتجر',
+      paragraphs: ['تحتفظ ريتش هاوس بحق تحديث محتوى المتجر وسياساته وإعداداته.'],
+    },
+  ],
+};
+
 export const routes: Routes = [
   {
     path: '',
@@ -396,6 +488,7 @@ export const routes: Routes = [
     title: `Size Guide | ${richHouseBrand.name}`,
     data: {
       content: sizeGuideContent,
+      contentAr: sizeGuideContentAr,
       seo: {
         description:
           'Use the Rich House size guide for tailoring, shirts, and knitwear across current catalog sizing.',
@@ -411,6 +504,7 @@ export const routes: Routes = [
     title: `Returns and Exchanges | ${richHouseBrand.name}`,
     data: {
       content: returnsContent,
+      contentAr: returnsContentAr,
       seo: {
         description:
           'Review the current Rich House returns and exchanges guidance for menswear orders.',
@@ -426,6 +520,7 @@ export const routes: Routes = [
     title: `Privacy Policy | ${richHouseBrand.name}`,
     data: {
       content: privacyContent,
+      contentAr: privacyContentAr,
       seo: {
         description:
           'Read the current Rich House privacy overview for account, order, and storefront information handling.',
@@ -441,6 +536,7 @@ export const routes: Routes = [
     title: `Terms | ${richHouseBrand.name}`,
     data: {
       content: termsContent,
+      contentAr: termsContentAr,
       seo: {
         description: 'Review the current Rich House storefront terms and ordering guidance.',
         keywords: [richHouseBrand.name, 'terms', 'store policy', 'ordering'],

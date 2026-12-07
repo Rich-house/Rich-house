@@ -1,146 +1,156 @@
-<div class="container cart-page">
-  <div class="cart-page__header d-flex justify-content-between align-items-end mb-4 border-bottom pb-3">
-    <div>
-      <span class="rh-eyebrow">Your selection</span>
-      <h1 class="m-0">Shopping Bag</h1>
-      <p class="text-muted small mb-0" *ngIf="cartData?.items?.length">
-        You have {{ cartData?.totalCount }} items in your cart
-      </p>
+<section class="bag rh-section--tight">
+  <div class="rh-wrap">
+    <header class="bag__head">
+      <h1 class="bag__title">{{ 'cart.title' | t }}</h1>
+      @if (!loading() && items().length) {
+        <p class="bag__count">
+          {{ itemCount() === 1 ? ('cart.count1' | t) : ('cart.count' | t: { count: itemCount() }) }}
+        </p>
+      }
+    </header>
+
+    <div class="bag__live" role="status" aria-live="polite">
+      @if (lastRemoved(); as removed) {
+        <p class="bag__notice">
+          {{ 'cart.removed' | t: { name: removed.productName } }}
+          <button class="rh-textlink" type="button" (click)="undoRemove()">{{ 'cart.undo' | t }}</button>
+        </p>
+      }
+      @if (errorMessage()) {
+        <p class="bag__notice bag__notice--error">{{ 'cart.updateError' | t }}</p>
+      }
     </div>
-    <a routerLink="/shop" class="rh-link fw-bold p-0">
-      <i class="bi bi-arrow-left me-1"></i> Continue Shopping
-    </a>
-  </div>
 
-  <div *ngIf="loading; else content" class="text-center py-5">
-    <div class="spinner-border cart-page__spinner" role="status" style="width: 3rem; height: 3rem"></div>
-    <p class="mt-3 text-muted fw-medium">Processing...</p>
-  </div>
-
-  <ng-template #content>
-    <ng-container *ngIf="cartData as cart">
-    <div class="row g-4" *ngIf="cart.items.length > 0; else emptyCart">
-      <div class="col-lg-8">
-        <article
-          class="cart-page__item card border-0 mb-3 overflow-hidden"
-          *ngFor="let item of cart.items; trackBy: trackByCartItem"
-        >
-          <div class="card-body p-0">
-            <div class="cart-page__item-row row g-0 align-items-center">
-              <div class="cart-page__item-media col-3 col-md-2">
+    @if (loading()) {
+      <div class="bag__layout" aria-busy="true">
+        <p class="rh-sr-only">{{ 'cart.loading' | t }}</p>
+        <div class="bag__items" aria-hidden="true">
+          @for (row of [1, 2]; track row) {
+            <div class="line line--skeleton">
+              <div class="line__media rh-shimmer"></div>
+              <div class="line__skeleton-text">
+                <span class="rh-shimmer"></span>
+                <span class="rh-shimmer"></span>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    } @else if (!items().length) {
+      <div class="rh-state">
+        <span class="rh-state__mark" aria-hidden="true"><app-icon name="bag" /></span>
+        <h2>{{ 'cart.emptyTitle' | t }}</h2>
+        <p>{{ 'cart.emptyCopy' | t }}</p>
+        <div class="rh-state__actions">
+          <a class="rh-btn" routerLink="/shop">{{ 'cart.continue' | t }}</a>
+        </div>
+      </div>
+    } @else {
+      <div class="bag__layout">
+        <ul class="bag__items" [attr.aria-label]="'cart.itemsList' | t">
+          @for (item of items(); track key(item)) {
+            <li class="line" [class.is-busy]="busyKey() === key(item)">
+              <a class="line__media" [routerLink]="productLink(item)" tabindex="-1" aria-hidden="true">
                 <img
-                  [src]="resolveImage(item.productImage)"
+                  [src]="image(item)"
                   [alt]="item.productName"
-                  width="160"
-                  height="200"
+                  width="384"
+                  height="480"
                   loading="lazy"
                   decoding="async"
-                  class="img-fluid rounded-3 shadow-sm"
-                  style="height: 120px; width: 100%; object-fit: cover"
-                  [appImageFallback]="imageFallbacks(item.productImage)"
-                />
-              </div>
+                  [appImageFallback]="imageFallbacks(item)" />
+              </a>
 
-              <div class="cart-page__item-copy col-5 col-md-4 ps-3 ps-md-4">
-                <h6 class="fw-bold mb-1 text-truncate">{{ item.productName }}</h6>
+              <div class="line__body">
+                <div class="line__top">
+                  <h2 class="line__name" dir="auto"><a [routerLink]="productLink(item)">{{ item.productName }}</a></h2>
+                  <p class="line__subtotal">{{ item.unitPrice * item.quantity | egpPrice }}</p>
+                </div>
 
-                <p class="text-muted small mb-2" *ngIf="item.size">
-                  Size:
-                  <span
-                    class="badge rounded-pill bg-dark text-white px-2"
-                    style="font-size: 0.7rem"
-                  >
-                    {{ item.size }}
-                  </span>
-                </p>
+                <dl class="line__meta">
+                  @if (item.color) {
+                    <div><dt>{{ 'cart.colour' | t }}</dt><dd>{{ item.color | colourName }}</dd></div>
+                  }
+                  @if (item.size) {
+                    <div><dt>{{ 'cart.size' | t }}</dt><dd>{{ item.size }}</dd></div>
+                  }
+                  <div><dt>{{ 'cart.unitPrice' | t }}</dt><dd>{{ item.unitPrice | egpPrice }}</dd></div>
+                </dl>
 
-                <div class="fw-bold cart-page__price">{{ item.unitPrice | egpPrice }}</div>
-              </div>
-              <div class="cart-page__quantity col-2 text-center">
-                <span class="text-muted d-block small mb-2">Qty</span>
-                <div class="d-flex align-items-center justify-content-center gap-2">
+                <div class="line__actions">
+                  <div class="qty" role="group" [attr.aria-label]="'cart.quantity' | t">
+                    <button
+                      class="qty__btn"
+                      type="button"
+                      [disabled]="item.quantity <= 1 || !!busyKey()"
+                      [attr.aria-label]="'cart.decreaseAria' | t: { name: item.productName }"
+                      (click)="changeQuantity(item, -1)">
+                      <app-icon name="minus" />
+                    </button>
+                    <span class="qty__value" aria-live="polite">{{ item.quantity }}</span>
+                    <button
+                      class="qty__btn"
+                      type="button"
+                      [disabled]="item.quantity >= maxQuantity(item) || !!busyKey()"
+                      [attr.aria-label]="'cart.increaseAria' | t: { name: item.productName }"
+                      (click)="changeQuantity(item, 1)">
+                      <app-icon name="plus" />
+                    </button>
+                  </div>
                   <button
-                    class="cart-page__qty-button"
-                    (click)="changeQuantity(item.productId, item.quantity, -1, item.size, item.color)"
-                    [disabled]="item.quantity <= 1"
-                  >
-                    <i class="bi bi-dash-lg"></i>
-                  </button>
-
-                  <span class="fw-bold fs-5" style="min-width: 25px">{{ item.quantity }}</span>
-
-                  <button
-                    class="cart-page__qty-button"
-                    (click)="changeQuantity(item.productId, item.quantity, 1, item.size, item.color)"
-                  >
-                    <i class="bi bi-plus-lg"></i>
+                    class="line__remove"
+                    type="button"
+                    [disabled]="!!busyKey()"
+                    [attr.aria-label]="'cart.removeAria' | t: { name: item.productName }"
+                    (click)="remove(item)">
+                    <app-icon name="trash" />
+                    <span>{{ 'cart.remove' | t }}</span>
                   </button>
                 </div>
               </div>
+            </li>
+          }
+        </ul>
 
-              <div class="cart-page__remove-wrap col-2 text-center">
-                <button
-                  class="cart-page__remove"
-                  title="Remove Item"
-                  (click)="deleteItem(item.productId, item.size, item.color)"
-                >
-                  <i class="bi bi-trash3 fs-5"></i>
-                </button>
-              </div>
+        <aside class="summary" aria-labelledby="summary-title">
+          <h2 id="summary-title" class="summary__title">{{ 'cart.summary' | t }}</h2>
+          <dl class="summary__rows">
+            <div>
+              <dt>{{ 'cart.items' | t }}</dt>
+              <dd>{{ itemCount() }}</dd>
             </div>
-          </div>
-        </article>
-      </div>
-
-      <div class="col-lg-4">
-        <aside class="cart-page__summary card border-0 p-4 sticky-top" style="top: 100px">
-          <span class="rh-eyebrow mb-2">Your order</span>
-          <h2 class="mb-4">Order Summary</h2>
-
-          <div class="d-flex justify-content-between mb-3">
-            <span class="text-muted">Subtotal</span>
-            <span class="fw-bold text-dark">{{ cart.totalPrice | egpPrice }}</span>
-          </div>
-
-          <div class="d-flex justify-content-between mb-3">
-            <span class="text-muted">Next step</span>
-            <span class="fw-medium text-dark">Review your order</span>
-          </div>
-
-          <hr class="my-4 opacity-10" />
-
-          <div class="d-flex justify-content-between mb-4">
-            <span class="fs-4 fw-bold">Total</span>
-            <div class="text-end">
-              <span class="fs-4 fw-bold cart-page__price d-block">{{
-                cart.totalPrice | egpPrice
-              }}</span>
-              <small class="text-muted">Continue on WhatsApp from the next step</small>
+            <div class="summary__total">
+              <dt>{{ 'cart.total' | t }}</dt>
+              <dd>{{ total() | egpPrice }}</dd>
             </div>
+          </dl>
+
+          <div class="rh-field summary__notes">
+            <label class="rh-label" for="order-notes">{{ 'cart.notes' | t }}</label>
+            <textarea
+              id="order-notes"
+              class="rh-control"
+              rows="3"
+              maxlength="500"
+              [ngModel]="notes()"
+              (ngModelChange)="updateNotes($event)"
+              [placeholder]="'cart.notesPlaceholder' | t"></textarea>
           </div>
 
-          <a
-            class="rh-button rh-button--primary cart-page__checkout"
-            [routerLink]="['/create-order']"
-          >
-            Proceed to Checkout
+          @if (whatsAppHref(); as href) {
+            <a class="rh-btn rh-btn--whatsapp rh-btn--block" [href]="href" target="_blank" rel="noopener noreferrer">
+              <app-icon name="whatsapp" />
+              {{ 'cart.orderAll' | t }}
+              <span class="rh-sr-only">{{ 'common.newTab' | t }}</span>
+            </a>
+          }
+          <p class="summary__note">{{ 'cart.whatsappNote' | t }}</p>
+          <a class="rh-textlink summary__continue" routerLink="/shop">
+            <app-icon class="rh-flip-rtl" name="arrow-left" />
+            {{ 'cart.continue' | t }}
           </a>
         </aside>
       </div>
-    </div>
-    </ng-container>
-  </ng-template>
-
-  <ng-template #emptyCart>
-    <div class="text-center py-5">
-      <div class="bg-light d-inline-block rounded-circle p-4 mb-4">
-        <i class="bi bi-bag-x display-1 text-muted"></i>
-      </div>
-      <h3 class="fw-bold">Your bag is empty</h3>
-      <p class="text-muted mb-4">Looks like you haven't added anything to your bag yet.</p>
-      <a class="rh-button rh-button--primary cart-page__checkout" routerLink="/shop">
-        Start Shopping
-      </a>
-    </div>
-  </ng-template>
-</div>
+    }
+  </div>
+</section>
