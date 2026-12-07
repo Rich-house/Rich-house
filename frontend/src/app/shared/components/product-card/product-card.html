@@ -1,62 +1,55 @@
-<article class="product-card rh-surface-card">
-  <a class="product-card__link" [routerLink]="productRoute">
-    <div class="product-card__media">
-      <div class="product-card__badges" *ngIf="product.isOnOffer || product.isNewArrival || product.isBestSeller || product.isFeatured">
-        <span class="product-card__badge product-card__badge--offer" *ngIf="product.isOnOffer">
-          <ng-container *ngIf="discountPercent; else offerLabel">-{{ discountPercent }}%</ng-container>
-          <ng-template #offerLabel>Offer</ng-template>
-        </span>
-        <span class="product-card__badge" *ngIf="product.isNewArrival && !product.isOnOffer">New</span>
-        <span class="product-card__badge" *ngIf="product.isBestSeller && !product.isOnOffer && !product.isNewArrival">
-          Best Seller
-        </span>
-      </div>
-
+<article class="pc" [class.pc--soldout]="isSoldOut">
+  <a class="pc__link" [routerLink]="productRoute">
+    <div class="pc__media">
       <img
-        class="product-card__image"
+        class="pc__img"
         [src]="primaryImage"
         [attr.srcset]="primaryImageSrcset"
-        sizes="(max-width: 48rem) calc(50vw - 1.5rem), (max-width: 80rem) calc(33.333vw - 2rem), 20rem"
+        [attr.sizes]="sizes"
         [alt]="altText"
         width="640"
         height="800"
-        [loading]="priority ? 'eager' : 'lazy'"
-        [attr.fetchpriority]="priority ? 'high' : 'low'"
+        [attr.loading]="priority ? 'eager' : 'lazy'"
+        [attr.fetchpriority]="priority ? 'high' : 'auto'"
         decoding="async"
         [appImageFallback]="primaryImageFallbacks" />
+      @if (secondaryImage) {
+        <img
+          class="pc__img pc__img--alt"
+          [src]="secondaryImage"
+          [attr.srcset]="secondaryImageSrcset"
+          [attr.sizes]="sizes"
+          alt=""
+          width="640"
+          height="800"
+          loading="lazy"
+          decoding="async"
+          [appImageFallback]="secondaryImageFallbacks" />
+      }
 
-      <img
-        *ngIf="secondaryImage"
-        class="product-card__image product-card__image--secondary"
-        [src]="secondaryImage"
-        [attr.srcset]="secondaryImageSrcset"
-        sizes="(max-width: 48rem) calc(50vw - 1.5rem), (max-width: 80rem) calc(33.333vw - 2rem), 20rem"
-        [alt]="altText"
-        width="640"
-        height="800"
-        loading="lazy"
-        fetchpriority="low"
-        decoding="async"
-        [appImageFallback]="secondaryImageFallbacks" />
+      @if (isSoldOut) {
+        <span class="pc__badge pc__badge--muted">{{ 'card.soldOut' | t }}</span>
+      } @else if (product.isOnOffer && discountPercent) {
+        <span class="pc__badge pc__badge--sale">{{ 'card.discount' | t: { percent: discountPercent } }}</span>
+      } @else if (badgeKey) {
+        <span class="pc__badge">{{ badgeKey | t }}</span>
+      }
     </div>
 
-    <div class="product-card__content">
-      <p class="product-card__category">{{ categoryLabel }}</p>
-      <h3 class="product-card__title">{{ product.name }}</h3>
-      <p class="product-card__description" *ngIf="product.shortDescription">{{ product.shortDescription }}</p>
-
-      <div class="product-card__meta">
-        <div class="product-card__pricing">
-          <span class="product-card__price">{{ product.price | egpPrice }}</span>
-          <span class="product-card__compare-at" *ngIf="hasCompareAtPrice">
+    <div class="pc__body">
+      @if (product.categoryName) {
+        <p class="pc__cat">{{ product.categoryName | categoryName }}</p>
+      }
+      <h3 class="pc__name" dir="auto">{{ product.name }}</h3>
+      <p class="pc__price">
+        <span [class.pc__now--sale]="hasCompareAtPrice">{{ product.price | egpPrice }}</span>
+        @if (hasCompareAtPrice) {
+          <s class="pc__was">
+            <span class="rh-sr-only">{{ 'pd.originalPrice' | t }}:</span>
             {{ product.compareAtPrice | egpPrice }}
-          </span>
-        </div>
-
-        <span class="product-card__sizes" *ngIf="product.sizes.length > 0">
-          {{ product.sizes.slice(0, 3).join(' · ') }}
-        </span>
-      </div>
+          </s>
+        }
+      </p>
     </div>
   </a>
 </article>

@@ -6,6 +6,8 @@ export interface CartItem {
   quantity: number;
   size: string;
   color?: string | null;
+  /** Product slug for the storefront link (guest bag only; optional). */
+  productSlug?: string | null;
   totalItemPrice: number;
 }
 
@@ -30,6 +32,7 @@ export interface AddToCartRequest {
   productName?: string;
   selectedSize: string;
   unitPrice?: number;
+  productSlug?: string | null;
 }
 
 export const getCartItemKey = (item: CartItemIdentity): string =>

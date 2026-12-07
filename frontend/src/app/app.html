@@ -1,16 +1,26 @@
-<div class="app-shell">
-  <app-header *ngIf="showCustomerChrome()"></app-header>
+<div class="app-shell" [class.rh-store]="showCustomerChrome()">
+  @if (showCustomerChrome()) {
+    <a class="rh-skip-link" href="#main-content" (click)="skipToContent($event)">{{ 'header.skip' | t }}</a>
+    <app-header></app-header>
+  }
 
-  <main class="site-main" [class.site-main--standalone]="!showCustomerChrome()">
+  <main
+    id="main-content"
+    class="site-main"
+    tabindex="-1"
+    [class.site-main--standalone]="!showCustomerChrome()">
     <router-outlet></router-outlet>
   </main>
 
-  <app-footer *ngIf="showCustomerChrome()"></app-footer>
-  <app-whatsapp-button
-    *ngIf="showFloatingWhatsApp()"
-    ariaLabel="Message Rich House on WhatsApp"
-    appearance="subtle"
-    label="WhatsApp"
-    size="compact"
-    variant="floating"></app-whatsapp-button>
+  @if (showCustomerChrome()) {
+    <app-footer></app-footer>
+  }
+  @if (showFloatingWhatsApp()) {
+    <app-whatsapp-button
+      [ariaLabel]="'wa.floatingAria' | t"
+      appearance="subtle"
+      [label]="'wa.floatingLabel' | t"
+      size="compact"
+      variant="floating"></app-whatsapp-button>
+  }
 </div>

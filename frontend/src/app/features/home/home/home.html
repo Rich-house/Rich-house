@@ -1,363 +1,280 @@
-<div class="home-page">
-  <section class="home-hero rh-page-section">
-    <div class="rh-container rh-container--wide">
-      <div class="home-hero__shell">
-        <div class="home-hero__media" aria-hidden="true">
-          <picture class="home-hero__picture">
-            <source
-              media="(max-width: 48rem)"
-              [srcset]="heroMobilePosterSrcset"
-              sizes="100vw" />
-            <img
-              [src]="heroPosterUrl"
-              alt=""
-              width="1920"
-              height="1080"
-              loading="eager"
-              fetchpriority="high"
-              decoding="async" />
-          </picture>
-          <video
-            *ngIf="heroVideoEnabled"
-            #heroVideo
-            class="home-hero__video"
-            [class.is-playing]="heroMediaState === 'playing'"
-            autoplay
-            muted
-            loop
-            playsinline
-            preload="metadata"
-            [attr.src]="heroVideoMp4Url"
-            [attr.poster]="heroPosterUrl"
-            (loadeddata)="onHeroVideoLoaded()"
-            (canplay)="onHeroVideoCanPlay()"
-            (playing)="onHeroVideoPlaying()"
-            (error)="onHeroVideoError($event)"></video>
-        </div>
-
-        <div class="home-hero__content">
-          <span class="rh-eyebrow">{{ brand.eyebrow }}</span>
-          <h1>{{ brand.heroHeading }}</h1>
-          <p>{{ brand.heroCopy }}</p>
-
-          <div class="home-hero__actions">
-            <a class="rh-button rh-button--primary" routerLink="/shop">Explore Collection</a>
-            <a
-              *ngIf="whatsAppUrl"
-              class="rh-button rh-button--secondary"
-              [href]="whatsAppUrl"
-              target="_blank"
-              rel="noreferrer noopener">
-              Contact via WhatsApp
-            </a>
-          </div>
-        </div>
+<!-- Hero: full-bleed static editorial photograph (no video, no carousel).
+     Phones get a separately composed portrait crop. -->
+<section class="hero" aria-labelledby="hero-title">
+  <picture class="hero__media">
+    <source
+      media="(max-width: 47.99rem)"
+      type="image/webp"
+      [attr.srcset]="heroMobileSrcset"
+      sizes="100vw" />
+    <img
+      class="hero__img"
+      src="assets/editorial/hero-tailoring-1672.webp"
+      [attr.srcset]="heroSrcset"
+      sizes="100vw"
+      [alt]="'home.heroAlt' | t"
+      width="1672"
+      height="941"
+      fetchpriority="high"
+      decoding="async" />
+  </picture>
+  <div class="hero__shade" aria-hidden="true"></div>
+  <div class="hero__inner rh-wrap">
+    <div class="hero__copy">
+      <p class="hero__kicker rh-rise">{{ 'home.heroKicker' | t }}</p>
+      <h1 id="hero-title" class="hero__title rh-rise rh-rise--2">{{ 'home.heroTitle' | t }}</h1>
+      <p class="hero__text rh-rise rh-rise--3">{{ 'home.heroCopy' | t }}</p>
+      <div class="hero__actions rh-rise rh-rise--4">
+        <a class="rh-btn hero__btn hero__btn--primary" [routerLink]="suitsLink()">{{ 'home.heroCtaSuits' | t }}</a>
+        <a class="rh-btn hero__btn hero__btn--secondary" routerLink="/shop">{{ 'home.heroCta' | t }}</a>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <ng-container *ngIf="!loading; else loadingState">
-    <ng-container *ngIf="!errorMessage; else pageState">
-      <section class="rh-page-section rh-deferred-section">
-        <div class="rh-container rh-container--wide">
-          <div class="rh-section-heading">
-            <span class="rh-eyebrow">Categories</span>
-            <h2>Build a stronger wardrobe by occasion, not clutter.</h2>
-            <p>
-              Move from considered tailoring to polished everyday pieces through a focused edit.
-            </p>
-          </div>
+@switch (state()) {
+  @case ('loading') {
+    <section class="rh-section" aria-busy="true">
+      <div class="rh-wrap">
+        <p class="rh-sr-only" role="status">{{ 'common.loading' | t }}</p>
+        <div class="cats cats--skeleton" aria-hidden="true">
+          @for (item of [1, 2, 3, 4]; track item) {
+            <div class="cat"><div class="cat__media rh-shimmer"></div></div>
+          }
+        </div>
+      </div>
+    </section>
+  }
 
-          <div class="home-categories" *ngIf="featuredCategories.length > 0; else categoriesStateTemplate">
-            <a
-              class="home-categories__card rh-surface-card"
-              *ngFor="let category of featuredCategories; trackBy: trackById"
-              [routerLink]="category.slug ? ['/shop', category.slug] : ['/shop']">
-              <div class="home-categories__image-wrap">
-                <img
-                  [src]="resolveCategoryImage(category.imageUrl)"
-                  [attr.srcset]="categoryImageSrcset(category.imageUrl)"
-                  sizes="(max-width: 48rem) calc(50vw - 1.5rem), (max-width: 80rem) calc(25vw - 2rem), 18rem"
-                  [alt]="category.name + ' category image'"
-                  width="640"
-                  height="768"
-                  loading="lazy"
-                  fetchpriority="low"
-                  decoding="async"
-                  [appImageFallback]="categoryImageFallbacks(category.imageUrl)" />
-              </div>
-              <div class="home-categories__content">
-                <h3>{{ category.name }}</h3>
-                <span>Explore category</span>
-              </div>
+  @case ('ready') {
+    <!-- Categories -->
+    @if (gridCategories().length) {
+      <section class="rh-section" aria-labelledby="cats-title">
+        <div class="rh-wrap">
+          <div class="rh-head">
+            <div>
+              <p class="rh-kicker">{{ 'home.categoriesKicker' | t }}</p>
+              <h2 id="cats-title">{{ 'home.categoriesTitle' | t }}</h2>
+              <p class="rh-lede">{{ 'home.categoriesCopy' | t }}</p>
+            </div>
+            <a class="rh-textlink" routerLink="/shop">
+              {{ 'common.viewAll' | t }}
+              <app-icon class="rh-flip-rtl" name="arrow-right" />
             </a>
           </div>
-
-          <ng-template #categoriesStateTemplate>
-            <div class="home-status-card rh-error-state" *ngIf="categoriesState === 'error'; else categoriesEmpty">
-              <h3>Categories are temporarily unavailable.</h3>
-              <p>You can still browse the featured pieces below while we reconnect this section.</p>
-              <button class="rh-button rh-button--primary" type="button" (click)="retry()">
-                Retry homepage
-              </button>
-            </div>
-
-            <ng-template #categoriesEmpty>
-              <div class="home-status-card rh-empty-state">
-                <h3>Categories will appear here soon.</h3>
-                <p>The homepage is live, but no public categories are available yet.</p>
-              </div>
-            </ng-template>
-          </ng-template>
+          <ul class="cats">
+            @for (category of gridCategories(); track category.id; let index = $index) {
+              <li class="cat">
+                <a class="cat__link" [routerLink]="['/shop', category.slug]">
+                  <div class="cat__media">
+                    <img
+                      [src]="categoryImage(category)"
+                      [attr.srcset]="categorySrcset(category)"
+                      sizes="(max-width: 47.99rem) 46vw, (max-width: 79.99rem) 31vw, 22rem"
+                      [alt]="category.name | categoryName"
+                      width="512"
+                      height="640"
+                      [attr.loading]="index < 4 ? 'eager' : 'lazy'"
+                      decoding="async"
+                      [appImageFallback]="categoryFallbacks(category)" />
+                  </div>
+                  <span class="cat__name">{{ category.name | categoryName }}</span>
+                  <span class="cat__cta" aria-hidden="true">
+                    <app-icon class="rh-flip-rtl" name="arrow-right" />
+                  </span>
+                </a>
+              </li>
+            }
+          </ul>
         </div>
       </section>
+    }
 
-      <section class="rh-page-section rh-deferred-section">
-        <div class="rh-container rh-container--wide">
-          <div class="rh-section-heading">
-            <span class="rh-eyebrow">New Arrivals</span>
-            <h2>Fresh additions for sharper everyday dressing.</h2>
-            <p>Discover the latest pieces selected for a composed, confident wardrobe.</p>
-          </div>
-
-          <div class="home-products-grid" *ngIf="newArrivals.length > 0; else noNewArrivals">
-            <app-product-card
-              *ngFor="let product of newArrivals; trackBy: trackById"
-              [product]="product"></app-product-card>
-          </div>
-
-          <ng-template #noNewArrivals>
-            <div class="home-status-card rh-error-state" *ngIf="newArrivalsState === 'error'; else newArrivalsEmpty">
-              <h3>New arrivals are temporarily unavailable.</h3>
-              <p>The rest of the homepage is still live while we retry this section.</p>
-              <button class="rh-button rh-button--primary" type="button" (click)="retry()">
-                Retry homepage
-              </button>
-            </div>
-
-            <ng-template #newArrivalsEmpty>
-              <div class="rh-empty-state">
-                <h3>New arrivals will appear here soon.</h3>
-                <p>
-                  The section is ready, but there are no products currently flagged as new arrivals.
-                </p>
-              </div>
-            </ng-template>
-          </ng-template>
+    <!-- Winter Collection feature -->
+    @if (winterCategory(); as winter) {
+      <section class="winter rh-section--ink" aria-labelledby="winter-title">
+        <div class="winter__media">
+          <img
+            src="assets/editorial/winter-jacket-741.webp"
+            srcset="assets/editorial/winter-jacket-480.webp 480w, assets/editorial/winter-jacket-741.webp 741w"
+            sizes="(min-width: 48rem) 50vw, 100vw"
+            [alt]="'home.winterAlt' | t"
+            width="741"
+            height="668"
+            loading="lazy"
+            decoding="async" />
+        </div>
+        <div class="winter__copy">
+          <p class="rh-kicker">{{ 'home.winterKicker' | t }}</p>
+          <h2 id="winter-title" class="winter__title">{{ 'home.winterTitle' | t }}</h2>
+          <p class="rh-lede">{{ 'home.winterCopy' | t }}</p>
+          <a class="rh-btn rh-btn--light" [routerLink]="['/shop', winter.slug]">
+            {{ 'home.winterCta' | t }}
+            <app-icon class="rh-flip-rtl" name="arrow-right" />
+          </a>
         </div>
       </section>
+    }
 
-      <section class="rh-page-section rh-deferred-section home-highlight" *ngIf="hasBestSellers || bestSellersState === 'error'">
-        <div class="rh-container rh-container--wide">
-          <div class="rh-section-heading">
-            <span class="rh-eyebrow">Best Sellers</span>
-            <h2>Pieces customers return to when polish matters.</h2>
-            <p>Trusted choices for workdays, occasions, and everything in between.</p>
-          </div>
-
-          <div class="home-products-grid" *ngIf="hasBestSellers; else bestSellersStateTemplate">
-            <app-product-card
-              *ngFor="let product of bestSellers; trackBy: trackById"
-              [product]="product"></app-product-card>
-          </div>
-
-          <ng-template #bestSellersStateTemplate>
-            <div class="home-status-card rh-error-state" *ngIf="bestSellersState === 'error'">
-              <h3>Best sellers are temporarily unavailable.</h3>
-              <p>You can keep browsing the catalog while this section reconnects.</p>
-            </div>
-          </ng-template>
-        </div>
-      </section>
-
-      <section class="rh-page-section rh-deferred-section" *ngIf="hasOffers || offersState === 'error'">
-        <div class="rh-container rh-container--wide">
-          <div class="rh-section-heading home-offers__heading">
+    <!-- Featured -->
+    @if (featured().length) {
+      <section class="rh-section" aria-labelledby="featured-title">
+        <div class="rh-wrap">
+          <div class="rh-head">
             <div>
-              <span class="rh-eyebrow">Current Offers</span>
-              <h2>
-                Selected reductions, presented with the same restraint as the rest of the store.
-              </h2>
+              <p class="rh-kicker">{{ 'home.featuredKicker' | t }}</p>
+              <h2 id="featured-title">{{ 'home.featuredTitle' | t }}</h2>
             </div>
-            <a class="rh-button rh-button--secondary" routerLink="/offers">View all offers</a>
+            <a class="rh-textlink" routerLink="/shop">
+              {{ 'common.viewAll' | t }}
+              <app-icon class="rh-flip-rtl" name="arrow-right" />
+            </a>
           </div>
-
-          <div class="home-products-grid" *ngIf="hasOffers; else offersStateTemplate">
-            <app-product-card
-              *ngFor="let product of offers; trackBy: trackById"
-              [product]="product"></app-product-card>
-          </div>
-
-          <ng-template #offersStateTemplate>
-            <div class="home-status-card rh-error-state" *ngIf="offersState === 'error'">
-              <h3>Offers are temporarily unavailable.</h3>
-              <p>The offers route still exists, but this preview could not be loaded just now.</p>
-            </div>
-          </ng-template>
-        </div>
-      </section>
-
-      <section class="rh-page-section rh-deferred-section">
-        <div class="rh-container rh-container--wide">
-          <div class="rh-section-heading">
-            <span class="rh-eyebrow">Featured Products</span>
-            <h2>A focused edit of tailoring, layering, and occasion-ready essentials.</h2>
-            <p>Considered pieces chosen to make building a refined wardrobe feel effortless.</p>
-          </div>
-
-          <div class="home-products-grid" *ngIf="featuredProducts.length > 0; else featuredStateTemplate">
-            <app-product-card
-              *ngFor="let product of featuredProducts; trackBy: trackById"
-              [product]="product"></app-product-card>
-          </div>
-
-          <ng-template #featuredStateTemplate>
-            <div class="home-status-card rh-error-state" *ngIf="featuredState === 'error'; else featuredEmpty">
-              <h3>Featured products are temporarily unavailable.</h3>
-              <p>We could not load the homepage product edit just now.</p>
-              <button class="rh-button rh-button--primary" type="button" (click)="retry()">
-                Retry homepage
-              </button>
-            </div>
-
-            <ng-template #featuredEmpty>
-              <div class="home-status-card rh-empty-state">
-                <h3>Featured products will appear here soon.</h3>
-                <p>No public products are currently flagged for the homepage feature grid.</p>
-              </div>
-            </ng-template>
-          </ng-template>
-        </div>
-      </section>
-
-      <section class="rh-page-section rh-deferred-section">
-        <div class="rh-container rh-container--wide">
-          <div class="home-editorial rh-surface-card">
-            <div class="home-editorial__content">
-              <span class="rh-eyebrow">Editorial Direction</span>
-              <h2>Rich House curates menswear for men who want clarity, confidence, and presence.</h2>
-              <p>
-                From structured tailoring to cleaner day-to-day essentials, the Rich House approach is
-                grounded in proportion, texture, and restraint rather than noise.
-              </p>
-              <p>
-                The result is a wardrobe that feels composed for the office, the ceremony, and every
-                setting in between.
-              </p>
-              <a class="rh-button rh-button--primary" routerLink="/shop">Explore the collection</a>
-            </div>
-
-            <div class="home-editorial__media" *ngIf="editorialProduct">
-              <img
-                [src]="editorialImageUrl"
-                [alt]="editorialProduct.name + ' editorial image'"
-                loading="lazy"
-                decoding="async"
-                [appImageFallback]="fallbackImage" />
-            </div>
+          <div class="rh-product-grid rh-product-grid--4">
+            @for (product of featured(); track product.id) {
+              <app-product-card [product]="product" />
+            }
           </div>
         </div>
       </section>
+    }
 
-      <section class="rh-page-section rh-deferred-section">
-        <div class="rh-container rh-container--wide">
-          <div class="rh-section-heading">
-            <span class="rh-eyebrow">Rich House Experience</span>
-            <h2>Thoughtful support for finding the right look.</h2>
-            <p>From first browse to final choice, the details are designed to make dressing well feel simpler.</p>
-          </div>
-
-          <div class="home-benefits">
-            <article class="home-benefits__card rh-surface-card" *ngFor="let benefit of benefits">
-              <div class="home-benefits__icon">
-                <i class="bi" [ngClass]="benefit.icon"></i>
-              </div>
-              <h3>{{ benefit.title }}</h3>
-              <p>{{ benefit.copy }}</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="rh-page-section rh-deferred-section home-assistance-section">
-        <div class="rh-container rh-container--wide">
-          <div class="home-assistance">
-            <div class="home-assistance__copy">
-              <span class="rh-eyebrow">Personal Assistance</span>
-              <h2>Need help choosing your look?</h2>
-              <p>
-                Speak with the Rich House team about sizing, availability, or arranging fitting
-                assistance for the pieces you are considering.
-              </p>
-            </div>
-
-            <div class="home-assistance__actions">
-              <a
-                *ngIf="whatsAppUrl"
-                class="rh-button home-assistance__primary"
-                [href]="whatsAppUrl"
-                target="_blank"
-                rel="noreferrer noopener">
-                <i class="bi bi-whatsapp"></i>
-                Ask on WhatsApp
-              </a>
-              <a class="rh-button home-assistance__secondary" routerLink="/contact">Contact Rich House</a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="rh-page-section rh-deferred-section">
-        <div class="rh-container">
-          <div class="home-social rh-surface-card">
-            <div class="home-social__copy">
-              <span class="rh-eyebrow">Follow Rich House</span>
-              <h2>Stay close to the latest arrivals and styling direction.</h2>
-              <p>Follow the collection, new arrivals, and considered ways to wear each piece.</p>
-            </div>
-
-            <div class="home-social__cards">
-              <a
-                *ngFor="let social of socialCards"
-                class="home-social__card"
-                [href]="social.url"
-                target="_blank"
-                rel="noreferrer noopener">
-                <i class="bi" [ngClass]="social.icon"></i>
+    <!-- Editorial -->
+    <section class="editorial rh-section rh-section--paper" aria-labelledby="editorial-title">
+      <div class="rh-wrap editorial__grid">
+        <figure class="editorial__fig editorial__fig--a">
+          <img
+            src="assets/editorial/editorial-portrait-1000.webp"
+            srcset="assets/editorial/editorial-portrait-600.webp 600w, assets/editorial/editorial-portrait-1000.webp 1000w"
+            sizes="(min-width: 64rem) 30vw, 60vw"
+            [alt]="'home.editorialAlt' | t"
+            width="1000"
+            height="1250"
+            loading="lazy"
+            decoding="async" />
+        </figure>
+        <div class="editorial__copy">
+          <p class="rh-kicker">{{ 'home.editorialKicker' | t }}</p>
+          <h2 id="editorial-title" class="rh-title">{{ 'home.editorialTitle' | t }}</h2>
+          <p class="rh-lede">{{ 'home.editorialCopy' | t }}</p>
+          <ul class="pillars">
+            @for (pillar of pillars; track pillar.title) {
+              <li class="pillar">
+                <app-icon class="pillar__icon" [name]="pillar.icon" />
                 <div>
-                  <strong>{{ social.label }}</strong>
-                  <p>{{ social.copy }}</p>
+                  <h3 class="pillar__title">{{ pillar.title | t }}</h3>
+                  <p class="pillar__copy">{{ pillar.copy | t }}</p>
                 </div>
-              </a>
+              </li>
+            }
+          </ul>
+          <a class="rh-textlink" routerLink="/about">
+            {{ 'nav.about' | t }}
+            <app-icon class="rh-flip-rtl" name="arrow-right" />
+          </a>
+        </div>
+        <figure class="editorial__fig editorial__fig--b">
+          <img
+            src="assets/editorial/editorial-street-1000.webp"
+            srcset="assets/editorial/editorial-street-600.webp 600w, assets/editorial/editorial-street-1000.webp 1000w"
+            sizes="(min-width: 64rem) 22vw, 40vw"
+            [alt]="'home.editorialAlt2' | t"
+            width="1000"
+            height="1250"
+            loading="lazy"
+            decoding="async" />
+        </figure>
+      </div>
+    </section>
 
+    <!-- Product rails -->
+    @for (rail of rails(); track rail.id) {
+      <section class="rh-section rail" [attr.aria-labelledby]="'rail-' + rail.id">
+        <div class="rh-wrap">
+          <div class="rh-head">
+            <div>
+              <p class="rh-kicker">{{ rail.kicker | t }}</p>
+              <h2 [id]="'rail-' + rail.id">{{ rail.title | t }}</h2>
             </div>
+            <a class="rh-textlink" [routerLink]="rail.link" [queryParams]="rail.queryParams">
+              {{ 'common.viewAll' | t }}
+              <app-icon class="rh-flip-rtl" name="arrow-right" />
+            </a>
+          </div>
+          <div class="rh-product-grid rh-product-grid--4">
+            @for (product of rail.products; track product.id) {
+              <app-product-card [product]="product" />
+            }
           </div>
         </div>
       </section>
-    </ng-container>
-  </ng-container>
+    }
+  }
 
-  <ng-template #pageState>
-    <section class="rh-page-section">
-      <div class="rh-container rh-container--wide">
-        <div class="rh-error-state">
-          <h2>{{ errorTitle || 'Homepage unavailable' }}</h2>
-          <p>{{ errorMessage }}</p>
-          <button class="rh-button rh-button--primary" type="button" (click)="retry()">
-            {{ errorActionLabel }}
+  @default {
+    <section class="rh-section">
+      <div class="rh-state" role="alert">
+        <span class="rh-state__mark" aria-hidden="true"><app-icon name="hanger" /></span>
+        <h2>{{ errorTitleKey() | t }}</h2>
+        <p>{{ errorCopyKey() | t }}</p>
+        <div class="rh-state__actions">
+          <button class="rh-btn" type="button" (click)="retry()">
+            {{ (errorKind() === 'unauthorized' ? 'error.signIn' : 'common.retry') | t }}
           </button>
+          <a class="rh-btn rh-btn--outline" routerLink="/contact">{{ 'nav.contact' | t }}</a>
         </div>
       </div>
     </section>
-  </ng-template>
+  }
+}
 
-  <ng-template #loadingState>
-    <section class="rh-page-section">
-      <div class="rh-container rh-container--wide">
-        <div class="home-skeleton-grid">
-          <div class="home-skeleton" *ngFor="let _ of [1, 2, 3, 4]"></div>
-        </div>
+<!-- Stores -->
+<section class="stores rh-section rh-section--sand" aria-labelledby="stores-title">
+  <div class="rh-wrap">
+    <div class="rh-head">
+      <div>
+        <p class="rh-kicker">{{ 'home.storesKicker' | t }}</p>
+        <h2 id="stores-title">{{ 'home.storesTitle' | t }}</h2>
       </div>
-    </section>
-  </ng-template>
-</div>
+      <a class="rh-textlink" routerLink="/contact" fragment="stores">
+        {{ 'home.storesAll' | t }}
+        <app-icon class="rh-flip-rtl" name="arrow-right" />
+      </a>
+    </div>
+    <ul class="stores__list">
+      @for (store of stores; track store.id; let index = $index) {
+        <li class="store">
+          <span class="store__index" aria-hidden="true">0{{ index + 1 }}</span>
+          <h3 class="store__name">{{ i18n.pick(store.name, store.nameAr) }}</h3>
+          <p class="store__address">{{ i18n.pick(store.address, store.addressAr) }}</p>
+          <a
+            class="rh-textlink"
+            [href]="store.directionsUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            [attr.aria-label]="'contact.directionsAria' | t: { name: i18n.pick(store.name, store.nameAr) }">
+            <app-icon name="pin" />
+            {{ 'contact.directions' | t }}
+          </a>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- WhatsApp help -->
+@if (whatsAppUrl) {
+  <section class="assist rh-section--tight" aria-labelledby="assist-title">
+    <div class="rh-wrap assist__inner">
+      <div>
+        <h2 id="assist-title" class="assist__title">{{ 'home.whatsappTitle' | t }}</h2>
+        <p class="assist__copy">{{ 'home.whatsappCopy' | t }}</p>
+      </div>
+      <a class="rh-btn rh-btn--whatsapp" [href]="whatsAppUrl" target="_blank" rel="noopener noreferrer">
+        <app-icon name="whatsapp" />
+        {{ 'home.whatsappCta' | t }}
+        <span class="rh-sr-only">{{ 'common.newTab' | t }}</span>
+      </a>
+    </div>
+  </section>
+}

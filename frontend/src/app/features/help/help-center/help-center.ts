@@ -1,50 +1,28 @@
-import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import {
+  buildMailtoUrl,
   buildWhatsAppUrl,
   publicSiteSettings,
-  richHouseBrand,
   richHouseStoreLocations,
 } from '../../../core/config/site-settings.config';
+import { I18nService } from '../../../core/i18n/i18n.service';
+import { TranslatePipe } from '../../../core/i18n/translate.pipe';
+import { IconComponent } from '../../../shared/components/icon/icon';
 
 @Component({
   selector: 'app-help-center',
-  imports: [CommonModule, RouterLink],
+  imports: [TranslatePipe, IconComponent],
   templateUrl: './help-center.html',
   styleUrl: './help-center.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HelpCenter {
-  readonly brand = richHouseBrand;
-  readonly publicSiteSettings = publicSiteSettings;
-  readonly storeLocations = richHouseStoreLocations;
-  readonly whatsAppUrl = buildWhatsAppUrl(publicSiteSettings.WhatsAppNumber);
+  readonly i18n = inject(I18nService);
+  readonly settings = publicSiteSettings;
+  readonly stores = richHouseStoreLocations;
+  readonly mailto = buildMailtoUrl();
 
-  readonly channels = [
-    {
-      label: 'Facebook',
-      icon: 'bi-facebook',
-      url: publicSiteSettings.FacebookUrl,
-      copy: 'Use Facebook for collection updates, showroom-style posts, and direct customer conversations.',
-    },
-    {
-      label: 'Instagram',
-      icon: 'bi-instagram',
-      url: publicSiteSettings.InstagramUrl,
-      copy: 'Use Instagram for styling inspiration, arrivals, and visual updates from Rich House.',
-    },
-  ] as const;
-
-  readonly helpTopics = [
-    'Choosing the right category for an occasion or dress code.',
-    'Checking availability, offer visibility, and current product presentation.',
-    'Getting a clearer feel for sizes before placing an order.',
-  ] as const;
-
-  readonly contactNotes = [
-    'Include the product name or route if your question is about a specific piece.',
-    'If you already placed an order, include the order reference so support can reply faster later.',
-    'Use the official Rich House social profiles listed below so your message reaches the right channel.',
-  ] as const;
+  get whatsAppUrl(): string | null {
+    return buildWhatsAppUrl(publicSiteSettings.WhatsAppNumber, this.i18n.t('wa.inquiry'));
+  }
 }

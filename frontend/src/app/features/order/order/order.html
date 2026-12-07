@@ -1,127 +1,70 @@
-<section class="review-order-page rh-page-section">
-  <div class="rh-container rh-container--wide">
-    <nav aria-label="breadcrumb" class="review-order__breadcrumb">
-      <ol class="breadcrumb mb-0">
-        <li class="breadcrumb-item">
-          <a routerLink="/cart" class="text-decoration-none text-muted">Cart</a>
-        </li>
-        <li class="breadcrumb-item active" aria-current="page">Review Your Order</li>
-      </ol>
-    </nav>
+<section class="review rh-section--tight">
+  <div class="rh-wrap rh-wrap--narrow">
+    <a class="rh-textlink review__back" routerLink="/cart">
+      <app-icon class="rh-flip-rtl" name="arrow-left" />
+      {{ 'order.back' | t }}
+    </a>
+    <p class="rh-kicker">{{ 'order.kicker' | t }}</p>
+    <h1 class="review__title">{{ 'order.title' | t }}</h1>
 
-    <div *ngIf="loading" class="review-order__loading rh-surface-card">
-      <div class="spinner-border text-dark" role="status" aria-hidden="true"></div>
-      <p>Loading your order review...</p>
-    </div>
-
-    <ng-container *ngIf="!loading">
-      <div class="review-order__layout" *ngIf="hasItems; else emptyOrder">
-        <section class="review-order__items rh-surface-card">
-          <header class="review-order__header">
-            <span class="rh-eyebrow">Checkout</span>
-            <h1>Review Your Order</h1>
-            <p>
-              Confirm your cart items, then continue the conversation with Rich House on WhatsApp.
-            </p>
-          </header>
-
-          <article
-            class="review-order__item"
-            *ngFor="let item of cartData?.items; trackBy: trackByCartItem"
-          >
-            <div class="review-order__image-wrap">
-              <img
-                [src]="resolveImage(item.productImage)"
-                [alt]="item.productName"
-                [appImageFallback]="fallbackImage"
-              />
-            </div>
-
-            <div class="review-order__item-copy">
-              <h2>{{ item.productName }}</h2>
-
-              <dl class="review-order__details">
-                <div *ngIf="item.size">
-                  <dt>Selected size</dt>
-                  <dd>{{ item.size }}</dd>
-                </div>
-                <div *ngIf="item.color">
-                  <dt>Selected color</dt>
-                  <dd>{{ item.color }}</dd>
-                </div>
-                <div>
-                  <dt>Quantity</dt>
-                  <dd>{{ item.quantity }}</dd>
-                </div>
-                <div>
-                  <dt>Unit price</dt>
-                  <dd>{{ item.unitPrice | egpPrice }}</dd>
-                </div>
-                <div>
-                  <dt>Item subtotal</dt>
-                  <dd>{{ item.totalItemPrice | egpPrice }}</dd>
-                </div>
-              </dl>
-            </div>
-          </article>
-        </section>
-
-        <aside class="review-order__summary rh-surface-card">
-          <h2>Order Summary</h2>
-
-          <div class="review-order__summary-row">
-            <span>Items</span>
-            <strong>{{ cartData?.totalCount }}</strong>
-          </div>
-
-          <div class="review-order__summary-row">
-            <span>Order total</span>
-            <strong>{{ cartData?.totalPrice | egpPrice }}</strong>
-          </div>
-
-          <label class="review-order__notes-label" for="orderNotes">Order notes (optional)</label>
-          <textarea
-            id="orderNotes"
-            class="rh-textarea review-order__notes"
-            name="orderNotes"
-            rows="4"
-            [(ngModel)]="notes"
-            placeholder="Add any detail you want Rich House to see in your WhatsApp message."
-          ></textarea>
-
-          <p class="review-order__notes-copy">
-            Your message will include the current cart items and total exactly as shown here.
-          </p>
-
-          <app-whatsapp-button
-            *ngIf="whatsAppMessage as message"
-            [block]="true"
-            [message]="message"
-            label="Continue on WhatsApp"
-            ariaLabel="Continue your Rich House order on WhatsApp"
-          >
-          </app-whatsapp-button>
-
-          <a class="rh-button rh-button--secondary review-order__back-link" routerLink="/cart">
-            Back to cart
-          </a>
-        </aside>
+    @if (loading()) {
+      <p class="review__status" role="status">{{ 'cart.loading' | t }}</p>
+    } @else if (!items().length) {
+      <div class="rh-state">
+        <h2>{{ 'cart.emptyTitle' | t }}</h2>
+        <p>{{ 'cart.emptyCopy' | t }}</p>
+        <a class="rh-btn" routerLink="/shop">{{ 'cart.continue' | t }}</a>
       </div>
-    </ng-container>
+    } @else {
+      <ul class="review__list">
+        @for (item of items(); track key(item)) {
+          <li class="review__item">
+            <img
+              [src]="image(item)"
+              [alt]="item.productName"
+              width="96"
+              height="120"
+              loading="lazy"
+              [appImageFallback]="imageFallbacks(item)" />
+            <div>
+              <p class="review__name" dir="auto">{{ item.productName }}</p>
+              <p class="review__meta">
+                @if (item.color) {
+                  <span>{{ 'cart.colour' | t }}: {{ item.color | colourName }}</span>
+                }
+                @if (item.size) {
+                  <span>{{ 'cart.size' | t }}: {{ item.size }}</span>
+                }
+                <span>{{ 'cart.quantity' | t }}: {{ item.quantity }}</span>
+              </p>
+            </div>
+            <p class="review__price">{{ item.unitPrice * item.quantity | egpPrice }}</p>
+          </li>
+        }
+      </ul>
+      <p class="review__total">
+        <span>{{ 'cart.total' | t }}</span>
+        <strong>{{ total() | egpPrice }}</strong>
+      </p>
+      <div class="rh-field">
+        <label class="rh-label" for="review-notes">{{ 'cart.notes' | t }}</label>
+        <textarea
+          id="review-notes"
+          class="rh-control"
+          rows="3"
+          maxlength="500"
+          [ngModel]="notes()"
+          (ngModelChange)="notes.set($event)"
+          [placeholder]="'cart.notesPlaceholder' | t"></textarea>
+      </div>
+      @if (whatsAppHref(); as href) {
+        <a class="rh-btn rh-btn--whatsapp rh-btn--block review__cta" [href]="href" target="_blank" rel="noopener noreferrer">
+          <app-icon name="whatsapp" />
+          {{ 'cart.orderAll' | t }}
+          <span class="rh-sr-only">{{ 'common.newTab' | t }}</span>
+        </a>
+      }
+      <p class="review__note">{{ 'cart.whatsappNote' | t }}</p>
+    }
   </div>
 </section>
-
-<ng-template #emptyOrder>
-  <section class="review-order__empty rh-surface-card">
-    <span class="rh-eyebrow">Checkout</span>
-    <h1>Review Your Order</h1>
-    <p>
-      Your cart is empty right now. Add a product to your bag, then return here to continue on
-      WhatsApp.
-    </p>
-    <div class="review-order__empty-actions">
-      <a class="rh-button rh-button--primary" routerLink="/shop">Browse the collection</a>
-      <a class="rh-button rh-button--secondary" routerLink="/cart">Back to cart</a>
-    </div>
-  </section>
-</ng-template>

@@ -7,72 +7,85 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Premium menswear, suits, shirts and formalwear from Rich House."
+      content="RICH HOUSE: men&#39;s suits, wedding suits, blazers and formalwear, tailored for every occasion. Visit our stores in Nasr City and Mohandessin or order via WhatsApp."
     />
     <meta
       name="keywords"
-      content="Rich House, Rich House Egypt, menswear, formalwear, men suits, shirts, belts, shoes, wedding suits, Cairo fashion"
+      content="Rich House, Rich House Egypt, men suits, wedding suits, tuxedo, formalwear, blazers, menswear, shirts, ties, belts, shoes, Cairo fashion"
     />
     <meta name="robots" content="index,follow" />
     <meta name="application-name" content="Rich House" />
     <meta name="apple-mobile-web-app-title" content="Rich House" />
-    <meta name="theme-color" content="#171614" />
-    <meta name="msapplication-TileColor" content="#171614" />
-    <meta name="msapplication-config" content="/browserconfig.xml?v=4" />
+    <meta name="theme-color" content="#1B1A18" />
+    <meta name="msapplication-TileColor" content="#1B1A18" />
+    <meta name="msapplication-config" content="/browserconfig.xml?v=5" />
     <meta property="og:site_name" content="Rich House" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Rich House" />
     <meta
       property="og:description"
-      content="Premium menswear, suits, shirts and formalwear from Rich House."
+      content="RICH HOUSE: men&#39;s suits, wedding suits, blazers and formalwear, tailored for every occasion. Visit our stores in Nasr City and Mohandessin or order via WhatsApp."
     />
     <meta property="og:url" content="https://www.richhouseeg.com/" />
-    <meta property="og:image" content="https://www.richhouseeg.com/assets/brand/rich-house-logo.webp" />
+    <meta property="og:image" content="https://www.richhouseeg.com/assets/brand/rh-social-1200x630.png" />
     <meta property="og:image:alt" content="Rich House" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Rich House" />
     <meta
       name="twitter:description"
-      content="Premium menswear, suits, shirts and formalwear from Rich House."
+      content="RICH HOUSE: men&#39;s suits, wedding suits, blazers and formalwear, tailored for every occasion. Visit our stores in Nasr City and Mohandessin or order via WhatsApp."
     />
-    <meta name="twitter:image" content="https://www.richhouseeg.com/assets/brand/rich-house-logo.webp" />
+    <meta name="twitter:image" content="https://www.richhouseeg.com/assets/brand/rh-social-1200x630.png" />
     <meta name="twitter:image:alt" content="Rich House" />
-    <link rel="icon" type="image/svg+xml" href="assets/brand/rich-house-mark.svg?v=5" />
-    <link rel="icon" type="image/png" sizes="48x48" href="assets/brand/favicon-48x48.png?v=5" />
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32x32.png?v=5" />
-    <link rel="icon" type="image/png" sizes="16x16" href="assets/brand/favicon-16x16.png?v=5" />
-    <link rel="shortcut icon" href="assets/brand/favicon-32x32.png?v=5" />
-    <link rel="apple-touch-icon" sizes="192x192" href="assets/brand/rich-house-icon-192.png?v=5" />
+    <link rel="icon" type="image/svg+xml" href="assets/brand/rich-house-favicon.svg?v=6" />
+    <link rel="icon" type="image/png" sizes="48x48" href="assets/brand/rh-favicon-48.png?v=6" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/rh-favicon-32.png?v=6" />
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/brand/rh-favicon-16.png?v=6" />
+    <link rel="shortcut icon" href="assets/brand/rh-favicon-32.png?v=6" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/rh-apple-touch-icon-180.png?v=6" />
     <link rel="canonical" href="https://www.richhouseeg.com/" />
-    <link rel="manifest" href="manifest.webmanifest?v=4" />
-    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/manrope-latin-variable.woff2" crossorigin />
-    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/cormorant-garamond-latin-variable.woff2" crossorigin />
+    <link rel="manifest" href="manifest.webmanifest?v=5" />
     <script>
       (() => {
+        let lang = 'en';
+        try { lang = localStorage.getItem('rich_house_language') === 'ar' ? 'ar' : 'en'; } catch {}
         const path = window.location.pathname.replace(/\/+$/, '') || '/';
-        if (path !== '/' && path !== '/home' && path !== '/about') return;
-
-        const mobile = window.matchMedia('(max-width: 48rem)').matches;
+        const storefront = !/^\/(?:admin|dashboard|login|register|confirmemail)(?:\/|$)/.test(path);
+        if (storefront && lang === 'ar') {
+          document.documentElement.lang = 'ar';
+          document.documentElement.dir = 'rtl';
+          document.documentElement.classList.add('rh-lang-ar');
+          const font = document.createElement('link');
+          font.rel = 'preload';
+          font.as = 'font';
+          font.type = 'font/woff2';
+          font.crossOrigin = 'anonymous';
+          font.href = 'assets/fonts/ibm-plex-sans-arabic-arabic-normal-400.woff2';
+          document.head.appendChild(font);
+        }
+        if (path !== '/' && path !== '/home') return;
         const preload = document.createElement('link');
         preload.rel = 'preload';
         preload.as = 'image';
         preload.fetchPriority = 'high';
-        if (mobile) {
-          preload.href = 'assets/hero/rich-house-suit-hero-mobile-820.webp?v=20261004';
-          preload.imageSrcset =
-            'assets/hero/rich-house-suit-hero-mobile-820.webp?v=20261004 820w, assets/hero/rich-house-suit-hero-mobile.webp?v=20260729 1080w';
-          preload.imageSizes = '100vw';
-        } else {
-          preload.href = 'assets/hero/rich-house-suit-hero-poster.webp?v=20260729';
-        }
+        // Mirrors the home hero <picture>: portrait crop for phones, wide photo otherwise.
+        const phone = window.matchMedia('(max-width: 47.99rem)').matches;
+        preload.href = phone
+          ? 'assets/editorial/hero-tailoring-m-640.webp'
+          : 'assets/editorial/hero-tailoring-1672.webp';
+        preload.imageSrcset = phone
+          ? 'assets/editorial/hero-tailoring-m-480.webp 480w, assets/editorial/hero-tailoring-m-640.webp 640w'
+          : 'assets/editorial/hero-tailoring-960.webp 960w, assets/editorial/hero-tailoring-1280.webp 1280w, assets/editorial/hero-tailoring-1672.webp 1672w';
+        preload.imageSizes = '100vw';
         document.head.appendChild(preload);
       })();
     </script>
     <style>
-      .rh-boot-shell{height:94px;background:#fcf9f5;color:#211f1b;font-family:Georgia,serif}
-      .rh-boot-shell__notice{height:27px;background:#171614}
-      .rh-boot-shell__brand{height:67px;display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid rgba(25,22,19,.1);font-size:21px}
-      .rh-boot-shell__mark{color:#f17e01;font:600 18px Arial,sans-serif}
+      html{background:#F6F3EE}
+      .rh-boot-shell{background:#F6F3EE;color:#1B1A18}
+      .rh-boot-shell__notice{height:32px;background:#1B1A18}
+      .rh-boot-shell__brand{height:64px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid #E4DFD7;font:400 18px/1 Georgia,'Times New Roman',serif;letter-spacing:.32em;padding-inline-start:.32em}
+      @media (min-width:64rem){.rh-boot-shell__brand{height:80px;font-size:22px}}
     </style>
     <script id="rich-house-structured-data" type="application/ld+json">
       [
@@ -81,38 +94,59 @@
           "@type": "Organization",
           "name": "Rich House",
           "url": "https://www.richhouseeg.com/",
-          "logo": "https://www.richhouseeg.com/assets/brand/rich-house-logo-transparent.png",
+          "logo": "https://www.richhouseeg.com/assets/brand/rh-icon-512.png",
           "sameAs": [
             "https://www.facebook.com/share/1YQkSUeoBj/?mibextid=wwXIfr",
-            "https://www.instagram.com/rich.house01?igsh=MWhwZzF6ZGw2dnp2cA%3D%3D&utm_source=qr",
+            "https://www.instagram.com/rich_houseeg/",
             "https://wa.me/201024682081"
-          ]
+          ],
+          "email": "c.s@richhouseeg.com",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "customer service",
+            "email": "c.s@richhouseeg.com",
+            "availableLanguage": ["English", "Arabic"]
+          }
         },
         {
           "@context": "https://schema.org",
           "@type": "ClothingStore",
           "name": "Rich House",
           "url": "https://www.richhouseeg.com/",
-          "image": "https://www.richhouseeg.com/assets/brand/rich-house-logo.webp",
-          "logo": "https://www.richhouseeg.com/assets/brand/rich-house-logo-transparent.png",
+          "image": "https://www.richhouseeg.com/assets/brand/rh-social-1200x630.png",
+          "logo": "https://www.richhouseeg.com/assets/brand/rh-icon-512.png",
+          "email": "c.s@richhouseeg.com",
           "department": [
             {
               "@type": "Place",
-              "name": "Nasr City Branch",
+              "name": "RICH HOUSE Nasr City",
               "url": "https://www.google.com/maps/search/?api=1&query=23%20Abbas%20El%20Akkad%20Street%2C%20Nasr%20City%2C%20Cairo%2C%20Egypt",
               "address": {
                 "@type": "PostalAddress",
-                "streetAddress": "23 Abbas El Akkad Street, Nasr City, Cairo, Egypt",
+                "streetAddress": "23 Abbas El Akkad St, Nasr City",
+                "addressLocality": "Cairo",
                 "addressCountry": "EG"
               }
             },
             {
               "@type": "Place",
-              "name": "Mohandessin Branch",
+              "name": "RICH HOUSE Mohandessin, Shehab",
               "url": "https://www.google.com/maps/search/?api=1&query=41%20Shehab%20Street%2C%20Mohandessin%2C%20Giza%2C%20Egypt",
               "address": {
                 "@type": "PostalAddress",
-                "streetAddress": "41 Shehab Street, Mohandessin, Giza, Egypt",
+                "streetAddress": "41 Shehab St, Mohandessin",
+                "addressLocality": "Giza",
+                "addressCountry": "EG"
+              }
+            },
+            {
+              "@type": "Place",
+              "name": "RICH HOUSE Mohandessin, Geziret El Arab",
+              "url": "https://www.google.com/maps/search/?api=1&query=33%20Geziret%20El%20Arab%20Street%2C%20Mohandessin%2C%20Giza%2C%20Egypt",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "33 Geziret El Arab St, Mohandessin",
+                "addressLocality": "Giza",
                 "addressCountry": "EG"
               }
             }
@@ -123,7 +157,7 @@
           "@type": "WebSite",
           "name": "Rich House",
           "alternateName": "Rich House",
-          "description": "Premium menswear, suits, shirts and formalwear from Rich House.",
+          "description": "RICH HOUSE: men's suits, wedding suits, blazers and formalwear, tailored for every occasion.",
           "url": "https://www.richhouseeg.com/",
           "potentialAction": {
             "@type": "SearchAction",
@@ -138,10 +172,7 @@
     <app-root>
       <div class="rh-boot-shell" aria-hidden="true">
         <div class="rh-boot-shell__notice"></div>
-        <div class="rh-boot-shell__brand">
-          <span class="rh-boot-shell__mark">RH</span>
-          <span>Rich House</span>
-        </div>
+        <div class="rh-boot-shell__brand">RICH HOUSE</div>
       </div>
     </app-root>
   </body>

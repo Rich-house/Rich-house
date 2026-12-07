@@ -1,98 +1,147 @@
-<footer class="site-footer">
-  <div class="rh-container rh-container--wide">
-    <div class="site-footer__grid">
-      <section class="site-footer__brand">
-        <a class="site-footer__brand-link rh-brand-lockup" routerLink="/" aria-label="Rich House home">
-          <picture>
-            <source
-              srcset="assets/brand/rich-house-logo-128.webp 128w, assets/brand/rich-house-logo-small.webp 415w"
-              sizes="64px"
-              type="image/webp" />
-            <img
-              class="rh-brand-logo rh-brand-logo--footer"
-              src="assets/brand/rich-house-logo-transparent.png"
-              srcset="assets/brand/rich-house-logo-128.webp 128w, assets/brand/rich-house-logo-small.webp 415w"
-              sizes="64px"
-              alt="Rich House"
-              width="949"
-              height="960" />
-          </picture>
-          <span class="site-footer__brand-name">Rich House</span>
-        </a>
-        <p class="site-footer__brand-statement">
-          Premium menswear shaped around refined tailoring, elevated essentials, and a calmer
-          approach to occasion dressing.
-        </p>
-
-        <div class="site-footer__socials">
-          <a
-            class="site-footer__social"
-            [href]="publicSiteSettings.FacebookUrl"
-            target="_blank"
-            rel="noreferrer noopener"
-            aria-label="Follow Rich House on Facebook">
-            <i class="bi bi-facebook"></i>
-            <span>Facebook</span>
+<footer class="rh-footer rh-on-dark">
+  <div class="rh-footer__wrap rh-footer__main">
+    <!-- Brand: always visible (also on mobile) -->
+    <div class="rh-footer__brand">
+      <a class="rh-footer__logo" routerLink="/" [attr.aria-label]="'header.homeAria' | t">
+        <app-logo />
+      </a>
+      <p class="rh-footer__tagline">{{ 'footer.tagline' | t }}</p>
+      <ul class="rh-footer__social" [attr.aria-label]="'footer.social' | t">
+        <li>
+          <a [href]="settings.InstagramUrl" target="_blank" rel="noopener noreferrer">
+            <app-icon name="instagram" />
+            <span class="rh-sr-only">{{ 'footer.instagram' | t }} {{ 'common.newTab' | t }}</span>
           </a>
-
-          <a
-            class="site-footer__social"
-            [href]="publicSiteSettings.InstagramUrl"
-            target="_blank"
-            rel="noreferrer noopener"
-            aria-label="Follow Rich House on Instagram">
-            <i class="bi bi-instagram"></i>
-            <span>Instagram</span>
+        </li>
+        <li>
+          <a [href]="settings.FacebookUrl" target="_blank" rel="noopener noreferrer">
+            <app-icon name="facebook" />
+            <span class="rh-sr-only">{{ 'footer.facebook' | t }} {{ 'common.newTab' | t }}</span>
           </a>
-        </div>
-
-        <div class="site-footer__locations">
-          <a
-            class="site-footer__location"
-            *ngFor="let location of storeLocations"
-            [href]="location.directionsUrl"
-            target="_blank"
-            rel="noreferrer noopener">
-            <strong>{{ location.name }}</strong>
-            <span>{{ location.address }}</span>
-          </a>
-        </div>
-      </section>
-
-      <section class="site-footer__column">
-        <span class="site-footer__eyebrow">Customer Care</span>
-        <h3>Help</h3>
-        <div class="site-footer__links">
-          <a *ngFor="let link of informationLinks" [routerLink]="link.route">{{ link.label }}</a>
-        </div>
-      </section>
-
-      <section class="site-footer__column">
-        <span class="site-footer__eyebrow">Quick Links</span>
-        <h3>Explore</h3>
-        <nav class="site-footer__links" aria-label="Footer primary navigation">
-          <a *ngFor="let link of navigationLinks" [routerLink]="link.route">{{ link.label }}</a>
-        </nav>
-      </section>
-
-      <section class="site-footer__column">
-        <span class="site-footer__eyebrow">Collection</span>
-        <h3>Categories</h3>
-        <div class="site-footer__links">
-          <a
-            *ngFor="let category of categories; trackBy: trackByCategoryId"
-            [routerLink]="category.slug ? ['/shop', category.slug] : ['/shop']">
-            {{ category.name }}
-          </a>
-          <a routerLink="/shop" *ngIf="categories.length === 0">Shop All</a>
-          <a routerLink="/shop" *ngIf="categories.length > 0">Shop all categories</a>
-        </div>
-      </section>
+        </li>
+        @if (whatsAppUrl) {
+          <li>
+            <a [href]="whatsAppUrl" target="_blank" rel="noopener noreferrer">
+              <app-icon name="whatsapp" />
+              <span class="rh-sr-only">{{ 'footer.whatsapp' | t }} {{ 'common.newTab' | t }}</span>
+            </a>
+          </li>
+        }
+      </ul>
     </div>
 
-    <div class="site-footer__bottom">
-      <p>© {{ currentYear }} {{ brand.name }}. All rights reserved.</p>
-      <p>Modern tailoring, occasionwear, and everyday polish.</p>
+    <!-- Company -->
+    <nav class="rh-footer__col" aria-labelledby="footer-h-company">
+      <h2 class="rh-footer__heading" id="footer-h-company">
+        @if (compact()) {
+          <button
+            type="button"
+            class="rh-footer__toggle"
+            [attr.aria-expanded]="isOpen('company')"
+            aria-controls="footer-company"
+            (click)="toggle('company')">
+            <span>{{ 'footer.company' | t }}</span>
+            <app-icon [name]="isOpen('company') ? 'minus' : 'plus'" />
+          </button>
+        } @else {
+          {{ 'footer.company' | t }}
+        }
+      </h2>
+      <ul id="footer-company" class="rh-footer__links" [hidden]="compact() && !isOpen('company')">
+        <li><a routerLink="/about">{{ 'nav.about' | t }}</a></li>
+        <li><a routerLink="/contact" fragment="stores">{{ 'nav.stores' | t }}</a></li>
+        <li><a routerLink="/contact">{{ 'nav.contact' | t }}</a></li>
+      </ul>
+    </nav>
+
+    <!-- Collections: every real category, in two compact columns -->
+    <nav class="rh-footer__col rh-footer__col--wide" aria-labelledby="footer-h-collections">
+      <h2 class="rh-footer__heading" id="footer-h-collections">
+        @if (compact()) {
+          <button
+            type="button"
+            class="rh-footer__toggle"
+            [attr.aria-expanded]="isOpen('collections')"
+            aria-controls="footer-collections"
+            (click)="toggle('collections')">
+            <span>{{ 'footer.collection' | t }}</span>
+            <app-icon [name]="isOpen('collections') ? 'minus' : 'plus'" />
+          </button>
+        } @else {
+          {{ 'footer.collection' | t }}
+        }
+      </h2>
+      <ul
+        id="footer-collections"
+        class="rh-footer__links rh-footer__links--2col"
+        [hidden]="compact() && !isOpen('collections')">
+        @for (category of categories(); track category.id) {
+          <li><a [routerLink]="['/shop', category.slug]">{{ category.name | categoryName }}</a></li>
+        }
+        <li><a routerLink="/offers">{{ 'nav.offers' | t }}</a></li>
+        <li><a routerLink="/shop">{{ 'footer.shopAll' | t }}</a></li>
+      </ul>
+    </nav>
+
+    <!-- Contact & social -->
+    <div class="rh-footer__col" role="group" aria-labelledby="footer-h-contact">
+      <h2 class="rh-footer__heading" id="footer-h-contact">
+        @if (compact()) {
+          <button
+            type="button"
+            class="rh-footer__toggle"
+            [attr.aria-expanded]="isOpen('contact')"
+            aria-controls="footer-contact"
+            (click)="toggle('contact')">
+            <span>{{ 'footer.contactSocial' | t }}</span>
+            <app-icon [name]="isOpen('contact') ? 'minus' : 'plus'" />
+          </button>
+        } @else {
+          {{ 'footer.contactSocial' | t }}
+        }
+      </h2>
+      <ul
+        id="footer-contact"
+        class="rh-footer__links rh-footer__links--icons"
+        [hidden]="compact() && !isOpen('contact')">
+        @if (whatsAppUrl) {
+          <li>
+            <a [href]="whatsAppUrl" target="_blank" rel="noopener noreferrer">
+              <app-icon name="whatsapp" />
+              <span>{{ 'footer.whatsapp' | t }}</span>
+              <span class="rh-sr-only">{{ 'common.newTab' | t }}</span>
+            </a>
+          </li>
+        }
+        <li>
+          <a [href]="mailto">
+            <app-icon name="mail" />
+            <span dir="ltr">{{ settings.PublicEmail }}</span>
+          </a>
+        </li>
+        <li>
+          <a [href]="settings.InstagramUrl" target="_blank" rel="noopener noreferrer">
+            <app-icon name="instagram" />
+            <span>{{ 'footer.instagram' | t }}</span>
+            <span class="rh-sr-only">{{ 'common.newTab' | t }}</span>
+          </a>
+        </li>
+        <li>
+          <a [href]="settings.FacebookUrl" target="_blank" rel="noopener noreferrer">
+            <app-icon name="facebook" />
+            <span>{{ 'footer.facebook' | t }}</span>
+            <span class="rh-sr-only">{{ 'common.newTab' | t }}</span>
+          </a>
+        </li>
+      </ul>
     </div>
+  </div>
+
+  <div class="rh-footer__wrap rh-footer__base">
+    <p>{{ 'footer.rights' | t: { year: year } }}</p>
+    <nav class="rh-footer__legal" [attr.aria-label]="'footer.legal' | t">
+      <a routerLink="/privacy">{{ 'footer.privacy' | t }}</a>
+      <a routerLink="/terms">{{ 'footer.terms' | t }}</a>
+    </nav>
   </div>
 </footer>

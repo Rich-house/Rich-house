@@ -1,304 +1,397 @@
-<section class="details-page rh-page-section" *ngIf="!loading && product; else loadingTemplate">
-  <div class="rh-container rh-container--product">
-    <nav aria-label="breadcrumb" class="details-breadcrumb">
+@if (loading()) {
+  <section class="pdp rh-wrap" aria-busy="true">
+    <p class="rh-sr-only" role="status">{{ 'common.loading' | t }}</p>
+    <div class="pdp__grid" aria-hidden="true">
+      <div class="pdp__stage rh-shimmer"></div>
+      <div class="pdp__skeleton">
+        <span class="rh-shimmer"></span>
+        <span class="rh-shimmer"></span>
+        <span class="rh-shimmer"></span>
+      </div>
+    </div>
+  </section>
+} @else if (product(); as p) {
+  <article class="pdp rh-wrap">
+    <nav class="crumbs" [attr.aria-label]="'common.breadcrumb' | t">
       <ol>
-        <li><a [routerLink]="['/shop']" class="details-breadcrumb__link">Store</a></li>
-        <li>
-          <a
-            [routerLink]="product.categorySlug ? ['/shop', product.categorySlug] : ['/shop']"
-            class="details-breadcrumb__link">
-            {{ displayCategory }}
-          </a>
-        </li>
-        <li aria-current="page">{{ product.name }}</li>
+        <li><a routerLink="/">{{ 'nav.home' | t }}</a></li>
+        <li><a routerLink="/shop">{{ 'nav.shop' | t }}</a></li>
+        @if (p.categoryName && p.categorySlug) {
+          <li><a [routerLink]="['/shop', p.categorySlug]">{{ p.categoryName | categoryName }}</a></li>
+        }
+        <li aria-current="page" dir="auto">{{ p.name }}</li>
       </ol>
     </nav>
 
-    <div class="details-layout">
-      <section
-        class="details-gallery"
-        [attr.aria-label]="product.name + ' gallery'"
-        tabindex="0"
-        (keydown)="onGalleryKeydown($event)">
-        <div class="details-gallery__frame">
-          <img
-            [src]="activeGalleryImage"
-            [attr.srcset]="activeGalleryImageSrcset"
-            sizes="(max-width: 48rem) calc(100vw - 2rem), min(52vw, 42rem)"
-            [alt]="product.name + ' by Rich House'"
-            width="1280"
-            height="1600"
-            loading="eager"
-            fetchpriority="high"
-            decoding="async"
-            [appImageFallback]="activeGalleryImageFallbacks" />
+    <div class="pdp__grid">
+      <!-- Gallery -->
+      <section class="gallery" [attr.aria-label]="'pd.gallery' | t">
+        <div
+          class="gallery__stage"
+          tabindex="0"
+          role="group"
+          [attr.aria-roledescription]="'carousel'"
+          [attr.aria-label]="'pd.gallery' | t"
+          (keydown)="onGalleryKeydown($event)"
+          (touchstart)="onTouchStart($event)"
+          (touchend)="onTouchEnd($event)">
+          @for (image of galleryImages(); track image; let index = $index) {
+            @if (index === activeIndex()) {
+              <img
+                class="gallery__img"
+                [src]="mainSrc(image)"
+                [attr.srcset]="mainSrcset(image)"
+                sizes="(min-width: 64rem) 52vw, 100vw"
+                [alt]="p.name + (selectedColourOption() ? ' – ' + (selectedColourOption()!.name | colourName) : '')"
+                width="1024"
+                height="1280"
+                [attr.fetchpriority]="index === 0 ? 'high' : null"
+                decoding="async"
+                [appImageFallback]="fallbacks(image)" />
+            }
+          } @empty {
+            <img class="gallery__img" [src]="fallbackImage" [alt]="p.name" width="1024" height="1280" />
+          }
 
-          <div class="details-gallery__controls" *ngIf="hasMultipleImages">
-            <button
-              type="button"
-              class="details-gallery__control"
-              (click)="previousImage()"
-              aria-label="Show previous product image">
-              <i class="bi bi-arrow-left"></i>
+          @if (galleryImages().length) {
+            <button class="gallery__zoom" type="button" [attr.aria-label]="'pd.zoom' | t" (click)="openZoom()">
+              <app-icon name="zoom" />
             </button>
-            <button
-              type="button"
-              class="details-gallery__control"
-              (click)="nextImage()"
-              aria-label="Show next product image">
-              <i class="bi bi-arrow-right"></i>
+          }
+
+          @if (galleryImages().length > 1) {
+            <button class="gallery__nav gallery__nav--prev" type="button" [attr.aria-label]="'pd.prevImage' | t" (click)="previousImage()">
+              <app-icon class="rh-flip-rtl" name="chevron-left" />
             </button>
-          </div>
+            <button class="gallery__nav gallery__nav--next" type="button" [attr.aria-label]="'pd.nextImage' | t" (click)="nextImage()">
+              <app-icon class="rh-flip-rtl" name="chevron-right" />
+            </button>
+            <p class="gallery__count" aria-live="polite">
+              {{ 'pd.imageCount' | t: { current: activeIndex() + 1, total: galleryImages().length } }}
+            </p>
+          }
         </div>
 
-        <div class="details-gallery__thumbs" *ngIf="hasMultipleImages">
-          <button
-            type="button"
-            class="details-gallery__thumb"
-            *ngFor="let image of galleryThumbnails; let index = index"
-            [class.is-active]="index === activeImageIndex"
-            (click)="selectImage(index)"
-            [attr.aria-label]="'Show product image ' + (index + 1)"
-            [attr.aria-pressed]="index === activeImageIndex">
-            <img
-              [src]="image"
-              [alt]="product.name + ' thumbnail ' + (index + 1)"
-              width="180"
-              height="220"
-              loading="lazy"
-              decoding="async"
-              [appImageFallback]="galleryThumbnailFallbacks(index)" />
-          </button>
-        </div>
+        @if (galleryImages().length > 1) {
+          <ul class="gallery__thumbs">
+            @for (image of galleryImages(); track image; let index = $index) {
+              <li>
+                <button
+                  class="gallery__thumb"
+                  type="button"
+                  [class.is-active]="index === activeIndex()"
+                  [attr.aria-current]="index === activeIndex() ? 'true' : null"
+                  [attr.aria-label]="'pd.showImage' | t: { n: index + 1 }"
+                  (click)="selectImage(index)">
+                  <img [src]="thumbSrc(image)" alt="" width="160" height="200" loading="lazy" decoding="async" [appImageFallback]="fallbacks(image)" />
+                </button>
+              </li>
+            }
+          </ul>
+        }
       </section>
 
-      <section class="details-summary">
-        <div class="details-summary__sticky">
-          <p class="details-category-label">{{ displayCategory }}</p>
+      <!-- Purchase panel -->
+      <section class="panel" aria-labelledby="product-title">
+        @if (p.categoryName) {
+          <p class="rh-kicker">{{ p.categoryName | categoryName }}</p>
+        }
+        <h1 id="product-title" class="panel__title" dir="auto">{{ p.name }}</h1>
 
-          <div class="details-summary__header">
-            <h1>{{ product.name }}</h1>
-            <div class="details-pricing">
-              <p class="details-price">{{ product.price | egpPrice }}</p>
-              <span class="details-compare-at" *ngIf="hasCompareAtPrice">
-                {{ product.compareAtPrice | egpPrice }}
-              </span>
-              <span class="details-discount" *ngIf="discountPercent">Save {{ discountPercent }}%</span>
-            </div>
-            <p class="details-summary__lead">{{ productSummary }}</p>
-          </div>
+        <p class="panel__price">
+          <span class="panel__now" [class.is-sale]="hasCompareAt()">{{ unitPrice() | egpPrice }}</span>
+          @if (hasCompareAt()) {
+            <s class="panel__was"><span class="rh-sr-only">{{ 'pd.originalPrice' | t }}:</span> {{ p.compareAtPrice | egpPrice }}</s>
+            @if (discountPercent()) {
+              <span class="panel__save">{{ 'pd.save' | t: { percent: discountPercent() } }}</span>
+            }
+          }
+        </p>
 
-          <dl class="details-meta-list">
-            <div class="details-meta-row">
-              <dt>Availability</dt>
-              <dd [class.is-in-stock]="product.stockQuantity > 0">{{ availabilityLabel }}</dd>
-            </div>
-            <div class="details-meta-row" *ngIf="product.sku">
-              <dt>Product code</dt>
-              <dd>{{ product.sku }}</dd>
-            </div>
-          </dl>
+        @if (summary()) {
+          <p class="panel__summary" dir="auto">{{ summary() }}</p>
+        }
 
-          <div class="details-size-picker" *ngIf="hasSizes">
-            <div class="details-size-picker__header">
-              <div>
-                <h2>Size</h2>
-                <p>Choose the size you want before adding this piece to your bag.</p>
-              </div>
-              <a class="details-link" routerLink="/size-guide">View size guide</a>
-            </div>
-
-            <div class="details-size-picker__options" role="radiogroup" aria-label="Available sizes">
-              <div class="details-size-choice" *ngFor="let size of product.sizes">
-                <input
-                  class="details-size-input"
-                  type="radio"
-                  name="sizeOptions"
-                  [id]="'size-' + size"
-                  [checked]="selectedSize === size"
-                  (change)="onSizeChange(size)" />
-                <label class="details-size-option" [for]="'size-' + size">
-                  {{ getSizeLabel(size) }}
-                </label>
-              </div>
-            </div>
-
-            <p class="details-field-note" *ngIf="sizeSelectionMessage">{{ sizeSelectionMessage }}</p>
-          </div>
-
-          <div class="details-purchase-panel">
-            <div class="details-action-row">
-              <div class="details-quantity">
-                <span id="details-quantity-label">Quantity</span>
-                <div
-                  class="details-quantity__controls"
-                  role="group"
-                  aria-labelledby="details-quantity-label">
-                  <button
-                    type="button"
-                    (click)="decreaseQuantity()"
-                    [disabled]="quantity <= 1"
-                    aria-label="Decrease quantity">
-                    <i class="bi bi-dash"></i>
-                  </button>
-                  <strong>{{ quantity }}</strong>
-                  <button
-                    type="button"
-                    (click)="increaseQuantity()"
-                    [disabled]="quantity >= maxQuantity"
-                    aria-label="Increase quantity">
-                    <i class="bi bi-plus"></i>
-                  </button>
-                </div>
-              </div>
-
-              <div class="details-actions">
+        @if (hasColours()) {
+          <fieldset class="opt">
+            <legend class="opt__legend">
+              <span class="rh-label">{{ 'pd.colour' | t }}</span>
+              @if (selectedColourOption(); as colour) {
+                <span class="opt__value">{{ colour.name | colourName }}</span>
+              }
+            </legend>
+            <div class="swatches">
+              @for (colour of colours(); track colour.slug) {
                 <button
-                  class="details-primary-action"
                   type="button"
-                  [disabled]="!canSubmitCart"
-                  (click)="addToCart()">
-                  <span *ngIf="isAdding" class="spinner-border spinner-border-sm" aria-hidden="true"></span>
-                  <span>{{ isAdding ? 'Adding to Bag...' : 'Add to Bag' }}</span>
+                  class="swatch"
+                  [class.is-active]="selectedColour() === colour.slug"
+                  [class.is-out]="colour.stock <= 0"
+                  [class.swatch--text]="!colour.swatch"
+                  [attr.aria-pressed]="selectedColour() === colour.slug"
+                  [attr.aria-label]="colour.stock > 0 ? (colour.name | colourName) : ('pd.colourUnavailable' | t: { name: (colour.name | colourName) })"
+                  [attr.title]="colour.name | colourName"
+                  (click)="selectColour(colour)">
+                  @if (colour.swatch) {
+                    <span class="swatch__chip" [style.background]="colour.swatch"></span>
+                  } @else {
+                    <span class="swatch__text">{{ colour.name | colourName }}</span>
+                  }
                 </button>
-
-                <a class="details-secondary-action" routerLink="/cart">View Bag</a>
-              </div>
+              }
             </div>
+          </fieldset>
+        }
 
-            <p class="details-assistance-note">
-              Need help with fit or availability? Use the WhatsApp button for a direct Rich House
-              reply.
-            </p>
+        @if (sizes().length) {
+          <fieldset class="opt">
+            <legend class="opt__legend">
+              <span class="rh-label">{{ 'pd.size' | t }}</span>
+              <button class="rh-textlink opt__guide" type="button" (click)="openSizeGuide()">
+                <app-icon name="ruler" />
+                {{ 'pd.sizeGuide' | t }}
+              </button>
+            </legend>
+            <div class="sizes">
+              @for (size of sizes(); track size.name) {
+                <button
+                  type="button"
+                  class="size"
+                  [class.is-active]="selectedSize() === size.name"
+                  [class.is-out]="size.stock === 0"
+                  [attr.aria-pressed]="selectedSize() === size.name"
+                  [attr.aria-disabled]="size.stock === 0"
+                  [attr.aria-label]="size.stock === 0 ? ('pd.sizeUnavailable' | t: { size: size.name }) : null"
+                  (click)="selectSize(size)">
+                  {{ size.name }}
+                </button>
+              }
+            </div>
+          </fieldset>
+        }
+
+        <div class="opt opt--row">
+          <span class="rh-label" id="qty-label">{{ 'pd.quantity' | t }}</span>
+          <div class="qty" role="group" aria-labelledby="qty-label">
+            <button class="qty__btn" type="button" [disabled]="quantity() <= 1" [attr.aria-label]="'pd.decrease' | t" (click)="changeQuantity(-1)">
+              <app-icon name="minus" />
+            </button>
+            <span class="qty__value" aria-live="polite">{{ quantity() }}</span>
+            <button class="qty__btn" type="button" [disabled]="quantity() >= maxQuantity()" [attr.aria-label]="'pd.increase' | t" (click)="changeQuantity(1)">
+              <app-icon name="plus" />
+            </button>
           </div>
+          <p [class]="'stock stock--' + stockLabel().tone">
+            <span class="stock__dot" aria-hidden="true"></span>
+            {{ stockLabel().key | t: { count: stockLabel().count ?? 0 } }}
+          </p>
+        </div>
+
+        <div class="panel__messages" aria-live="assertive">
+          @if (validation(); as message) {
+            <p class="panel__error">{{ message | t }}</p>
+          }
+        </div>
+
+        <div class="panel__actions">
+          <button class="rh-btn rh-btn--whatsapp rh-btn--block" type="button" (click)="orderViaWhatsApp()" [attr.aria-describedby]="'wa-hint'">
+            <app-icon name="whatsapp" />
+            {{ 'pd.orderWhatsapp' | t }}
+          </button>
+          <button class="rh-btn rh-btn--outline rh-btn--block" type="button" [disabled]="adding()" (click)="addToBag()">
+            <app-icon name="bag" />
+            {{ (adding() ? 'pd.adding' : 'pd.addToBag') | t }}
+          </button>
+          <p id="wa-hint" class="panel__hint">{{ 'pd.orderWhatsappHint' | t }}</p>
+        </div>
+
+        <div class="panel__status" role="status" aria-live="polite">
+          @if (addResult() === 'added') {
+            <p class="added">
+              <app-icon name="check" />
+              {{ 'pd.added' | t }}
+              <a class="rh-textlink" routerLink="/cart">{{ 'pd.viewBag' | t }}</a>
+            </p>
+          } @else if (addResult() === 'error') {
+            <p class="panel__error">{{ 'pd.addError' | t }}</p>
+          }
+        </div>
+
+        <div class="acc">
+          <details class="acc__item" open>
+            <summary>{{ 'pd.description' | t }}<app-icon name="plus" /></summary>
+            <div class="acc__body">
+              <p dir="auto">{{ displayDescription() || ('pd.fallbackDescription' | t) }}</p>
+            </div>
+          </details>
+          <details class="acc__item">
+            <summary>{{ 'pd.details' | t }}<app-icon name="plus" /></summary>
+            <div class="acc__body">
+              <dl class="facts">
+                @if (p.sku) {
+                  <div><dt>{{ 'pd.reference' | t }}</dt><dd>{{ p.sku }}</dd></div>
+                }
+                @if (p.categoryName) {
+                  <div><dt>{{ 'pd.category' | t }}</dt><dd>{{ p.categoryName | categoryName }}</dd></div>
+                }
+                @if (colours().length) {
+                  <div>
+                    <dt>{{ 'pd.colours' | t }}</dt>
+                    <dd>
+                      @for (colour of colours(); track colour.slug; let last = $last) {
+                        {{ colour.name | colourName }}{{ last ? '' : ', ' }}
+                      }
+                    </dd>
+                  </div>
+                }
+                @if (sizes().length) {
+                  <div>
+                    <dt>{{ 'pd.sizes' | t }}</dt>
+                    <dd>
+                      @for (size of sizes(); track size.name; let last = $last) {
+                        {{ size.name }}{{ last ? '' : ', ' }}
+                      }
+                    </dd>
+                  </div>
+                }
+              </dl>
+            </div>
+          </details>
+          <details class="acc__item">
+            <summary>{{ 'pd.ordering' | t }}<app-icon name="plus" /></summary>
+            <div class="acc__body">
+              <p>{{ 'pd.orderingCopy' | t }}</p>
+              <a class="rh-textlink" routerLink="/contact" fragment="stores">{{ 'nav.stores' | t }}</a>
+            </div>
+          </details>
         </div>
       </section>
     </div>
 
-    <section class="details-information">
-      <article class="details-information__content">
-        <span class="rh-eyebrow">Description</span>
-        <h2>Product details</h2>
-        <p>{{ displayDescription }}</p>
-      </article>
+    @if (related().length) {
+      <section class="related" aria-labelledby="related-title">
+        <h2 id="related-title" class="related__title">{{ 'pd.related' | t }}</h2>
+        <div class="rh-product-grid rh-product-grid--4">
+          @for (item of related(); track item.id) {
+            <app-product-card [product]="item" />
+          }
+        </div>
+      </section>
+    }
 
-      <aside class="details-information__aside">
-        <span class="rh-eyebrow">Additional details</span>
-        <dl class="details-information__list">
-          <div>
-            <dt>Category</dt>
-            <dd>{{ displayCategory }}</dd>
-          </div>
-          <div *ngIf="product.sizes.length > 0">
-            <dt>Available sizes</dt>
-            <dd>{{ product.sizes.join(' · ') }}</dd>
-          </div>
-          <div *ngIf="product.sku">
-            <dt>Product code</dt>
-            <dd>{{ product.sku }}</dd>
-          </div>
-        </dl>
-      </aside>
-    </section>
-
-    <section class="details-reviews" *ngIf="authService.isLoggedIn()">
-      <div class="details-review-form">
-        <h2>Write a Review</h2>
-
-        <div class="details-review-form__grid">
-          <div class="details-review-form__field">
-            <label for="review-rating">Your Rating</label>
-            <select id="review-rating" class="rh-select" [(ngModel)]="newReview.rating">
-              <option value="5">5/5</option>
-              <option value="4">4/5</option>
-              <option value="3">3/5</option>
-              <option value="2">2/5</option>
-              <option value="1">1/5</option>
+    @if (authService.isLoggedIn()) {
+      <section class="reviews" aria-labelledby="reviews-title">
+        <h2 id="reviews-title" class="related__title">{{ 'pd.reviews' | t }}</h2>
+        @if (reviews().length) {
+          <ul class="reviews__list">
+            @for (review of reviews(); track $index) {
+              <li class="review">
+                <p class="review__stars" [attr.aria-label]="'pd.ratingValue' | t: { rating: review.rating }">
+                  @for (filled of stars(review.rating); track $index) {
+                    <span aria-hidden="true" [class.is-on]="filled">★</span>
+                  }
+                </p>
+                <p class="review__comment" dir="auto">{{ review.comment }}</p>
+                <p class="review__meta">
+                  {{ review.userName || ('pd.customer' | t) }}
+                  @if (review.createdAt) {
+                    · {{ review.createdAt | date: 'mediumDate' }}
+                  }
+                </p>
+              </li>
+            }
+          </ul>
+        }
+        <form class="reviews__form" (ngSubmit)="submitReview()">
+          <h3 class="reviews__form-title">{{ 'pd.writeReview' | t }}</h3>
+          <div class="rh-field">
+            <label class="rh-label" for="review-rating">{{ 'pd.rating' | t }}</label>
+            <select id="review-rating" class="rh-control" name="rating" [(ngModel)]="newReview.rating">
+              @for (value of [5, 4, 3, 2, 1]; track value) {
+                <option [ngValue]="value">{{ 'pd.ratingValue' | t: { rating: value } }}</option>
+              }
             </select>
           </div>
-
-          <div class="details-review-form__field details-review-form__field--full">
-            <label for="review-comment">Your Comment</label>
-            <textarea
-              id="review-comment"
-              class="rh-textarea"
-              rows="4"
-              placeholder="Share your experience with this product..."
-              [(ngModel)]="newReview.comment"></textarea>
+          <div class="rh-field">
+            <label class="rh-label" for="review-comment">{{ 'pd.yourReview' | t }}</label>
+            <textarea id="review-comment" class="rh-control" name="comment" rows="4" maxlength="1000" [(ngModel)]="newReview.comment"></textarea>
           </div>
-
-          <div class="details-review-form__actions">
-            <button
-              class="rh-button rh-button--primary details-review-button"
-              type="button"
-              (click)="submitReview()"
-              [disabled]="isSubmittingReview">
-              <span *ngIf="isSubmittingReview" class="spinner-border spinner-border-sm" aria-hidden="true"></span>
-              {{ isSubmittingReview ? 'Posting...' : 'Post Review' }}
-            </button>
+          <div role="status" aria-live="polite">
+            @switch (reviewState()) {
+              @case ('sent') { <p class="added">{{ 'pd.reviewThanks' | t }}</p> }
+              @case ('error') { <p class="panel__error">{{ 'pd.reviewError' | t }}</p> }
+              @case ('empty') { <p class="panel__error">{{ 'pd.reviewEmpty' | t }}</p> }
+            }
           </div>
-        </div>
+          <button class="rh-btn" type="submit" [disabled]="reviewState() === 'sending'">
+            {{ (reviewState() === 'sending' ? 'pd.submitting' : 'pd.submitReview') | t }}
+          </button>
+        </form>
+      </section>
+    }
+  </article>
+
+  <!-- Zoom dialog -->
+  <dialog #zoomDialog class="zoom" [attr.aria-label]="'pd.zoom' | t" (click)="onDialogBackdrop($event, zoomDialog)" (close)="zoomed.set(false)">
+    <button class="zoom__close" type="button" [attr.aria-label]="'pd.closeZoom' | t" (click)="closeZoom()">
+      <app-icon name="close" />
+    </button>
+    @if (activeImage(); as image) {
+      <div class="zoom__frame" (click)="toggleZoom($event)" (mousemove)="panZoom($event)" [class.is-zoomed]="zoomed()">
+        <img
+          class="zoom__img"
+          [src]="mainSrc(image)"
+          [alt]="p.name"
+          [style.transform-origin]="zoomOrigin()"
+          [appImageFallback]="fallbacks(image)" />
       </div>
-    </section>
+    }
+    @if (galleryImages().length > 1) {
+      <button class="zoom__nav zoom__nav--prev" type="button" [attr.aria-label]="'pd.prevImage' | t" (click)="previousImage()">
+        <app-icon class="rh-flip-rtl" name="chevron-left" />
+      </button>
+      <button class="zoom__nav zoom__nav--next" type="button" [attr.aria-label]="'pd.nextImage' | t" (click)="nextImage()">
+        <app-icon class="rh-flip-rtl" name="chevron-right" />
+      </button>
+      <p class="zoom__count">{{ 'pd.imageCount' | t: { current: activeIndex() + 1, total: galleryImages().length } }}</p>
+    }
+  </dialog>
 
-    <section class="details-reviews rh-deferred-section" id="reviews-list">
-      <div class="details-reviews__header" *ngIf="reviews && reviews.length > 0">
-        <h2>Customer Reviews</h2>
-        <span class="details-review-count">{{ reviews.length }}</span>
+  <!-- Size guide dialog -->
+  <dialog #sizeDialog class="guide" aria-labelledby="guide-title" (click)="onDialogBackdrop($event, sizeDialog)">
+    <div class="guide__head">
+      <h2 id="guide-title" class="guide__title">{{ 'pd.sizeGuideTitle' | t }}</h2>
+      <button class="zoom__close guide__close" type="button" [attr.aria-label]="'common.close' | t" (click)="closeSizeGuide()">
+        <app-icon name="close" />
+      </button>
+    </div>
+    <p class="guide__intro">{{ 'pd.sizeGuideIntro' | t }}</p>
+    <div class="guide__block">
+      <h3>{{ 'pd.sizeGuideTailoring' | t }}</h3>
+      <p class="guide__note">{{ 'pd.sizeGuideTailoringNote' | t }}</p>
+      <ul class="guide__sizes">
+        @for (size of tailoringSizes; track size) { <li>{{ size }}</li> }
+      </ul>
+    </div>
+    <div class="guide__block">
+      <h3>{{ 'pd.sizeGuideTops' | t }}</h3>
+      <p class="guide__note">{{ 'pd.sizeGuideTopsNote' | t }}</p>
+      <ul class="guide__sizes">
+        @for (size of topSizes; track size) { <li>{{ size }}</li> }
+      </ul>
+    </div>
+    <a class="rh-textlink" routerLink="/size-guide" (click)="closeSizeGuide()">{{ 'pd.sizeGuideFull' | t }}</a>
+  </dialog>
+} @else {
+  <section class="rh-section">
+    <div class="rh-state">
+      <span class="rh-state__mark" aria-hidden="true"><app-icon name="hanger" /></span>
+      <h1>{{ 'pd.notFoundTitle' | t }}</h1>
+      <p>{{ 'pd.notFoundCopy' | t }}</p>
+      <div class="rh-state__actions">
+        <a class="rh-btn" routerLink="/shop">{{ 'common.browse' | t }}</a>
+        <a class="rh-btn rh-btn--outline" routerLink="/">{{ 'common.backHome' | t }}</a>
       </div>
-
-      <div class="details-reviews__grid" *ngIf="reviews && reviews.length > 0; else noReviews">
-        <article class="details-review-card" *ngFor="let review of reviews">
-          <div class="details-review-card__header">
-            <div>
-              <h3>{{ review.userName }}</h3>
-              <p>{{ review.createdAt | date:'mediumDate' }}</p>
-            </div>
-
-            <div class="details-review-card__stars">
-              <i *ngFor="let star of getStars(review.rating)" class="bi bi-star-fill"></i>
-              <i *ngFor="let empty of [].constructor(5 - review.rating)" class="bi bi-star"></i>
-            </div>
-          </div>
-
-          <p>{{ review.comment }}</p>
-        </article>
-      </div>
-
-      <ng-template #noReviews>
-        <div class="rh-empty-state">
-          <h2>No reviews for this product yet.</h2>
-          <p>The piece is live and ready, but no customer feedback has been posted yet.</p>
-        </div>
-      </ng-template>
-    </section>
-
-    <section class="details-related rh-deferred-section" *ngIf="relatedProducts.length > 0">
-      <div class="rh-section-heading">
-        <span class="rh-eyebrow">Related Pieces</span>
-        <h2>You may also like</h2>
-      </div>
-
-      <div class="details-related__grid">
-        <app-product-card
-          *ngFor="let item of relatedProducts; trackBy: trackByProductId"
-          [product]="item"></app-product-card>
-      </div>
-    </section>
-  </div>
-
-  <app-whatsapp-button
-    variant="floating"
-    appearance="subtle"
-    size="compact"
-    label="WhatsApp"
-    [productName]="product.name"
-    [ariaLabel]="'Ask Rich House about ' + product.name + ' on WhatsApp'"></app-whatsapp-button>
-</section>
-
-<ng-template #loadingTemplate>
-  <div class="vh-100 d-flex flex-column justify-content-center align-items-center details-page">
-    <div class="spinner-border details-loading-spinner mb-3" style="width: 3rem; height: 3rem;"></div>
-    <h5 class="fw-bold text-muted">Fetching Product Details...</h5>
-  </div>
-</ng-template>
+    </div>
+  </section>
+}

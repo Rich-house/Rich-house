@@ -1,208 +1,194 @@
-<header class="site-header">
-  <div class="site-header__notice announcement-bar" aria-label="Store announcements">
-    <div class="rh-container rh-container--wide site-header__notice-inner">
-      <div class="site-header__notice-viewport announcement-bar__viewport">
-        <div class="site-header__notice-track announcement-track">
-          <div class="site-header__notice-group announcement-group">
-            <span class="site-header__notice-item" *ngFor="let message of announcementMessages">
-              {{ message }}
-            </span>
-          </div>
-          <div class="site-header__notice-group announcement-group" aria-hidden="true">
-            <span class="site-header__notice-item" *ngFor="let message of announcementMessages">
-              {{ message }}
-            </span>
-          </div>
-        </div>
-      </div>
-    </div>
+<header class="rh-header" [class.is-raised]="searchOpen() || collectionsOpen()">
+  <div class="rh-announce rh-on-dark">
+    <p class="rh-announce__track">
+      <span class="rh-announce__item">{{ 'header.announcement1' | t }}</span>
+      <span class="rh-announce__sep" aria-hidden="true"></span>
+      <span class="rh-announce__item">{{ 'header.announcement2' | t }}</span>
+    </p>
   </div>
 
-  <div class="site-header__frame">
-    <div class="rh-container rh-container--wide site-header__inner">
-      <div class="site-header__leading">
+  <div class="rh-bar">
+    <div class="rh-bar__inner">
+      <div class="rh-bar__start">
         <button
-          class="site-header__icon-button site-header__mobile-toggle"
+          #menuButton
+          class="rh-iconbtn rh-only-mobile"
           type="button"
-          (click)="toggleMobileMenu()"
-          [attr.aria-expanded]="mobileMenuOpen"
-          aria-controls="mobile-menu"
-          aria-label="Open navigation menu"
-        >
-          <i class="bi bi-list"></i>
+          [attr.aria-label]="'header.openMenu' | t"
+          [attr.aria-expanded]="drawerOpen()"
+          aria-controls="rh-drawer"
+          (click)="openDrawer()">
+          <app-icon name="menu" [strokeWidth]="1.6" />
+        </button>
+        <button
+          class="rh-iconbtn rh-only-mobile"
+          type="button"
+          [attr.aria-label]="(searchOpen() ? 'header.closeSearch' : 'header.openSearch') | t"
+          [attr.aria-expanded]="searchOpen()"
+          aria-controls="rh-search"
+          (click)="toggleSearch()">
+          <app-icon [name]="searchOpen() ? 'close' : 'search'" [strokeWidth]="1.6" />
         </button>
 
-        <a class="site-header__brand rh-brand-lockup" routerLink="/" aria-label="Rich House home">
-          <picture class="site-header__brand-mark">
-            <source
-              srcset="assets/brand/rich-house-logo-128.webp 128w, assets/brand/rich-house-logo-small.webp 415w"
-              sizes="64px"
-              type="image/webp" />
-            <img
-              class="site-header__brand-logo rh-brand-logo rh-brand-logo--header"
-              src="assets/brand/rich-house-logo-transparent.png"
-              srcset="assets/brand/rich-house-logo-128.webp 128w, assets/brand/rich-house-logo-small.webp 415w"
-              sizes="64px"
-              alt="Rich House"
-              width="415"
-              height="420"
-            />
-          </picture>
-          <span class="site-header__brand-copy">Rich House</span>
-        </a>
+        <nav class="rh-nav rh-only-desktop" [attr.aria-label]="'header.primaryNav' | t">
+          <ul class="rh-nav__list">
+            <li>
+              <a class="rh-nav__link" routerLink="/shop" [class.is-active]="isActive('/shop')">{{ 'nav.shop' | t }}</a>
+            </li>
+            @if (menuCategories().length) {
+              <li class="rh-nav__collections">
+                <button
+                  class="rh-nav__link rh-nav__trigger"
+                  type="button"
+                  [attr.aria-expanded]="collectionsOpen()"
+                  aria-controls="rh-collections-menu"
+                  (click)="toggleCollections()">
+                  {{ 'nav.collections' | t }}
+                  <app-icon class="rh-nav__chev" [name]="collectionsOpen() ? 'chevron-up' : 'chevron-down'" />
+                </button>
+                @if (collectionsOpen()) {
+                  <div class="rh-mega" id="rh-collections-menu">
+                    <ul class="rh-mega__list">
+                      @for (category of menuCategories(); track category.id) {
+                        <li>
+                          <a
+                            class="rh-mega__link"
+                            [routerLink]="category.slug ? ['/shop', category.slug] : ['/shop']"
+                            [class.is-active]="isCategoryActive(category)">
+                            {{ category.name | categoryName }}
+                          </a>
+                        </li>
+                      }
+                    </ul>
+                    <a class="rh-textlink rh-mega__all" routerLink="/shop">
+                      {{ 'nav.allProducts' | t }}
+                      <app-icon class="rh-flip-rtl" name="arrow-right" />
+                    </a>
+                  </div>
+                }
+              </li>
+            }
+            @for (link of desktopLinks; track link.route) {
+              <li>
+                <a class="rh-nav__link" [routerLink]="link.route" [class.is-active]="isActive(link.route)">{{ link.key | t }}</a>
+              </li>
+            }
+          </ul>
+        </nav>
       </div>
 
-      <nav class="site-header__nav" aria-label="Primary navigation">
+      <a class="rh-brand" routerLink="/" [attr.aria-label]="'header.homeAria' | t">
+        <app-logo />
+      </a>
+
+      <div class="rh-bar__end">
+        <button
+          class="rh-iconbtn rh-only-desktop"
+          type="button"
+          [attr.aria-label]="(searchOpen() ? 'header.closeSearch' : 'header.openSearch') | t"
+          [attr.aria-expanded]="searchOpen()"
+          aria-controls="rh-search"
+          (click)="toggleSearch()">
+          <app-icon [name]="searchOpen() ? 'close' : 'search'" [strokeWidth]="1.6" />
+        </button>
+        <button
+          class="rh-lang"
+          type="button"
+          [attr.aria-label]="'lang.switchAria' | t"
+          [attr.lang]="i18n.isArabic() ? 'en' : 'ar'"
+          (click)="toggleLanguage()">
+          <span class="rh-lang__full">{{ 'lang.switchLabel' | t }}</span>
+          <span class="rh-lang__short" aria-hidden="true">{{ i18n.isArabic() ? 'EN' : 'عربي' }}</span>
+        </button>
         <a
-          *ngFor="let link of navigationLinks"
-          class="site-header__nav-link"
-          [class.is-active]="isRouteActive(link.route)"
-          [routerLink]="link.route"
-        >
-          {{ link.label }}
+          class="rh-iconbtn rh-bag"
+          routerLink="/cart"
+          [class.is-active]="isActive('/cart')"
+          [attr.aria-label]="'header.bagAria' | t: { count: cartCount() }">
+          <app-icon name="bag" [strokeWidth]="1.6" />
+          @if (cartCount() > 0) {
+            <span class="rh-bag__count" aria-hidden="true">{{ cartCount() > 99 ? '99+' : cartCount() }}</span>
+          }
         </a>
-
-        <div class="site-header__categories" *ngIf="hasCategories">
-          <button
-            class="site-header__nav-link site-header__category-trigger"
-            type="button"
-            [class.is-active]="isRouteActive('/shop')"
-            [attr.aria-expanded]="categoriesMenuOpen"
-            aria-controls="header-category-menu"
-            (click)="toggleCategoriesMenu()"
-          >
-            Categories
-            <i class="bi" [ngClass]="categoriesMenuOpen ? 'bi-chevron-up' : 'bi-chevron-down'"></i>
-          </button>
-
-          <div
-            class="site-header__category-menu rh-surface-card"
-            id="header-category-menu"
-            *ngIf="categoriesMenuOpen"
-          >
-            <a
-              *ngFor="let category of desktopCategories; trackBy: trackByCategoryId"
-              class="site-header__category-link"
-              [routerLink]="category.slug ? ['/shop', category.slug] : ['/shop']"
-            >
-              <span>{{ category.name }}</span>
-              <i class="bi bi-arrow-up-right"></i>
-            </a>
-          </div>
-        </div>
-      </nav>
-
-      <div class="site-header__controls">
-        <form class="site-header__search" (ngSubmit)="submitSearch()">
-          <label class="rh-visually-hidden" for="header-search"
-            >Search the Rich House collection</label
-          >
-          <input
-            id="header-search"
-            class="rh-input site-header__search-input"
-            type="search"
-            name="headerSearch"
-            [(ngModel)]="searchText"
-            placeholder="Search the collection"
-          />
-          <button
-            class="site-header__icon-button site-header__search-button"
-            type="submit"
-            aria-label="Search"
-          >
-            <i class="bi bi-search"></i>
-          </button>
-        </form>
-
-        <div class="site-header__actions">
-          <a
-            class="site-header__action site-header__action--cart"
-            routerLink="/cart"
-            aria-label="Cart"
-            [class.is-active]="isRouteActive('/cart')"
-          >
-            <i class="bi bi-bag"></i>
-            <span>Cart</span>
-            <span class="site-header__count" *ngIf="cartCount > 0">{{ cartCount }}</span>
-          </a>
-        </div>
       </div>
     </div>
+
+    @if (searchOpen()) {
+      <div class="rh-search" id="rh-search">
+        <form class="rh-search__form" role="search" (ngSubmit)="submitSearch()">
+          <label class="rh-sr-only" for="rh-search-input">{{ 'header.searchLabel' | t }}</label>
+          <app-icon class="rh-search__icon" name="search" />
+          <input
+            #searchInput
+            id="rh-search-input"
+            class="rh-search__input"
+            type="search"
+            name="q"
+            autocomplete="off"
+            enterkeyhint="search"
+            [(ngModel)]="searchText"
+            [placeholder]="'header.searchPlaceholder' | t" />
+          <button class="rh-btn" type="submit">{{ 'header.searchSubmit' | t }}</button>
+        </form>
+      </div>
+    }
+  </div>
+</header>
+
+<div class="rh-drawer-backdrop" [class.is-open]="drawerOpen()" (click)="closeDrawer()" aria-hidden="true"></div>
+<aside
+  class="rh-drawer"
+  id="rh-drawer"
+  role="dialog"
+  aria-modal="true"
+  [attr.aria-label]="'header.mobileNav' | t"
+  [class.is-open]="drawerOpen()"
+  [attr.inert]="drawerOpen() ? null : ''"
+  (keydown)="onDrawerKeydown($event)">
+  <div class="rh-drawer__head">
+    <span class="rh-drawer__title">{{ 'header.menuTitle' | t }}</span>
+    <button #drawerClose class="rh-iconbtn" type="button" [attr.aria-label]="'header.closeMenu' | t" (click)="closeDrawer()">
+      <app-icon name="close" />
+    </button>
   </div>
 
-  <div class="site-header__backdrop" *ngIf="mobileMenuOpen" (click)="closeMobileMenu()"></div>
+  <nav class="rh-drawer__nav" [attr.aria-label]="'header.mobileNav' | t">
+    <a class="rh-drawer__link" routerLink="/" [class.is-active]="isActive('/')">{{ 'nav.home' | t }}</a>
+    <a class="rh-drawer__link" routerLink="/shop" [class.is-active]="isActive('/shop') && !currentUrl().startsWith('/shop/')">{{ 'nav.shop' | t }}</a>
 
-  <aside
-    class="site-header__drawer"
-    id="mobile-menu"
-    [class.is-open]="mobileMenuOpen"
-    aria-label="Mobile navigation"
-  >
-    <div class="site-header__drawer-header">
-      <a class="site-header__drawer-brand rh-brand-lockup" routerLink="/" aria-label="Rich House home">
-        <picture class="site-header__brand-mark">
-          <source
-            srcset="assets/brand/rich-house-logo-128.webp 128w, assets/brand/rich-house-logo-small.webp 415w"
-            sizes="64px"
-            type="image/webp" />
-          <img
-            class="site-header__brand-logo rh-brand-logo rh-brand-logo--header"
-            src="assets/brand/rich-house-logo-transparent.png"
-            srcset="assets/brand/rich-house-logo-128.webp 128w, assets/brand/rich-house-logo-small.webp 415w"
-            sizes="64px"
-            alt="Rich House"
-            width="415"
-            height="420"
-          />
-        </picture>
-        <span class="site-header__brand-copy">Rich House</span>
-      </a>
+    @if (menuCategories().length) {
+      <p class="rh-drawer__label">{{ 'nav.collections' | t }}</p>
+      <ul class="rh-drawer__cats">
+        @for (category of menuCategories(); track category.id) {
+          <li>
+            <a
+              class="rh-drawer__cat"
+              [routerLink]="category.slug ? ['/shop', category.slug] : ['/shop']"
+              [class.is-active]="isCategoryActive(category)">
+              {{ category.name | categoryName }}
+            </a>
+          </li>
+        }
+      </ul>
+    }
 
-      <button
-        class="site-header__icon-button"
-        type="button"
-        (click)="closeMobileMenu()"
-        aria-label="Close navigation menu"
-      >
-        <i class="bi bi-x-lg"></i>
-      </button>
-    </div>
+    <a class="rh-drawer__link" routerLink="/offers" [class.is-active]="isActive('/offers')">{{ 'nav.offers' | t }}</a>
+    <a class="rh-drawer__link" routerLink="/about" [class.is-active]="isActive('/about')">{{ 'nav.about' | t }}</a>
+    <a class="rh-drawer__link" routerLink="/contact" [class.is-active]="isActive('/contact')">{{ 'nav.contact' | t }}</a>
+  </nav>
 
-    <form class="site-header__drawer-search" (ngSubmit)="submitSearch()">
-      <label class="rh-visually-hidden" for="mobile-header-search"
-        >Search the Rich House collection</label
-      >
-      <input
-        id="mobile-header-search"
-        class="rh-input"
-        type="search"
-        name="mobileHeaderSearch"
-        [(ngModel)]="searchText"
-        placeholder="Search the collection"
-      />
-      <button class="rh-button rh-button--primary" type="submit">Search</button>
-    </form>
-
-    <nav class="site-header__drawer-nav" aria-label="Mobile primary navigation">
-      <a
-        *ngFor="let link of navigationLinks"
-        class="site-header__drawer-link"
-        [routerLink]="link.route"
-      >
-        {{ link.label }}
-      </a>
-
-      <div class="site-header__drawer-group" *ngIf="hasCategories">
-        <span class="site-header__drawer-label">Categories</span>
-        <a
-          *ngFor="let category of mobileCategories; trackBy: trackByCategoryId"
-          class="site-header__drawer-link site-header__drawer-link--category"
-          [routerLink]="category.slug ? ['/shop', category.slug] : ['/shop']"
-        >
-          {{ category.name }}
-        </a>
-      </div>
-
-    </nav>
-  </aside>
-</header>
+  <div class="rh-drawer__foot">
+    <a class="rh-btn rh-btn--outline rh-btn--block" routerLink="/contact" fragment="stores">
+      <app-icon name="pin" />
+      {{ 'header.findStore' | t }}
+    </a>
+    <button
+      class="rh-drawer__lang"
+      type="button"
+      [attr.aria-label]="'lang.switchAria' | t"
+      (click)="toggleLanguage()">
+      <app-icon name="globe" />
+      <span [attr.lang]="i18n.isArabic() ? 'en' : 'ar'">{{ 'lang.switchLabel' | t }}</span>
+    </button>
+  </div>
+</aside>

@@ -2,12 +2,18 @@ export interface RichHousePublicSiteSettings {
   FacebookUrl: string;
   InstagramUrl: string;
   WhatsAppNumber: string;
+  PublicEmail: string;
 }
 
 export interface RichHouseStoreLocation {
+  id: string;
   address: string;
+  addressAr: string;
+  area: string;
+  areaAr: string;
   directionsUrl: string;
   name: string;
+  nameAr: string;
 }
 
 export const defaultWhatsAppMessage = 'Hello Rich House, I would like to ask about your products.';
@@ -30,17 +36,21 @@ export const richHouseBrand = {
   defaultKeywords: [
     'Rich House',
     'Rich House Egypt',
-    'menswear',
     'men suits',
+    'wedding suits',
+    'tuxedo',
     'formalwear',
+    'blazers',
+    'menswear',
     'shirts',
+    'ties',
     'belts',
     'shoes',
-    'wedding suits',
     'Cairo fashion',
   ],
   themeColor: '#171614',
-  socialImagePath: 'assets/brand/rich-house-logo.webp',
+  socialImagePath: 'assets/brand/rh-social-1200x630.png',
+  publicLogoPath: 'assets/brand/rh-icon-512.png',
   heroHeading: 'Crafted for the Modern Gentleman',
   heroCopy: 'Refined suits and timeless menswear for every defining moment.',
 } as const;
@@ -51,24 +61,46 @@ export const richHouseUi = {
 
 export const publicSiteSettings: RichHousePublicSiteSettings = {
   FacebookUrl: 'https://www.facebook.com/share/1YQkSUeoBj/?mibextid=wwXIfr',
-  InstagramUrl:
-    'https://www.instagram.com/rich.house01?igsh=MWhwZzF6ZGw2dnp2cA%3D%3D&utm_source=qr',
+  InstagramUrl: 'https://www.instagram.com/rich_houseeg/',
   WhatsAppNumber: '201024682081',
+  PublicEmail: 'c.s@richhouseeg.com',
 };
+
+export const buildMailtoUrl = (email = publicSiteSettings.PublicEmail): string => `mailto:${email}`;
 
 export const buildGoogleMapsSearchUrl = (address: string): string =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
 
 export const richHouseStoreLocations: RichHouseStoreLocation[] = [
   {
-    name: 'Nasr City Branch',
-    address: '23 Abbas El Akkad Street, Nasr City, Cairo, Egypt',
+    id: 'nasr-city',
+    name: 'Nasr City',
+    nameAr: 'مدينة نصر',
+    area: 'Cairo',
+    areaAr: 'القاهرة',
+    address: '23 Abbas El Akkad St, Nasr City, Cairo',
+    addressAr: '23 شارع عباس العقاد، مدينة نصر، القاهرة',
     directionsUrl: buildGoogleMapsSearchUrl('23 Abbas El Akkad Street, Nasr City, Cairo, Egypt'),
   },
   {
-    name: 'Mohandessin Branch',
-    address: '41 Shehab Street, Mohandessin, Giza, Egypt',
+    id: 'mohandessin-shehab',
+    name: 'Mohandessin, Shehab',
+    nameAr: 'المهندسين، شهاب',
+    area: 'Giza',
+    areaAr: 'الجيزة',
+    address: '41 Shehab St, Mohandessin, Giza',
+    addressAr: '41 شارع شهاب، المهندسين، الجيزة',
     directionsUrl: buildGoogleMapsSearchUrl('41 Shehab Street, Mohandessin, Giza, Egypt'),
+  },
+  {
+    id: 'mohandessin-geziret-el-arab',
+    name: 'Mohandessin, Geziret El Arab',
+    nameAr: 'المهندسين، جزيرة العرب',
+    area: 'Giza',
+    areaAr: 'الجيزة',
+    address: '33 Geziret El Arab St, Mohandessin, Giza',
+    addressAr: '33 شارع جزيرة العرب، المهندسين، الجيزة',
+    directionsUrl: buildGoogleMapsSearchUrl('33 Geziret El Arab Street, Mohandessin, Giza, Egypt'),
   },
 ];
 

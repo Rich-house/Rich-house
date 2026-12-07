@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
@@ -20,13 +19,23 @@ import { SeoService } from '../../../core/services/seo.service';
 import { CategoryItem } from '../../../shared/models/category.models';
 import { CatalogQuery, PaginationMeta, ProductCard } from '../../../shared/models/product.models';
 import { ProductCardComponent } from '../../../shared/components/product-card/product-card';
+import { IconComponent } from '../../../shared/components/icon/icon';
+import { I18nService } from '../../../core/i18n/i18n.service';
+import { CategoryNamePipe, TranslatePipe } from '../../../core/i18n/translate.pipe';
+import { TranslationKey } from '../../../core/i18n/dictionary.en';
+import { sortCategoriesByBrandPriority } from '../../../core/utils/category-priority';
+
+interface FilterChip {
+  id: string;
+  label: string;
+}
 
 type CatalogMode = 'shop' | 'offers';
 
 @Component({
   selector: 'app-product',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, ProductCardComponent],
+  imports: [FormsModule, RouterModule, ProductCardComponent, IconComponent, TranslatePipe, CategoryNamePipe],
   templateUrl: './product.html',
   styleUrl: './product.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -38,14 +47,16 @@ export class Product {
   private readonly route = inject(ActivatedRoute);
   private readonly cdr = inject(ChangeDetectorRef);
   private readonly seoService = inject(SeoService);
+  readonly i18n = inject(I18nService);
 
-  readonly sortOptions = [
-    { value: 'featured', label: 'Featured first' },
-    { value: 'newest', label: 'Newest' },
-    { value: 'priceLowToHigh', label: 'Price: low to high' },
-    { value: 'priceHighToLow', label: 'Price: high to low' },
-    { value: 'bestSelling', label: 'Best selling' },
-  ] as const;
+  readonly sortOptions: { value: string; label: TranslationKey }[] = [
+    { value: 'featured', label: 'shop.sortFeatured' },
+    { value: 'newest', label: 'shop.sortNewest' },
+    { value: 'priceLowToHigh', label: 'shop.sortPriceLow' },
+    { value: 'priceHighToLow', label: 'shop.sortPriceHigh' },
+    { value: 'bestSelling', label: 'shop.sortBest' },
+  ];
+  readonly skeletonItems = [1, 2, 3, 4, 5, 6];
 
   readonly sizeOptions = [
     '46',
@@ -97,7 +108,7 @@ export class Product {
       .getCategories()
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((categories) => {
-        this.categories = categories;
+        this.categories = sortCategoriesByBrandPriority(categories ?? []);
         this.updateCatalogSeo();
         this.cdr.markForCheck();
       });
@@ -127,33 +138,131 @@ export class Product {
         takeUntilDestroyed(this.destroyRef),
       )
       .subscribe(() => {
-        this.mobileFiltersOpen = false;
+        // Keep the mobile filter drawer open while filters auto-apply; it closes from its own button.
+        this.cdr.markForCheck();
       });
+
+    this.destroyRef.onDestroy(() => {
+      document.documentElement.style.overflow = '';
+    });
   }
 
   @HostListener('document:keydown.escape')
   onEscape(): void {
-    this.mobileFiltersOpen = false;
+    if (this.mobileFiltersOpen) {
+      this.closeFilters();
+    }
   }
 
   get heading(): string {
     if (this.mode === 'offers') {
-      return 'Current Offers';
+      return this.i18n.t('shop.offersTitle');
     }
 
-    return this.selectedCategory?.name ?? 'Shop';
+    if (this.selectedCategory) {
+      return this.i18n.categoryName(this.selectedCategory.name);
+    }
+
+    return this.categorySlug ? this.i18n.t('common.loading') : this.i18n.t('shop.allTitle');
   }
 
   get subheading(): string {
     if (this.mode === 'offers') {
-      return 'Discover only the currently active Rich House offers, without expired promotions or placeholder discounts.';
+      return this.i18n.t('shop.offersIntro');
+    }
+
+    if (this.filters.search) {
+      return this.i18n.t('shop.searchIntro', { query: this.filters.search });
     }
 
     if (this.selectedCategory) {
-      return `Browse the live ${this.selectedCategory.name} selection from the Rich House catalog.`;
+      return this.i18n.t('shop.categoryIntro', { name: this.i18n.categoryName(this.selectedCategory.name) });
     }
 
-    return 'Explore tailoring, layering, and elevated essentials through the live Rich House catalog.';
+    return this.i18n.t('shop.intro');
+  }
+
+  get resultLabel(): string {
+    return this.meta.totalItems === 1
+      ? this.i18n.t('shop.result1')
+      : this.i18n.t('shop.results', { count: this.meta.totalItems });
+  }
+
+  get filterCount(): number {
+    return this.chips.length;
+  }
+
+  /** Active filters as removable chips (category is shown in the pill row instead). */
+  get chips(): FilterChip[] {
+    const chips: FilterChip[] = [];
+
+    if (this.filters.search) {
+      chips.push({ id: 'search', label: this.i18n.t('shop.chipSearch', { query: this.filters.search }) });
+    }
+
+    if (this.filters.size) {
+      chips.push({ id: 'size', label: this.i18n.t('shop.chipSize', { size: this.filters.size }) });
+    }
+
+    if (this.filters.minPrice || this.filters.maxPrice) {
+      chips.push({
+        id: 'price',
+        label: this.i18n.t('shop.chipPrice', {
+          min: this.filters.minPrice || '0',
+          max: this.filters.maxPrice || this.i18n.t('shop.chipAny'),
+        }),
+      });
+    }
+
+    if (this.filters.inStock) {
+      chips.push({ id: 'inStock', label: this.i18n.t('shop.chipInStock') });
+    }
+
+    if (this.filters.onOffer && this.mode !== 'offers') {
+      chips.push({ id: 'onOffer', label: this.i18n.t('shop.chipOffers') });
+    }
+
+    return chips;
+  }
+
+  removeChip(id: string): void {
+    switch (id) {
+      case 'search':
+        this.filters.search = '';
+        break;
+      case 'size':
+        this.filters.size = '';
+        break;
+      case 'price':
+        this.filters.minPrice = '';
+        this.filters.maxPrice = '';
+        break;
+      case 'inStock':
+        this.filters.inStock = false;
+        break;
+      case 'onOffer':
+        this.filters.onOffer = false;
+        break;
+    }
+
+    this.applyFilters();
+  }
+
+  toggleSize(size: string): void {
+    this.filters.size = this.filters.size === size ? '' : size;
+    this.applyFilters();
+  }
+
+  openFilters(): void {
+    this.mobileFiltersOpen = true;
+    document.documentElement.style.overflow = 'hidden';
+    this.cdr.markForCheck();
+  }
+
+  closeFilters(): void {
+    this.mobileFiltersOpen = false;
+    document.documentElement.style.overflow = '';
+    this.cdr.markForCheck();
   }
 
   get selectedCategory(): CategoryItem | null {
@@ -164,40 +273,8 @@ export class Product {
     return this.categories.find((category) => category.slug === this.categorySlug) ?? null;
   }
 
-  get activeChips(): string[] {
-    const chips: string[] = [];
-
-    if (this.categorySlug && this.selectedCategory) {
-      chips.push(this.selectedCategory.name);
-    }
-
-    if (this.filters.search) {
-      chips.push(`Search: ${this.filters.search}`);
-    }
-
-    if (this.filters.size) {
-      chips.push(`Size: ${this.filters.size}`);
-    }
-
-    if (this.filters.minPrice || this.filters.maxPrice) {
-      const min = this.filters.minPrice || '0';
-      const max = this.filters.maxPrice || 'any';
-      chips.push(`Price: EGP ${min} - ${max === 'any' ? 'Any' : max}`);
-    }
-
-    if (this.filters.inStock) {
-      chips.push('In stock');
-    }
-
-    if (this.filters.onOffer && this.mode !== 'offers') {
-      chips.push('Offers only');
-    }
-
-    return chips;
-  }
-
   get categoryLinks(): CategoryItem[] {
-    return this.categories.slice(0, 8);
+    return this.categories.filter((category) => !!category.slug);
   }
 
   get showPagination(): boolean {
@@ -216,11 +293,6 @@ export class Product {
     }
 
     return pages;
-  }
-
-  toggleMobileFilters(): void {
-    this.mobileFiltersOpen = !this.mobileFiltersOpen;
-    this.cdr.markForCheck();
   }
 
   applyFilters(resetPage = true): void {
@@ -305,8 +377,7 @@ export class Product {
       error: () => {
         this.products = [];
         this.loading = false;
-        this.errorMessage =
-          'We could not load this part of the Rich House catalog. Please try again.';
+        this.errorMessage = 'error';
         this.cdr.markForCheck();
       },
     });
