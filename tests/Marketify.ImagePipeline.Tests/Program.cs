@@ -23,8 +23,13 @@ internal sealed class ImagePipelineTestSuite
         await RunAsync("processing failure cleans partial files", TestFailureCleanupAsync);
         await RunAsync("invalid image is rejected", TestInvalidImageAsync);
         await RunAsync("content and extension mismatch is rejected", TestMismatchedImageAsync);
+        await RunAsync("category upload creates card derivatives", () => TestCardDerivativesAsync("categories", "Wedding Suits 3"));
+        await RunAsync("offer upload creates card derivatives", () => TestCardDerivativesAsync("offers", "Summer Offer"));
+        await RunAsync("category delete removes original and card derivatives", TestCardDeleteFamilyAsync);
+        await RunAsync("category processing failure cleans partial files", TestCardFailureCleanupAsync);
+        await RunAsync("other folders get no derivatives", TestUnknownFolderHasNoDerivativesAsync);
 
-        Console.WriteLine($"Image pipeline tests passed: {_passed}/7");
+        Console.WriteLine($"Image pipeline tests passed: {_passed}/12");
     }
 
     private async Task TestFormatAsync(
@@ -97,6 +102,75 @@ internal sealed class ImagePipelineTestSuite
         await AssertThrowsAsync(() => SaveAsync(service, CreateImage(MagickFormat.Png, 100, 150), "wrong.jpg", "Mismatch"));
     }
 
+    private async Task TestCardDerivativesAsync(string folder, string prefix)
+    {
+        using var sandbox = new Sandbox();
+        var service = sandbox.CreateService();
+        var saved = await SaveCardAsync(service, folder, CreateImage(MagickFormat.Png, 1254, 1254), "card.png", prefix);
+        var stem = Path.GetFileNameWithoutExtension(saved.AbsolutePath);
+        Assert(saved.RelativePath == $"/images/{folder}/{stem}.png", $"unexpected relative path {saved.RelativePath}");
+        Assert(File.Exists(saved.AbsolutePath), "original is missing");
+
+        var expected = new[] { (384u, 384u), (640u, 640u) };
+        var paths = CardDerivativePaths(sandbox.WebRoot, folder, stem);
+        for (var index = 0; index < paths.Count; index++)
+        {
+            Assert(File.Exists(paths[index]), $"missing derivative {paths[index]}");
+            using var image = new MagickImage(paths[index]);
+            Assert(image.Format == MagickFormat.WebP, "derivative is not WebP");
+            Assert((image.Width, image.Height) == expected[index],
+                $"unexpected dimensions {image.Width}x{image.Height} for {paths[index]}");
+        }
+
+        var folderRoot = Path.Combine(sandbox.WebRoot, "images", folder);
+        Assert(!Directory.Exists(Path.Combine(folderRoot, "responsive", "720"))
+               && !Directory.Exists(Path.Combine(folderRoot, "optimized")),
+            "card images must not receive product-only derivatives");
+        var allFiles = Directory.EnumerateFiles(folderRoot, "*", SearchOption.AllDirectories).ToArray();
+        Assert(allFiles.Length == 3, $"expected original plus two derivatives, found {allFiles.Length}");
+        Assert(!Directory.Exists(Path.Combine(sandbox.WebRoot, "images", "products")), "card upload touched products folder");
+    }
+
+    private async Task TestCardDeleteFamilyAsync()
+    {
+        using var sandbox = new Sandbox();
+        var service = sandbox.CreateService();
+        var saved = await SaveCardAsync(service, "categories", CreateImage(MagickFormat.Jpeg, 900, 1200), "delete.jpg", "Delete Category");
+        var keep = await SaveCardAsync(service, "categories", CreateImage(MagickFormat.Jpeg, 900, 1200), "keep.jpg", "Keep Category");
+        var stem = Path.GetFileNameWithoutExtension(saved.AbsolutePath);
+        var paths = new[] { saved.AbsolutePath }.Concat(CardDerivativePaths(sandbox.WebRoot, "categories", stem)).ToArray();
+        service.DeleteIfExists(saved.RelativePath);
+        Assert(paths.All(path => !File.Exists(path)), "one or more category image-family files remain after deletion");
+        var kept = new[] { keep.AbsolutePath }
+            .Concat(CardDerivativePaths(sandbox.WebRoot, "categories", Path.GetFileNameWithoutExtension(keep.AbsolutePath)));
+        Assert(kept.All(File.Exists), "deleting one category image removed another category's files");
+    }
+
+    private async Task TestCardFailureCleanupAsync()
+    {
+        using var sandbox = new Sandbox();
+        var categoryDirectory = Path.Combine(sandbox.WebRoot, "images", "categories");
+        Directory.CreateDirectory(categoryDirectory);
+        await File.WriteAllTextAsync(Path.Combine(categoryDirectory, "thumbnails"), "blocks directory creation");
+        var service = sandbox.CreateService();
+        await AssertThrowsAsync(() => SaveCardAsync(service, "categories", CreateImage(MagickFormat.Jpeg, 1200, 1800), "failure.jpg", "Failure Test"));
+        var leaked = Directory.EnumerateFiles(categoryDirectory, "*", SearchOption.AllDirectories)
+            .Where(path => Path.GetFileName(path) != "thumbnails")
+            .ToArray();
+        Assert(leaked.Length == 0, $"partial files leaked: {string.Join(", ", leaked)}");
+    }
+
+    private async Task TestUnknownFolderHasNoDerivativesAsync()
+    {
+        using var sandbox = new Sandbox();
+        var service = sandbox.CreateService();
+        var saved = await SaveCardAsync(service, "misc", CreateImage(MagickFormat.Png, 800, 800), "misc.png", "Misc");
+        var files = Directory.EnumerateFiles(Path.Combine(sandbox.WebRoot, "images", "misc"), "*", SearchOption.AllDirectories).ToArray();
+        Assert(files.Length == 1 && files[0] == saved.AbsolutePath, "unexpected derivatives for an unknown folder");
+        service.DeleteIfExists(saved.RelativePath);
+        Assert(!File.Exists(saved.AbsolutePath), "unknown-folder original was not deleted");
+    }
+
     private async Task RunAsync(string name, Func<Task> test)
     {
         try
@@ -120,6 +194,13 @@ internal sealed class ImagePipelineTestSuite
         return await service.SaveProductImageAsync(file, prefix);
     }
 
+    private static async Task<StoredImageFile> SaveCardAsync(CatalogImageStorageService service, string folder, byte[] bytes, string fileName, string prefix)
+    {
+        using var stream = new MemoryStream(bytes);
+        var file = new FormFile(stream, 0, bytes.Length, "Image", fileName);
+        return await service.SaveImageAsync(file, folder, prefix);
+    }
+
     private static byte[] CreateImage(MagickFormat format, uint width, uint height)
     {
         using var image = new MagickImage(MagickColors.DarkOrange, width, height) { Format = format, Quality = 92 };
@@ -132,6 +213,12 @@ internal sealed class ImagePipelineTestSuite
         Path.Combine(webRoot, "images", "products", "thumbnails", $"{stem}.webp"),
         Path.Combine(webRoot, "images", "products", "responsive", "720", $"{stem}.webp"),
         Path.Combine(webRoot, "images", "products", "optimized", $"{stem}.webp")
+    ];
+
+    private static List<string> CardDerivativePaths(string webRoot, string folder, string stem) =>
+    [
+        Path.Combine(webRoot, "images", folder, "responsive", "384", $"{stem}.webp"),
+        Path.Combine(webRoot, "images", folder, "thumbnails", $"{stem}.webp")
     ];
 
     private static async Task AssertThrowsAsync(Func<Task> action)

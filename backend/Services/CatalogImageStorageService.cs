@@ -17,12 +17,20 @@ public sealed partial class CatalogImageStorageService(IWebHostEnvironment envir
         ".webp"
     };
 
-    private static readonly ProductDerivativeSpec[] ProductDerivativeSpecs =
+    private static readonly DerivativeSpec[] ProductDerivativeSpecs =
     [
         new(Path.Combine("responsive", "384"), 384, null),
         new("thumbnails", 640, 800),
         new(Path.Combine("responsive", "720"), 720, null),
         new("optimized", 1280, 1600)
+    ];
+
+    // Category and offer cards request only the 384px responsive image and the thumbnail
+    // (see the storefront's resolveCatalogResponsiveThumbnailUrl/resolveCatalogThumbnailUrl).
+    private static readonly DerivativeSpec[] CardDerivativeSpecs =
+    [
+        new(Path.Combine("responsive", "384"), 384, null),
+        new("thumbnails", 640, 800)
     ];
 
     private readonly IWebHostEnvironment _environment = environment;
@@ -33,7 +41,7 @@ public sealed partial class CatalogImageStorageService(IWebHostEnvironment envir
         string fileNamePrefix,
         CancellationToken cancellationToken = default)
     {
-        return SaveImageCoreAsync(file, folder, fileNamePrefix, false, cancellationToken);
+        return SaveImageCoreAsync(file, folder, fileNamePrefix, GetDerivativeSpecs(folder), cancellationToken);
     }
 
     public Task<StoredImageFile> SaveProductImageAsync(
@@ -41,7 +49,7 @@ public sealed partial class CatalogImageStorageService(IWebHostEnvironment envir
         string fileNamePrefix,
         CancellationToken cancellationToken = default)
     {
-        return SaveImageCoreAsync(file, "products", fileNamePrefix, true, cancellationToken);
+        return SaveImageCoreAsync(file, "products", fileNamePrefix, ProductDerivativeSpecs, cancellationToken);
     }
 
     public void DeleteIfExists(string? relativePath)
@@ -52,7 +60,7 @@ public sealed partial class CatalogImageStorageService(IWebHostEnvironment envir
             return;
         }
 
-        foreach (var path in GetProductImageFamilyPaths(absolutePath))
+        foreach (var path in GetImageFamilyPaths(absolutePath))
         {
             if (File.Exists(path))
             {
@@ -89,7 +97,7 @@ public sealed partial class CatalogImageStorageService(IWebHostEnvironment envir
         IFormFile file,
         string folder,
         string fileNamePrefix,
-        bool generateProductDerivatives,
+        IReadOnlyList<DerivativeSpec> derivativeSpecs,
         CancellationToken cancellationToken)
     {
         ValidateImageMetadata(file);
@@ -120,8 +128,8 @@ public sealed partial class CatalogImageStorageService(IWebHostEnvironment envir
             ValidateDecodedImage(imageInfo, extension);
             using var source = new MagickImage(originalTemporaryPath);
 
-            var pendingDerivatives = generateProductDerivatives
-                ? CreateProductDerivatives(source, absoluteDirectory, stem, temporaryPaths, cancellationToken)
+            var pendingDerivatives = derivativeSpecs.Count > 0
+                ? CreateDerivatives(source, absoluteDirectory, stem, derivativeSpecs, temporaryPaths, cancellationToken)
                 : [];
 
             cancellationToken.ThrowIfCancellationRequested();
@@ -150,21 +158,22 @@ public sealed partial class CatalogImageStorageService(IWebHostEnvironment envir
         }
     }
 
-    private static List<PendingDerivative> CreateProductDerivatives(
+    private static List<PendingDerivative> CreateDerivatives(
         MagickImage source,
-        string productDirectory,
+        string imageDirectory,
         string stem,
+        IReadOnlyList<DerivativeSpec> derivativeSpecs,
         ICollection<string> temporaryPaths,
         CancellationToken cancellationToken)
     {
         source.AutoOrient();
         var derivatives = new List<PendingDerivative>();
 
-        foreach (var spec in ProductDerivativeSpecs)
+        foreach (var spec in derivativeSpecs)
         {
             cancellationToken.ThrowIfCancellationRequested();
 
-            var directory = Path.Combine(productDirectory, spec.RelativeDirectory);
+            var directory = Path.Combine(imageDirectory, spec.RelativeDirectory);
             Directory.CreateDirectory(directory);
             var finalPath = Path.Combine(directory, $"{stem}.webp");
             var temporaryPath = BuildTemporaryPath(directory, ".webp");
@@ -238,24 +247,38 @@ public sealed partial class CatalogImageStorageService(IWebHostEnvironment envir
         }
     }
 
-    private IEnumerable<string> GetProductImageFamilyPaths(string absolutePath)
+    private static IReadOnlyList<DerivativeSpec> GetDerivativeSpecs(string folder)
+    {
+        return folder.ToLowerInvariant() switch
+        {
+            "products" => ProductDerivativeSpecs,
+            "categories" or "offers" => CardDerivativeSpecs,
+            _ => []
+        };
+    }
+
+    private IEnumerable<string> GetImageFamilyPaths(string absolutePath)
     {
         yield return absolutePath;
 
-        var productDirectory = Path.Combine(GetWebRootPath(), "images", "products");
-        var originalDirectory = Path.GetDirectoryName(absolutePath);
+        var imagesDirectory = Path.GetFullPath(Path.Combine(GetWebRootPath(), "images"))
+            .TrimEnd(Path.DirectorySeparatorChar);
+        var originalDirectory = Path.GetFullPath(Path.GetDirectoryName(absolutePath) ?? string.Empty)
+            .TrimEnd(Path.DirectorySeparatorChar);
+
+        // Derivatives exist only for originals stored directly in a known images/<folder>.
         if (!string.Equals(
-                Path.GetFullPath(originalDirectory ?? string.Empty).TrimEnd(Path.DirectorySeparatorChar),
-                Path.GetFullPath(productDirectory).TrimEnd(Path.DirectorySeparatorChar),
+                Path.GetDirectoryName(originalDirectory),
+                imagesDirectory,
                 StringComparison.OrdinalIgnoreCase))
         {
             yield break;
         }
 
         var stem = Path.GetFileNameWithoutExtension(absolutePath);
-        foreach (var spec in ProductDerivativeSpecs)
+        foreach (var spec in GetDerivativeSpecs(Path.GetFileName(originalDirectory)))
         {
-            yield return Path.Combine(productDirectory, spec.RelativeDirectory, $"{stem}.webp");
+            yield return Path.Combine(originalDirectory, spec.RelativeDirectory, $"{stem}.webp");
         }
     }
 
@@ -306,7 +329,7 @@ public sealed partial class CatalogImageStorageService(IWebHostEnvironment envir
     [GeneratedRegex("^[a-z][a-z0-9+.-]*:", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
     private static partial Regex AbsoluteUriPattern();
 
-    private sealed record ProductDerivativeSpec(string RelativeDirectory, uint MaxWidth, uint? MaxHeight);
+    private sealed record DerivativeSpec(string RelativeDirectory, uint MaxWidth, uint? MaxHeight);
     private sealed record PendingDerivative(string TemporaryPath, string FinalPath);
 }
 
