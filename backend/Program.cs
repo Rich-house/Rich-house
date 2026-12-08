@@ -112,16 +112,12 @@ if (useHttpsRedirection)
     app.UseHttpsRedirection();
 }
 
+// A v2 image derivative that does not exist yet is answered with the legacy image (see the middleware).
+app.UseMiddleware<Marketify.Middleware.ImageVariantFallbackMiddleware>();
+
 app.UseStaticFiles(new StaticFileOptions
 {
-    OnPrepareResponse = context =>
-    {
-        if (context.Context.Request.Path.StartsWithSegments("/images")
-            || context.Context.Request.Path.StartsWithSegments("/catalog"))
-        {
-            context.Context.Response.Headers.CacheControl = "public,max-age=31536000,immutable";
-        }
-    }
+    OnPrepareResponse = Marketify.Middleware.ImageVariantFallbackMiddleware.ApplyImageCaching
 });
 
 if (app.Environment.IsDevelopment())

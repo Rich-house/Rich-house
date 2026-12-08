@@ -7,7 +7,21 @@ public sealed partial class CatalogImageStorageService(IWebHostEnvironment envir
 {
     private const long MaxImageBytes = 5 * 1024 * 1024;
     private const long MaxDecodedPixels = 40_000_000;
-    private const uint DerivativeQuality = 92;
+    private static readonly SemaphoreSlim RegenerationLock = new(1, 1);
+
+    /*
+     * Every derivative lives under images/<folder>/v2/<width>/<stem>.webp. The version folder is
+     * part of the URL, so browsers that cached an older encoding (served as immutable for a year)
+     * never reuse it, and repository deploys, which only ship the legacy folders, never overwrite it.
+     * A future encoding change must use a new version folder instead of rewriting these files.
+     */
+    public const string DerivativeVersion = "v2";
+
+    // Gallery and zoom keep the most detail; cards and category images are slightly lighter;
+    // small swatch, thumbnail and bag images are the lightest.
+    private const uint GalleryQuality = 85;
+    private const uint CardQuality = 82;
+    private const uint SmallQuality = 80;
 
     private static readonly HashSet<string> AllowedImageExtensions = new(StringComparer.OrdinalIgnoreCase)
     {
@@ -19,19 +33,38 @@ public sealed partial class CatalogImageStorageService(IWebHostEnvironment envir
 
     private static readonly DerivativeSpec[] ProductDerivativeSpecs =
     [
-        new(Path.Combine("responsive", "384"), 384, null),
-        new("thumbnails", 640, 800),
-        new(Path.Combine("responsive", "720"), 720, null),
-        new("optimized", 1280, 1600)
+        new(VersionedDirectory(96), 96, null, SmallQuality),
+        new(VersionedDirectory(192), 192, null, SmallQuality),
+        new(VersionedDirectory(384), 384, null, CardQuality),
+        new(VersionedDirectory(640), 640, 800, CardQuality),
+        new(VersionedDirectory(720), 720, null, GalleryQuality),
+        new(VersionedDirectory(1280), 1280, 1600, GalleryQuality)
     ];
 
-    // Category and offer cards request only the 384px responsive image and the thumbnail
-    // (see the storefront's resolveCatalogResponsiveThumbnailUrl/resolveCatalogThumbnailUrl).
+    // Category and offer cards request only the 384px and 640px images.
     private static readonly DerivativeSpec[] CardDerivativeSpecs =
     [
-        new(Path.Combine("responsive", "384"), 384, null),
-        new("thumbnails", 640, 800)
+        new(VersionedDirectory(384), 384, null, CardQuality),
+        new(VersionedDirectory(640), 640, 800, CardQuality)
     ];
+
+    // Derivatives written before the v2 pipeline. They are no longer generated, but they are still
+    // removed together with their original so deleting an image leaves nothing behind.
+    private static readonly string[] LegacyProductDerivativeDirectories =
+    [
+        Path.Combine("responsive", "384"),
+        "thumbnails",
+        Path.Combine("responsive", "720"),
+        "optimized"
+    ];
+
+    private static readonly string[] LegacyCardDerivativeDirectories =
+    [
+        Path.Combine("responsive", "384"),
+        "thumbnails"
+    ];
+
+    private static readonly string[] DerivativeFolders = ["products", "categories", "offers"];
 
     private readonly IWebHostEnvironment _environment = environment;
 
@@ -67,6 +100,144 @@ public sealed partial class CatalogImageStorageService(IWebHostEnvironment envir
                 File.Delete(path);
             }
         }
+    }
+
+    /*
+     * Builds missing v2 derivatives for stored originals in images/products, images/categories
+     * and images/offers. Derivatives are always encoded from the original upload, never from an
+     * older derivative. Originals and legacy derivatives are only read, never changed, and an
+     * existing v2 file is never rewritten, so published URLs stay stable. Each call handles at
+     * most maxImages originals; repeat it until Remaining is zero.
+     */
+    public async Task<DerivativeRegenerationReport> RegenerateDerivativesAsync(
+        bool dryRun,
+        int maxImages,
+        CancellationToken cancellationToken = default)
+    {
+        if (!await RegenerationLock.WaitAsync(0, cancellationToken))
+        {
+            throw new DerivativeRegenerationBusyException();
+        }
+
+        try
+        {
+            return await Task.Run(() => RegenerateDerivativesCore(dryRun, Math.Max(0, maxImages), cancellationToken), cancellationToken);
+        }
+        finally
+        {
+            RegenerationLock.Release();
+        }
+    }
+
+    private DerivativeRegenerationReport RegenerateDerivativesCore(bool dryRun, int maxImages, CancellationToken cancellationToken)
+    {
+        var originalsFound = 0;
+        var alreadyComplete = 0;
+        var regenerated = 0;
+        var remaining = 0;
+        long bytesWritten = 0;
+        long originalBytes = 0;
+        long legacyDerivativeBytes = 0;
+        long currentDerivativeBytes = 0;
+        var pending = new List<string>();
+        var failures = new List<DerivativeRegenerationFailure>();
+        var webRootPath = GetWebRootPath();
+
+        foreach (var folder in DerivativeFolders)
+        {
+            var directory = Path.Combine(webRootPath, "images", folder);
+            if (!Directory.Exists(directory))
+            {
+                continue;
+            }
+
+            var specs = GetDerivativeSpecs(folder);
+            var originals = Directory.EnumerateFiles(directory, "*", SearchOption.TopDirectoryOnly)
+                .Where(path => AllowedImageExtensions.Contains(Path.GetExtension(path))
+                               && !Path.GetFileName(path).StartsWith('.'))
+                .OrderBy(path => path, StringComparer.Ordinal)
+                .ToList();
+
+            foreach (var originalPath in originals)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                originalsFound++;
+                originalBytes += new FileInfo(originalPath).Length;
+
+                var stem = Path.GetFileNameWithoutExtension(originalPath);
+                var relativeOriginal = $"/images/{folder}/{Path.GetFileName(originalPath)}";
+                legacyDerivativeBytes += GetLegacyDerivativeDirectories(folder)
+                    .Select(legacy => new FileInfo(Path.Combine(directory, legacy, $"{stem}.webp")))
+                    .Where(file => file.Exists)
+                    .Sum(file => file.Length);
+
+                var missing = specs
+                    .Where(spec => !File.Exists(Path.Combine(directory, spec.RelativeDirectory, $"{stem}.webp")))
+                    .ToList();
+
+                if (missing.Count > 0 && !dryRun && regenerated + failures.Count < maxImages)
+                {
+                    var temporaryPaths = new List<string>();
+                    try
+                    {
+                        var imageInfo = new MagickImageInfo(originalPath);
+                        ValidateDecodedImage(imageInfo, Path.GetExtension(originalPath));
+                        using var source = new MagickImage(originalPath);
+                        var created = CreateDerivatives(source, directory, stem, missing, temporaryPaths, cancellationToken);
+                        foreach (var derivative in created)
+                        {
+                            bytesWritten += new FileInfo(derivative.TemporaryPath).Length;
+                            File.Move(derivative.TemporaryPath, derivative.FinalPath, overwrite: false);
+                            temporaryPaths.Remove(derivative.TemporaryPath);
+                        }
+
+                        regenerated++;
+                        missing.Clear();
+                    }
+                    catch (Exception error) when (error is MagickException or InvalidOperationException or IOException)
+                    {
+                        failures.Add(new DerivativeRegenerationFailure(relativeOriginal, error.Message));
+                    }
+                    finally
+                    {
+                        DeleteFilesBestEffort(temporaryPaths);
+                    }
+                }
+
+                if (missing.Count == 0)
+                {
+                    alreadyComplete++;
+                }
+                else
+                {
+                    remaining++;
+                    if (pending.Count < 500)
+                    {
+                        pending.Add(relativeOriginal);
+                    }
+                }
+
+                currentDerivativeBytes += specs
+                    .Select(spec => new FileInfo(Path.Combine(directory, spec.RelativeDirectory, $"{stem}.webp")))
+                    .Where(file => file.Exists)
+                    .Sum(file => file.Length);
+            }
+        }
+
+        return new DerivativeRegenerationReport(
+            DerivativeVersion,
+            dryRun,
+            originalsFound,
+            alreadyComplete - regenerated,
+            regenerated,
+            remaining,
+            failures.Count,
+            bytesWritten,
+            originalBytes,
+            legacyDerivativeBytes,
+            currentDerivativeBytes,
+            pending,
+            failures);
     }
 
     public string? ResolveAbsolutePath(string? relativePath)
@@ -183,7 +354,7 @@ public sealed partial class CatalogImageStorageService(IWebHostEnvironment envir
             ResizeToFit(derivative, spec.MaxWidth, spec.MaxHeight);
             derivative.Strip();
             derivative.Format = MagickFormat.WebP;
-            derivative.Quality = DerivativeQuality;
+            derivative.Quality = spec.Quality;
             derivative.Write(temporaryPath);
 
             derivatives.Add(new PendingDerivative(temporaryPath, finalPath));
@@ -257,6 +428,16 @@ public sealed partial class CatalogImageStorageService(IWebHostEnvironment envir
         };
     }
 
+    private static IReadOnlyList<string> GetLegacyDerivativeDirectories(string folder)
+    {
+        return folder.ToLowerInvariant() switch
+        {
+            "products" => LegacyProductDerivativeDirectories,
+            "categories" or "offers" => LegacyCardDerivativeDirectories,
+            _ => []
+        };
+    }
+
     private IEnumerable<string> GetImageFamilyPaths(string absolutePath)
     {
         yield return absolutePath;
@@ -276,9 +457,15 @@ public sealed partial class CatalogImageStorageService(IWebHostEnvironment envir
         }
 
         var stem = Path.GetFileNameWithoutExtension(absolutePath);
-        foreach (var spec in GetDerivativeSpecs(Path.GetFileName(originalDirectory)))
+        var folder = Path.GetFileName(originalDirectory);
+        foreach (var spec in GetDerivativeSpecs(folder))
         {
             yield return Path.Combine(originalDirectory, spec.RelativeDirectory, $"{stem}.webp");
+        }
+
+        foreach (var legacyDirectory in GetLegacyDerivativeDirectories(folder))
+        {
+            yield return Path.Combine(originalDirectory, legacyDirectory, $"{stem}.webp");
         }
     }
 
@@ -329,8 +516,30 @@ public sealed partial class CatalogImageStorageService(IWebHostEnvironment envir
     [GeneratedRegex("^[a-z][a-z0-9+.-]*:", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
     private static partial Regex AbsoluteUriPattern();
 
-    private sealed record DerivativeSpec(string RelativeDirectory, uint MaxWidth, uint? MaxHeight);
+    private static string VersionedDirectory(uint width) => Path.Combine(DerivativeVersion, width.ToString());
+
+    private sealed record DerivativeSpec(string RelativeDirectory, uint MaxWidth, uint? MaxHeight, uint Quality);
     private sealed record PendingDerivative(string TemporaryPath, string FinalPath);
 }
 
 public readonly record struct StoredImageFile(string RelativePath, string AbsolutePath);
+
+public sealed record DerivativeRegenerationReport(
+    string Version,
+    bool DryRun,
+    int OriginalsFound,
+    int AlreadyComplete,
+    int Regenerated,
+    int Remaining,
+    int Failed,
+    long BytesWritten,
+    long OriginalBytes,
+    long LegacyDerivativeBytes,
+    long CurrentDerivativeBytes,
+    IReadOnlyList<string> Pending,
+    IReadOnlyList<DerivativeRegenerationFailure> Failures);
+
+public sealed record DerivativeRegenerationFailure(string Original, string Error);
+
+public sealed class DerivativeRegenerationBusyException()
+    : Exception("Image regeneration is already running. Try again when it finishes.");
