@@ -50,7 +50,7 @@
     </div>
 
     <div class="table-responsive" *ngIf="!campaignLoading && !campaignErrorMessage && campaignOffers.length > 0">
-      <table class="table align-middle">
+      <table class="table align-middle admin-stack-table">
         <thead>
           <tr>
             <th>Offer</th>
@@ -63,7 +63,7 @@
         </thead>
         <tbody>
           <tr *ngFor="let offer of campaignOffers; trackBy: trackByOfferId">
-            <td>
+            <td data-label="Offer">
               <div class="admin-row-media">
                 <img [src]="resolveImage(offer.imageUrl)" [alt]="offer.title" width="64" height="64" />
                 <div>
@@ -72,19 +72,19 @@
                 </div>
               </div>
             </td>
-            <td>{{ offer.discountValue }} {{ offer.discountType === 'Percentage' ? '%' : 'EGP' }}</td>
-            <td>{{ offer.startDate | date:'mediumDate' }} - {{ offer.endDate | date:'mediumDate' }}</td>
-            <td><span [class]="statusBadgeClass(offer.status)">{{ offer.status }}</span></td>
-            <td>{{ offer.productCount }} products • {{ offer.categoryCount }} categories</td>
-            <td class="text-end">
+            <td data-label="Discount">{{ offer.discountValue }} {{ offer.discountType === 'Percentage' ? '%' : 'EGP' }}</td>
+            <td data-label="Window">{{ offer.startDate | date:'mediumDate' }} - {{ offer.endDate | date:'mediumDate' }}</td>
+            <td data-label="Status"><span [class]="statusBadgeClass(offer.status)">{{ offer.status }}</span></td>
+            <td data-label="Links">{{ offer.productCount }} products • {{ offer.categoryCount }} categories</td>
+            <td class="text-end" data-label="Actions">
               <div class="admin-action-group">
-                <button class="admin-icon-button" type="button" (click)="editOffer(offer.id)" title="Edit offer">
+                <button class="admin-icon-button" type="button" (click)="editOffer(offer.id)" title="Edit offer" aria-label="Edit offer">
                   <i class="bi bi-pencil-square"></i>
                 </button>
-                <button class="admin-icon-button" type="button" (click)="toggleActivation(offer)" [title]="offer.isActive ? 'Deactivate offer' : 'Activate offer'">
+                <button class="admin-icon-button" type="button" (click)="toggleActivation(offer)" [title]="offer.isActive ? 'Deactivate offer' : 'Activate offer'" [attr.aria-label]="offer.isActive ? 'Deactivate offer' : 'Activate offer'">
                   <i class="bi" [class.bi-pause-circle]="offer.isActive" [class.bi-play-circle]="!offer.isActive"></i>
                 </button>
-                <button class="admin-icon-button admin-icon-button--danger" type="button" (click)="deleteOffer(offer)" title="Delete offer">
+                <button class="admin-icon-button admin-icon-button--danger" type="button" (click)="deleteOffer(offer)" title="Delete offer" aria-label="Delete offer">
                   <i class="bi bi-trash3"></i>
                 </button>
               </div>
@@ -131,7 +131,7 @@
     </div>
 
     <div class="table-responsive" *ngIf="!productDiscountsLoading && !productDiscountsErrorMessage && productDiscounts.length > 0">
-      <table class="table align-middle">
+      <table class="table align-middle admin-stack-table">
         <thead>
           <tr>
             <th>Product</th>
@@ -145,7 +145,7 @@
         </thead>
         <tbody>
           <tr *ngFor="let product of productDiscounts; trackBy: trackByProductDiscountId">
-            <td>
+            <td data-label="Product">
               <div class="admin-row-media">
                 <img [src]="resolveImage(product.mainImageUrl)" [alt]="product.name" width="64" height="64" />
                 <div>
@@ -154,14 +154,14 @@
                 </div>
               </div>
             </td>
-            <td>{{ product.categoryName }}</td>
-            <td>{{ product.price | egpPrice }}</td>
-            <td>{{ product.offerPrice | egpPrice }}</td>
-            <td>{{ product.offerStart ? (product.offerStart | date:'mediumDate') : 'Immediate' }} - {{ product.offerEnd ? (product.offerEnd | date:'mediumDate') : 'Open ended' }}</td>
-            <td><span [class]="statusBadgeClass(product.status)">{{ product.status }}</span></td>
-            <td class="text-end">
+            <td data-label="Category">{{ product.categoryName }}</td>
+            <td data-label="Base price">{{ product.price | egpPrice }}</td>
+            <td data-label="Direct sale price">{{ product.offerPrice | egpPrice }}</td>
+            <td data-label="Window">{{ product.offerStart ? (product.offerStart | date:'mediumDate') : 'Immediate' }} - {{ product.offerEnd ? (product.offerEnd | date:'mediumDate') : 'Open ended' }}</td>
+            <td data-label="Status"><span [class]="statusBadgeClass(product.status)">{{ product.status }}</span></td>
+            <td class="text-end" data-label="Actions">
               <div class="admin-action-group">
-                <button class="admin-icon-button" type="button" (click)="editProduct(product.id)" title="Edit discounted product">
+                <button class="admin-icon-button" type="button" (click)="editProduct(product.id)" title="Edit discounted product" aria-label="Edit discounted product">
                   <i class="bi bi-pencil-square"></i>
                 </button>
               </div>

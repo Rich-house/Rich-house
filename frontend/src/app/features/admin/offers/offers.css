@@ -4,6 +4,7 @@
 
 .admin-page {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;
 }
 
@@ -80,7 +81,7 @@
   padding: 1rem;
 }
 
-.admin-filter-card input,
+.admin-filter-card input:not([type="checkbox"]),
 .admin-filter-card select {
   min-width: min(100%, 220px);
   border: 1px solid rgba(30, 30, 30, 0.14);
@@ -217,6 +218,11 @@
 }
 
 @media (max-width: 767.98px) {
+  .admin-filter-card > input,
+  .admin-filter-card > select {
+    flex: 1 1 100%;
+  }
+
   .admin-page__header,
   .admin-pagination,
   .admin-table-card__header {

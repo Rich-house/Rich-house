@@ -1,11 +1,16 @@
 <div class="admin-shell">
-  <button
-    class="admin-shell__mobile-toggle"
-    type="button"
-    (click)="toggleSidebar()"
-    aria-label="Toggle dashboard navigation">
-    <i class="bi bi-list"></i>
-  </button>
+  <header class="admin-shell__topbar">
+    <button
+      class="admin-shell__mobile-toggle"
+      type="button"
+      (click)="toggleSidebar()"
+      [attr.aria-expanded]="sidebarOpen"
+      aria-controls="admin-sidebar"
+      aria-label="Open dashboard navigation">
+      <i class="bi bi-list" aria-hidden="true"></i>
+    </button>
+    <span class="admin-shell__topbar-title">Rich House dashboard</span>
+  </header>
 
   <button
     *ngIf="sidebarOpen"
@@ -14,7 +19,7 @@
     (click)="closeSidebar()"
     aria-label="Close dashboard navigation"></button>
 
-  <aside class="admin-shell__sidebar" [class.is-open]="sidebarOpen">
+  <aside id="admin-sidebar" class="admin-shell__sidebar" [class.is-open]="sidebarOpen">
     <div class="admin-shell__brand">
       <img [src]="brand.logoPath" [alt]="brand.logoAlt" width="140" height="60" />
       <div>

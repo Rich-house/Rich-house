@@ -30,7 +30,7 @@
     </div>
 
     <div class="table-responsive" *ngIf="categories.length > 0">
-      <table class="table align-middle">
+      <table class="table align-middle admin-stack-table">
         <thead>
           <tr>
             <th>Category</th>
@@ -43,7 +43,7 @@
         </thead>
         <tbody>
           <tr *ngFor="let category of categories; trackBy: trackByCategoryId">
-            <td>
+            <td data-label="Category">
               <div class="admin-row-media">
                 <img [src]="resolveImage(category.imageUrl)" [alt]="category.name" width="64" height="64" />
                 <div>
@@ -52,20 +52,20 @@
                 </div>
               </div>
             </td>
-            <td><code>{{ category.slug }}</code></td>
-            <td>
+            <td data-label="Slug"><code>{{ category.slug }}</code></td>
+            <td data-label="Status">
               <span class="admin-badge" [class.admin-badge--muted]="!category.isActive">
                 {{ category.isActive ? 'Active' : 'Inactive' }}
               </span>
             </td>
-            <td>{{ category.displayOrder }}</td>
-            <td>{{ category.productCount }}</td>
-            <td class="text-end">
+            <td data-label="Display order">{{ category.displayOrder }}</td>
+            <td data-label="Products">{{ category.productCount }}</td>
+            <td class="text-end" data-label="Actions">
               <div class="admin-action-group">
-                <button class="admin-icon-button" type="button" (click)="editCategory(category.id)" title="Edit category">
+                <button class="admin-icon-button" type="button" (click)="editCategory(category.id)" title="Edit category" aria-label="Edit category">
                   <i class="bi bi-pencil-square"></i>
                 </button>
-                <button class="admin-icon-button admin-icon-button--danger" type="button" (click)="deleteCategory(category)" title="Delete category">
+                <button class="admin-icon-button admin-icon-button--danger" type="button" (click)="deleteCategory(category)" title="Delete category" aria-label="Delete category">
                   <i class="bi bi-trash3"></i>
                 </button>
               </div>
