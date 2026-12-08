@@ -4,6 +4,7 @@
 
 .admin-page {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;
 }
 
@@ -97,6 +98,7 @@
 .admin-checkbox-field,
 .admin-upload-field {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.45rem;
 }
 
@@ -142,6 +144,7 @@
 
 .admin-form-media__controls {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: 1rem;
 }
@@ -163,7 +166,7 @@
   .admin-form-media,
   .admin-form-grid,
   .admin-form-actions {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     flex-direction: column;
   }
 

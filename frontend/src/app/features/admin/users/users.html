@@ -35,7 +35,7 @@
     </div>
 
     <div class="table-responsive" *ngIf="users.length > 0">
-      <table class="table align-middle">
+      <table class="table align-middle admin-stack-table">
         <thead>
           <tr>
             <th>Email</th>
@@ -44,14 +44,14 @@
         </thead>
         <tbody>
           <tr *ngFor="let user of users; trackBy: trackByEmail">
-            <td>
+            <td data-label="Email">
               <div class="admin-user-row">
                 <span>{{ user.email.charAt(0).toUpperCase() }}</span>
                 <strong>{{ user.email }}</strong>
               </div>
             </td>
-            <td class="text-end">
-              <button class="admin-icon-button admin-icon-button--danger" type="button" (click)="deleteUser(user)">
+            <td class="text-end" data-label="Actions">
+              <button class="admin-icon-button admin-icon-button--danger" type="button" (click)="deleteUser(user)" title="Delete user" aria-label="Delete user">
                 <i class="bi bi-trash3"></i>
               </button>
             </td>

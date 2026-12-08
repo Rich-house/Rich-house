@@ -4,6 +4,7 @@
 
 .admin-page {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;
 }
 
@@ -195,6 +196,6 @@
   .admin-form-grid,
   .admin-image-layout,
   .admin-selection-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
