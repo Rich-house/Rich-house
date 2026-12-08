@@ -1,10 +1,11 @@
-import { ChangeDetectionStrategy, Component, Input, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
-  resolveCatalogThumbnailUrl,
-  resolveCatalogResponsiveThumbnailUrl,
+  PRODUCT_GRID_SIZES,
+  imageVariantFallbacks,
+  productCardSrcset,
   productPlaceholderImage,
-  resolveImageUrl,
+  resolveImageVariantUrl,
 } from '../../../core/utils/image-url';
 import { ProductCard as CatalogProductCard } from '../../models/product.models';
 import { ImageFallbackDirective } from '../../directives/image-fallback.directive';
@@ -23,13 +24,21 @@ export class ProductCardComponent {
   @Input({ required: true }) product!: CatalogProductCard;
   @Input() priority = false;
   /** Responsive `sizes` hint; defaults to the 2 / 3 / 4-column product grid. */
-  @Input() sizes = '(max-width: 47.99rem) calc(50vw - 1.5rem), (max-width: 79.99rem) calc(33vw - 2rem), 21rem';
+  @Input() sizes = PRODUCT_GRID_SIZES;
 
   private readonly i18n = inject(I18nService);
 
   readonly fallbackImage = productPlaceholderImage;
   readonly canHover =
     typeof window !== 'undefined' && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  /** The hover photo is only requested once the visitor points at or focuses the card. */
+  readonly hoverRequested = signal(false);
+
+  requestHoverImage(): void {
+    if (this.canHover && !this.hoverRequested()) {
+      this.hoverRequested.set(true);
+    }
+  }
 
   get productRoute(): (string | number)[] {
     if (this.product.slug) {
@@ -40,31 +49,31 @@ export class ProductCardComponent {
   }
 
   get primaryImage(): string {
-    return resolveCatalogThumbnailUrl(this.product.imageUrls[0]);
+    return resolveImageVariantUrl(this.product.imageUrls[0], 640);
   }
 
   get primaryImageSrcset(): string {
-    return `${resolveCatalogResponsiveThumbnailUrl(this.product.imageUrls[0])} 384w, ${this.primaryImage} 512w`;
+    return productCardSrcset(this.product.imageUrls[0]);
   }
 
   get secondaryImage(): string | null {
-    return this.canHover && this.product.imageUrls.length > 1
-      ? resolveCatalogThumbnailUrl(this.product.imageUrls[1])
+    return this.canHover && this.hoverRequested() && this.product.imageUrls.length > 1
+      ? resolveImageVariantUrl(this.product.imageUrls[1], 640)
       : null;
   }
 
   get secondaryImageSrcset(): string | null {
     return this.secondaryImage
-      ? `${resolveCatalogResponsiveThumbnailUrl(this.product.imageUrls[1])} 384w, ${this.secondaryImage} 512w`
+      ? productCardSrcset(this.product.imageUrls[1])
       : null;
   }
 
   get primaryImageFallbacks(): readonly string[] {
-    return [resolveImageUrl(this.product.imageUrls[0]), this.fallbackImage];
+    return [...imageVariantFallbacks(this.product.imageUrls[0]), this.fallbackImage];
   }
 
   get secondaryImageFallbacks(): readonly string[] {
-    return [resolveImageUrl(this.product.imageUrls[1]), this.fallbackImage];
+    return [...imageVariantFallbacks(this.product.imageUrls[1]), this.fallbackImage];
   }
 
   get hasCompareAtPrice(): boolean {

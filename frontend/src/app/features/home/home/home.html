@@ -70,7 +70,7 @@
                     <img
                       [src]="categoryImage(category)"
                       [attr.srcset]="categorySrcset(category)"
-                      sizes="(max-width: 47.99rem) 46vw, (max-width: 79.99rem) 31vw, 22rem"
+                      sizes="(max-width: 47.99rem) and (min-resolution: 2.5dppx) 31vw, (max-width: 47.99rem) 46vw, (max-width: 79.99rem) 31vw, 22rem"
                       [alt]="category.name | categoryName"
                       width="512"
                       height="640"

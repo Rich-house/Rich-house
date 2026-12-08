@@ -69,4 +69,26 @@ describe('Details', () => {
     expect(component.activeIndex()).toBe(3);
     expect(component.selectedColourImage()).toBeNull();
   });
+
+  it('loads swatch photos only after the main photo, using the small variants', async () => {
+    const onProduct = (component as unknown as { onProduct(p: ProductDetails): void }).onProduct.bind(component);
+    onProduct(product(['Mustard', 'Mauve'], ['/images/products/a.jpg', '/images/products/b.jpg']));
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const root: HTMLElement = fixture.nativeElement;
+    expect(component.galleryReady()).toBe(false);
+    expect(root.querySelectorAll('.swatch__photo').length).toBe(0);
+    expect(root.querySelector('.gallery__img')?.getAttribute('fetchpriority')).toBe('high');
+
+    component.onMainImageSettled();
+    fixture.detectChanges();
+
+    const photos = root.querySelectorAll<HTMLImageElement>('.swatch__photo');
+    expect(photos.length).toBe(2);
+    expect(photos[0].getAttribute('src')).toContain('/images/products/v2/192/a.webp');
+    expect(photos[0].getAttribute('srcset')).toContain('/images/products/v2/96/a.webp 96w');
+    expect(photos[0].getAttribute('sizes')).toBe('50px');
+    expect(root.querySelector('.gallery__img')?.getAttribute('srcset')).toContain('720w');
+  });
 });

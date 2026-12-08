@@ -17,7 +17,8 @@
     <p class="plp__intro">{{ subheading }}</p>
   </header>
 
-  @if (mode === 'shop' && categoryLinks.length) {
+  @if (mode === 'shop') {
+    <!-- Rendered before categories load (the "All" pill needs no data), so the row never shifts the grid. -->
     <nav class="pills rh-wrap" [attr.aria-label]="'shop.category' | t">
       <ul class="pills__list">
         <li>

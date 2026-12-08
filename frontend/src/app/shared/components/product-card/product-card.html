@@ -1,5 +1,5 @@
 <article class="pc" [class.pc--soldout]="isSoldOut">
-  <a class="pc__link" [routerLink]="productRoute">
+  <a class="pc__link" [routerLink]="productRoute" (pointerenter)="requestHoverImage()" (focusin)="requestHoverImage()">
     <div class="pc__media">
       <img
         class="pc__img"

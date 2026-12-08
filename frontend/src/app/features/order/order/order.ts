@@ -8,8 +8,10 @@ import { ColourNamePipe, TranslatePipe } from '../../../core/i18n/translate.pipe
 import { ProductsService } from '../../../core/services/product';
 import {
   productPlaceholderImage,
-  resolveCatalogThumbnailUrl,
-  resolveImageUrl,
+  ORDER_LINE_SIZES,
+  imageVariantFallbacks,
+  productSmallSrcset,
+  resolveSmallProductImageUrl,
 } from '../../../core/utils/image-url';
 import { buildCartOrderMessage } from '../../../core/utils/whatsapp-order';
 import { IconComponent } from '../../../shared/components/icon/icon';
@@ -35,6 +37,7 @@ export class OrderComponent {
   readonly i18n = inject(I18nService);
 
   readonly fallbackImage = productPlaceholderImage;
+  readonly imageSizes = ORDER_LINE_SIZES;
   readonly cart = signal<CartResponse | null>(null);
   readonly loading = signal(true);
   readonly notes = signal('');
@@ -77,10 +80,14 @@ export class OrderComponent {
   }
 
   image(item: CartItem): string {
-    return resolveCatalogThumbnailUrl(item.productImage);
+    return resolveSmallProductImageUrl(item.productImage);
   }
 
   imageFallbacks(item: CartItem): readonly string[] {
-    return [resolveImageUrl(item.productImage), this.fallbackImage];
+    return [...imageVariantFallbacks(item.productImage), this.fallbackImage];
+  }
+
+  imageSrcset(item: CartItem): string {
+    return productSmallSrcset(item.productImage);
   }
 }

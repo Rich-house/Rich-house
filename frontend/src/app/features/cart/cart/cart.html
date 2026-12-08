@@ -53,6 +53,8 @@
               <a class="line__media" [routerLink]="productLink(item)" tabindex="-1" aria-hidden="true">
                 <img
                   [src]="image(item)"
+                  [attr.srcset]="imageSrcset(item)"
+                  [attr.sizes]="imageSizes"
                   [alt]="item.productName"
                   width="384"
                   height="480"
