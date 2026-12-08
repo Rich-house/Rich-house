@@ -11,6 +11,10 @@ backend/obj/
 backend/Logs/
 tests/**/bin/
 tests/**/obj/
+# Current image derivatives are built on the server from each stored original
+# (POST /api/admin/images/regenerate-derivatives and every new upload). Never commit them:
+# a deploy would then overwrite the server's copies.
+backend/wwwroot/images/**/v2/
 
 # Python tooling
 __pycache__/
