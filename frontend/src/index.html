@@ -45,6 +45,9 @@
     <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/rh-apple-touch-icon-180.png?v=6" />
     <link rel="canonical" href="https://www.richhouseeg.com/" />
     <link rel="manifest" href="manifest.webmanifest?v=5" />
+    <!-- Product data (CORS fetch) and product photos (no-CORS) use separate connections to the API host. -->
+    <link rel="preconnect" href="https://richhouse-api.runasp.net" crossorigin />
+    <link rel="preconnect" href="https://richhouse-api.runasp.net" />
     <script>
       (() => {
         let lang = 'en';

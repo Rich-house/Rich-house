@@ -11,10 +11,11 @@ import { ProductsService } from './core/services/product';
 import { I18nService } from './core/i18n/i18n.service';
 import { TranslatePipe } from './core/i18n/translate.pipe';
 import {
-  resolveCatalogResponsiveThumbnailUrl,
-  resolveCatalogThumbnailUrl,
-  resolveOptimizedProductImageUrl,
-  resolveResponsiveProductImageUrl,
+  PRODUCT_GALLERY_SIZES,
+  PRODUCT_GRID_SIZES,
+  productCardSrcset,
+  productGallerySrcset,
+  resolveImageVariantUrl,
 } from './core/utils/image-url';
 
 @Component({
@@ -112,9 +113,10 @@ export class App {
     }
 
     this.appendImagePreload(
-      resolveCatalogResponsiveThumbnailUrl(imageUrl),
-      `${resolveCatalogResponsiveThumbnailUrl(imageUrl)} 384w, ${resolveCatalogThumbnailUrl(imageUrl)} 512w`,
-      '(max-width: 48rem) calc(50vw - 1.5rem), (max-width: 80rem) calc(33.333vw - 2rem), 20rem',
+      resolveImageVariantUrl(imageUrl, 384),
+      // Must match the product card's srcset/sizes, or the browser fetches two variants.
+      productCardSrcset(imageUrl),
+      PRODUCT_GRID_SIZES,
     );
   }
 
@@ -124,9 +126,10 @@ export class App {
     }
 
     this.appendImagePreload(
-      resolveResponsiveProductImageUrl(imageUrl),
-      `${resolveResponsiveProductImageUrl(imageUrl)} 720w, ${resolveOptimizedProductImageUrl(imageUrl)} 1024w`,
-      '(max-width: 48rem) calc(100vw - 2rem), min(52vw, 42rem)',
+      resolveImageVariantUrl(imageUrl, 720),
+      // Must match the product gallery's srcset/sizes, or the browser fetches two variants.
+      productGallerySrcset(imageUrl),
+      PRODUCT_GALLERY_SIZES,
     );
   }
 

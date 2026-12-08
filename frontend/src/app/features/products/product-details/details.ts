@@ -23,11 +23,15 @@ import { ProductsService } from '../../../core/services/product';
 import { SeoService } from '../../../core/services/seo.service';
 import { colourSwatch } from '../../../core/utils/colour-swatch';
 import {
+  GALLERY_THUMB_SIZES,
+  PRODUCT_GALLERY_SIZES,
+  SWATCH_PHOTO_SIZES,
+  productGallerySrcset,
   productPlaceholderImage,
-  resolveCatalogThumbnailUrl,
-  resolveImageUrl,
-  resolveOptimizedProductImageUrl,
-  resolveResponsiveProductImageUrl,
+  imageVariantFallbacks,
+  productSmallSrcset,
+  resolveImageVariantUrl,
+  resolveSmallProductImageUrl,
 } from '../../../core/utils/image-url';
 import { buildSingleItemOrderMessage } from '../../../core/utils/whatsapp-order';
 import { IconComponent } from '../../../shared/components/icon/icon';
@@ -107,6 +111,16 @@ export class Details {
   readonly selectedSize = signal<string | null>(null);
   readonly quantity = signal(1);
   readonly activeIndex = signal(0);
+  readonly gallerySizes = PRODUCT_GALLERY_SIZES;
+  readonly thumbSizes = GALLERY_THUMB_SIZES;
+  readonly swatchSizes = SWATCH_PHOTO_SIZES;
+  /**
+   * False until the first gallery photo has loaded (or a short fallback delay passed).
+   * Swatch photos and gallery thumbnails wait for it, so on the image host's single
+   * connection the main photo is downloaded first.
+   */
+  readonly galleryReady = signal(false);
+  private galleryReadyTimer: ReturnType<typeof setTimeout> | null = null;
   readonly zoomed = signal(false);
   readonly zoomOrigin = signal('50% 50%');
   readonly validation = signal<TranslationKey | null>(null);
@@ -295,7 +309,12 @@ export class Details {
   });
 
   constructor() {
-    this.destroyRef.onDestroy(() => this.actionsObserver?.disconnect());
+    this.destroyRef.onDestroy(() => {
+      this.actionsObserver?.disconnect();
+      if (this.galleryReadyTimer) {
+        clearTimeout(this.galleryReadyTimer);
+      }
+    });
     effect(() => {
       // Re-observe when the product (and so the buttons) re-render.
       this.actionsRef();
@@ -332,19 +351,49 @@ export class Details {
 
   // ---------- Gallery ----------
   mainSrc(path: string | null): string {
-    return path ? resolveOptimizedProductImageUrl(path) : this.fallbackImage;
+    return path ? resolveImageVariantUrl(path, 1280) : this.fallbackImage;
   }
 
   mainSrcset(path: string | null): string | null {
-    return path ? `${resolveResponsiveProductImageUrl(path)} 720w, ${resolveOptimizedProductImageUrl(path)} 1024w` : null;
+    return path ? productGallerySrcset(path) : null;
   }
 
   thumbSrc(path: string): string {
-    return resolveCatalogThumbnailUrl(path);
+    return resolveSmallProductImageUrl(path);
+  }
+
+  thumbSrcset(path: string): string {
+    return productSmallSrcset(path);
+  }
+
+  onMainImageSettled(): void {
+    this.markGalleryReady();
+  }
+
+  private markGalleryReady(): void {
+    if (this.galleryReadyTimer) {
+      clearTimeout(this.galleryReadyTimer);
+      this.galleryReadyTimer = null;
+    }
+    this.galleryReady.set(true);
+  }
+
+  private resetGalleryReady(hasImages: boolean): void {
+    if (this.galleryReadyTimer) {
+      clearTimeout(this.galleryReadyTimer);
+      this.galleryReadyTimer = null;
+    }
+    if (!hasImages) {
+      this.galleryReady.set(true);
+      return;
+    }
+    this.galleryReady.set(false);
+    // Never hold the secondary photos back for long, even if the load event is missed.
+    this.galleryReadyTimer = setTimeout(() => this.markGalleryReady(), 5000);
   }
 
   fallbacks(path: string | null): readonly string[] {
-    return [resolveImageUrl(path), this.fallbackImage];
+    return [...imageVariantFallbacks(path), this.fallbackImage];
   }
 
   colourImage(colour: ColourOption): string | null {
@@ -618,6 +667,7 @@ export class Details {
 
   private onProduct(product: ProductDetails): void {
     this.product.set(product);
+    this.resetGalleryReady(this.galleryImages().length > 0);
     this.loading.set(false);
     this.activeIndex.set(0);
     this.quantity.set(1);

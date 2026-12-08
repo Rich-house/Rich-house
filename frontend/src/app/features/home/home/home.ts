@@ -24,9 +24,9 @@ import { SeoService } from '../../../core/services/seo.service';
 import { describeApiError, type ApiErrorKind } from '../../../core/utils/http-error';
 import {
   productPlaceholderImage,
-  resolveCatalogResponsiveThumbnailUrl,
-  resolveCatalogThumbnailUrl,
-  resolveImageUrl,
+  productCardSrcset,
+  imageVariantFallbacks,
+  resolveImageVariantUrl,
 } from '../../../core/utils/image-url';
 import { IconComponent } from '../../../shared/components/icon/icon';
 import { ProductCardComponent } from '../../../shared/components/product-card/product-card';
@@ -178,15 +178,15 @@ export class Home {
   }
 
   categoryImage(category: CategoryItem): string {
-    return resolveCatalogThumbnailUrl(category.imageUrl);
+    return resolveImageVariantUrl(category.imageUrl, 640);
   }
 
   categorySrcset(category: CategoryItem): string {
-    return `${resolveCatalogResponsiveThumbnailUrl(category.imageUrl)} 384w, ${this.categoryImage(category)} 512w`;
+    return productCardSrcset(category.imageUrl);
   }
 
   categoryFallbacks(category: CategoryItem): readonly string[] {
-    return [resolveImageUrl(category.imageUrl), this.fallbackImage];
+    return [...imageVariantFallbacks(category.imageUrl), this.fallbackImage];
   }
 
   retry(): void {

@@ -21,6 +21,8 @@
           <li class="review__item">
             <img
               [src]="image(item)"
+              [attr.srcset]="imageSrcset(item)"
+              [attr.sizes]="imageSizes"
               [alt]="item.productName"
               width="96"
               height="120"
