@@ -107,7 +107,8 @@
 .gallery__img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  /* Photos range from 2:3 suits to landscape shoes; show the whole garment inside the fixed frame. */
+  object-fit: contain;
   animation: rh-fade 420ms var(--rh-ease);
 }
 
@@ -219,6 +220,55 @@
   object-fit: cover;
 }
 
+@media (max-width: 47.99rem) {
+  .gallery__thumbs--desktop-only {
+    display: none;
+  }
+}
+
+/* Position dots on phones (the numeric counter stays for screen readers and larger screens). */
+.gallery__dots {
+  position: absolute;
+  bottom: 0.85rem;
+  inset-inline: 0;
+  display: none;
+  justify-content: center;
+  gap: 0.4rem;
+  pointer-events: none;
+}
+
+.gallery__dots span {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: rgba(27, 26, 24, 0.28);
+  transition: width var(--rh-dur) var(--rh-ease), background-color var(--rh-dur) var(--rh-ease);
+}
+
+.gallery__dots span.is-active {
+  width: 1.1rem;
+  border-radius: 0.2rem;
+  background: var(--rh-ink);
+}
+
+@media (max-width: 47.99rem) {
+  .gallery__dots {
+    display: flex;
+  }
+
+  .gallery__count {
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    padding: 0;
+  }
+
+  .gallery__nav {
+    display: none;
+  }
+}
+
 .gallery__thumb:hover,
 .gallery__thumb.is-active {
   opacity: 1;
@@ -241,8 +291,12 @@
 }
 
 .panel__title {
-  font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.6rem);
+  margin-top: 0.35rem;
+  font-size: clamp(1.85rem, 1.45rem + 1.5vw, 2.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.005em;
   overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 
 .panel__price {
@@ -255,8 +309,10 @@
 }
 
 .panel__now {
-  font-size: var(--rh-text-lg);
-  font-weight: 500;
+  font-family: var(--rh-font-price);
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
 }
 
 .panel__now.is-sale {
@@ -264,12 +320,14 @@
 }
 
 .panel__was {
-  color: var(--rh-stone);
+  color: var(--rh-muted);
   font-size: var(--rh-text-sm);
+  text-decoration-thickness: 1px;
 }
 
 .panel__save {
-  padding: 0.15rem 0.5rem;
+  align-self: center;
+  padding: 0.2rem 0.55rem;
   background: var(--rh-sale);
   color: #fff;
   font-size: var(--rh-text-2xs);
@@ -278,8 +336,12 @@
 }
 
 .panel__summary {
-  margin: 1.25rem 0 0;
+  max-width: 34rem;
+  margin: 1rem 0 0;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--rh-line);
   color: var(--rh-muted);
+  line-height: 1.65;
 }
 
 .opt {
@@ -306,8 +368,14 @@
 
 .opt__value {
   margin-inline-end: auto;
-  color: var(--rh-muted);
+  color: var(--rh-ink);
   font-size: var(--rh-text-sm);
+  font-weight: 500;
+}
+
+.opt.has-error .sizes {
+  outline: 1px solid var(--rh-sale);
+  outline-offset: 0.4rem;
 }
 
 .opt__guide {
@@ -392,6 +460,52 @@
   opacity: 0.45;
 }
 
+.swatch:focus-visible {
+  outline: 2px solid var(--rh-ink);
+  outline-offset: 2px;
+}
+
+/* Verified colour photos as selectors */
+.swatches--photos {
+  gap: 0.5rem;
+}
+
+.swatch--photo {
+  width: 3.5rem;
+  height: auto;
+  min-width: 0;
+  padding: 2px;
+  border-radius: 0;
+  border: 1px solid var(--rh-line);
+  background: var(--rh-paper);
+}
+
+.swatch--photo:hover {
+  border-color: var(--rh-stone);
+}
+
+.swatch--photo.is-active {
+  border-color: var(--rh-ink);
+  box-shadow: inset 0 0 0 1px var(--rh-ink);
+}
+
+.swatch__photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.swatch--photo.is-out .swatch__photo {
+  opacity: 0.45;
+}
+
+@media (min-width: 64rem) {
+  .swatch--photo {
+    width: 4rem;
+  }
+}
+
 /* Sizes */
 .sizes {
   display: flex;
@@ -422,10 +536,17 @@
 }
 
 .size.is-out {
+  border-style: dashed;
+  border-color: var(--rh-line);
   color: #a8a298;
   text-decoration: line-through;
   cursor: not-allowed;
   background: transparent;
+}
+
+.size:focus-visible {
+  outline: 2px solid var(--rh-ink);
+  outline-offset: 2px;
 }
 
 /* Quantity */
@@ -501,6 +622,77 @@
   display: grid;
   gap: 0.6rem;
   margin-top: 1.75rem;
+  scroll-margin-bottom: 6rem;
+}
+
+/* ---------- Sticky purchase bar (phones and small tablets) ---------- */
+.buybar {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 30;
+  display: none;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem var(--rh-gutter) max(0.65rem, env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--rh-line);
+  background: rgba(251, 250, 247, 0.97);
+  box-shadow: 0 -6px 18px rgba(27, 26, 24, 0.06);
+  transform: translateY(110%);
+  visibility: hidden;
+  transition: transform 260ms var(--rh-ease), visibility 0s linear 260ms;
+}
+
+.buybar.is-visible {
+  transform: none;
+  visibility: visible;
+  transition: transform 260ms var(--rh-ease), visibility 0s;
+}
+
+.buybar__info {
+  display: grid;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.buybar__price {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.buybar__choice {
+  overflow: hidden;
+  color: var(--rh-muted);
+  font-size: var(--rh-text-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.buybar__cta {
+  flex: none;
+  min-height: 2.9rem;
+  padding-inline: 1.1rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 63.99rem) {
+  .buybar {
+    display: flex;
+  }
+}
+
+@media (max-width: 22.5rem) {
+  .buybar__cta {
+    padding-inline: 0.8rem;
+    font-size: var(--rh-text-2xs);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .buybar,
+  .gallery__dots span {
+    transition: none;
+  }
 }
 
 .panel__hint {
@@ -805,4 +997,9 @@ dialog::backdrop {
   height: 2.5rem;
   border: 1px solid var(--rh-line-strong);
   font-size: var(--rh-text-sm);
+}
+
+.pdp__end {
+  display: block;
+  height: 1px;
 }

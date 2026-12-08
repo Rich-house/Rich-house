@@ -203,6 +203,7 @@ export const EN_DICTIONARY = {
   'pd.outOfStock': 'Out of stock',
   'pd.comboUnavailable': 'This colour and size is currently unavailable.',
   'pd.sizeRequired': 'Please select a size.',
+  'pd.chooseSize': 'Choose a size',
   'pd.colourRequired': 'Please select a colour.',
   'pd.orderWhatsapp': 'Order via WhatsApp',
   'pd.orderWhatsappHint': 'Opens WhatsApp with this piece, colour, size and quantity ready to send.',

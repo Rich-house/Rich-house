@@ -69,11 +69,16 @@
             <p class="gallery__count" aria-live="polite">
               {{ 'pd.imageCount' | t: { current: activeIndex() + 1, total: galleryImages().length } }}
             </p>
+            <div class="gallery__dots" aria-hidden="true">
+              @for (image of galleryImages(); track image; let index = $index) {
+                <span [class.is-active]="index === activeIndex()"></span>
+              }
+            </div>
           }
         </div>
 
         @if (galleryImages().length > 1) {
-          <ul class="gallery__thumbs">
+          <ul class="gallery__thumbs" [class.gallery__thumbs--desktop-only]="hasColourImages()">
             @for (image of galleryImages(); track image; let index = $index) {
               <li>
                 <button
@@ -113,26 +118,29 @@
         }
 
         @if (hasColours()) {
-          <fieldset class="opt">
+          <fieldset class="opt" id="pd-colours">
             <legend class="opt__legend">
               <span class="rh-label">{{ 'pd.colour' | t }}</span>
               @if (selectedColourOption(); as colour) {
-                <span class="opt__value">{{ colour.name | colourName }}</span>
+                <span class="opt__value" dir="auto">{{ colour.name | colourName }}</span>
               }
             </legend>
-            <div class="swatches">
+            <div class="swatches" [class.swatches--photos]="hasColourImages()">
               @for (colour of colours(); track colour.slug) {
                 <button
                   type="button"
                   class="swatch"
+                  [class.swatch--photo]="!!colourImage(colour)"
                   [class.is-active]="selectedColour() === colour.slug"
                   [class.is-out]="colour.stock <= 0"
-                  [class.swatch--text]="!colour.swatch"
+                  [class.swatch--text]="!colourImage(colour) && !colour.swatch"
                   [attr.aria-pressed]="selectedColour() === colour.slug"
                   [attr.aria-label]="colour.stock > 0 ? (colour.name | colourName) : ('pd.colourUnavailable' | t: { name: (colour.name | colourName) })"
                   [attr.title]="colour.name | colourName"
                   (click)="selectColour(colour)">
-                  @if (colour.swatch) {
+                  @if (colourImage(colour); as photo) {
+                    <img class="swatch__photo" [src]="thumbSrc(photo)" alt="" width="64" height="80" loading="lazy" decoding="async" [appImageFallback]="fallbacks(photo)" />
+                  } @else if (colour.swatch) {
                     <span class="swatch__chip" [style.background]="colour.swatch"></span>
                   } @else {
                     <span class="swatch__text">{{ colour.name | colourName }}</span>
@@ -144,9 +152,12 @@
         }
 
         @if (sizes().length) {
-          <fieldset class="opt">
+          <fieldset class="opt" id="pd-sizes" [class.has-error]="validation() === 'pd.sizeRequired'">
             <legend class="opt__legend">
               <span class="rh-label">{{ 'pd.size' | t }}</span>
+              @if (selectedSize(); as size) {
+                <span class="opt__value">{{ size }}</span>
+              }
               <button class="rh-textlink opt__guide" type="button" (click)="openSizeGuide()">
                 <app-icon name="ruler" />
                 {{ 'pd.sizeGuide' | t }}
@@ -187,13 +198,13 @@
           </p>
         </div>
 
-        <div class="panel__messages" aria-live="assertive">
+        <div class="panel__messages" id="pd-messages" aria-live="assertive">
           @if (validation(); as message) {
             <p class="panel__error">{{ message | t }}</p>
           }
         </div>
 
-        <div class="panel__actions">
+        <div class="panel__actions" #actions>
           <button class="rh-btn rh-btn--whatsapp rh-btn--block" type="button" (click)="orderViaWhatsApp()" [attr.aria-describedby]="'wa-hint'">
             <app-icon name="whatsapp" />
             {{ 'pd.orderWhatsapp' | t }}
@@ -268,6 +279,21 @@
       </section>
     </div>
 
+    <div class="buybar" [class.is-visible]="showStickyBar()" [attr.aria-hidden]="!showStickyBar()" [attr.inert]="showStickyBar() ? null : ''">
+      <div class="buybar__info">
+        <span class="buybar__price">{{ unitPrice() | egpPrice }}</span>
+        <span class="buybar__choice" dir="auto">
+          @if (selectedColourOption(); as colour) { {{ colour.name | colourName }} }
+          @if (selectedColourOption() && sizes().length) { · }
+          @if (selectedSize(); as size) { {{ size }} } @else if (sizes().length) { {{ 'pd.chooseSize' | t }} }
+        </span>
+      </div>
+      <button class="rh-btn rh-btn--whatsapp buybar__cta" type="button" (click)="orderViaWhatsApp()">
+        <app-icon name="whatsapp" />
+        {{ 'pd.orderWhatsapp' | t }}
+      </button>
+    </div>
+
     @if (related().length) {
       <section class="related" aria-labelledby="related-title">
         <h2 id="related-title" class="related__title">{{ 'pd.related' | t }}</h2>
@@ -329,6 +355,7 @@
         </form>
       </section>
     }
+    <span class="pdp__end" #pdpEnd aria-hidden="true"></span>
   </article>
 
   <!-- Zoom dialog -->

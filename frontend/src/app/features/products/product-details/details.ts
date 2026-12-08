@@ -6,6 +6,7 @@ import {
   ElementRef,
   HostListener,
   computed,
+  effect,
   inject,
   signal,
   viewChild,
@@ -88,6 +89,9 @@ export class Details {
 
   private readonly zoomDialog = viewChild<ElementRef<HTMLDialogElement>>('zoomDialog');
   private readonly sizeDialog = viewChild<ElementRef<HTMLDialogElement>>('sizeDialog');
+  private readonly actionsRef = viewChild<ElementRef<HTMLElement>>('actions');
+  private readonly endRef = viewChild<ElementRef<HTMLElement>>('pdpEnd');
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
   readonly fallbackImage = productPlaceholderImage;
   readonly tailoringSizes = ['46', '48', '50', '52', '54', '56', '58', '60'];
@@ -108,6 +112,10 @@ export class Details {
   readonly validation = signal<TranslationKey | null>(null);
   readonly adding = signal(false);
   readonly addResult = signal<'added' | 'error' | null>(null);
+  /** Compact purchase bar on phones, shown once the main buttons have scrolled out of view above. */
+  private readonly actionsAbove = signal(false);
+  private readonly endInView = signal(false);
+  readonly showStickyBar = computed(() => this.actionsAbove() && !this.endInView());
 
   newReview = { rating: 5, comment: '' };
   readonly reviewState = signal<'idle' | 'sending' | 'sent' | 'error' | 'empty'>('idle');
@@ -245,23 +253,29 @@ export class Details {
   readonly maxQuantity = computed(() => Math.max(1, Math.min(MAX_QUANTITY, this.availableStock())));
 
   /**
-   * Images follow colour order by convention: when the image count divides evenly by the
-   * number of colours, each colour owns an equal, consecutive group. Otherwise all images show.
+   * Colour ↔ image link. The API has no explicit relation, so a link is used only when it is
+   * unambiguous: more than one colour and exactly one image per colour, in the same order
+   * (how colour photography is uploaded). Otherwise images are never tied to a colour.
    */
-  readonly galleryImages = computed<string[]>(() => {
-    const images = this.product()?.imageUrls ?? [];
-    if (images.length === 0) {
-      return [];
-    }
-
+  readonly colourImageIndex = computed<ReadonlyMap<string, number> | null>(() => {
     const colours = this.colours();
-    const colourIndex = colours.findIndex((colour) => colour.slug === this.selectedColour());
-    if (colours.length > 1 && colourIndex >= 0 && images.length % colours.length === 0) {
-      const groupSize = images.length / colours.length;
-      return images.slice(colourIndex * groupSize, (colourIndex + 1) * groupSize);
+    const images = this.product()?.imageUrls ?? [];
+    if (colours.length < 2 || images.length !== colours.length) {
+      return null;
     }
 
-    return images;
+    return new Map(colours.map((colour, index) => [colour.slug, index]));
+  });
+
+  readonly hasColourImages = computed(() => this.colourImageIndex() !== null);
+
+  /** Every image is always available in the gallery. */
+  readonly galleryImages = computed<string[]>(() => this.product()?.imageUrls ?? []);
+
+  /** Image of the selected colour when the link is verified, else null. */
+  readonly selectedColourImage = computed<string | null>(() => {
+    const index = this.colourImageIndex()?.get(this.selectedColour() ?? '');
+    return index === undefined ? null : this.galleryImages()[index] ?? null;
   });
 
   readonly activeImage = computed(() => this.galleryImages()[this.activeIndex()] ?? null);
@@ -281,6 +295,14 @@ export class Details {
   });
 
   constructor() {
+    this.destroyRef.onDestroy(() => this.actionsObserver?.disconnect());
+    effect(() => {
+      // Re-observe when the product (and so the buttons) re-render.
+      this.actionsRef();
+      this.endRef();
+      this.observeActions();
+    });
+
     this.route.paramMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((params) => {
       const slug = params.get('slug');
       const id = params.get('id');
@@ -325,14 +347,29 @@ export class Details {
     return [resolveImageUrl(path), this.fallbackImage];
   }
 
+  colourImage(colour: ColourOption): string | null {
+    const index = this.colourImageIndex()?.get(colour.slug);
+    return index === undefined ? null : this.galleryImages()[index] ?? null;
+  }
+
   selectImage(index: number): void {
     const total = this.galleryImages().length;
     if (total === 0) {
       return;
     }
 
-    this.activeIndex.set((index + total) % total);
+    const next = (index + total) % total;
+    this.activeIndex.set(next);
     this.zoomed.set(false);
+
+    // With a verified one-image-per-colour link, browsing the photos also picks that colour.
+    const map = this.colourImageIndex();
+    if (map) {
+      const colour = this.colours().find((option) => map.get(option.slug) === next);
+      if (colour && colour.slug !== this.selectedColour()) {
+        this.applyColour(colour);
+      }
+    }
   }
 
   nextImage(): void {
@@ -415,8 +452,16 @@ export class Details {
 
   // ---------- Options ----------
   selectColour(colour: ColourOption): void {
+    this.applyColour(colour);
+    const index = this.colourImageIndex()?.get(colour.slug);
+    if (index !== undefined) {
+      this.activeIndex.set(index);
+      this.zoomed.set(false);
+    }
+  }
+
+  private applyColour(colour: ColourOption): void {
     this.selectedColour.set(colour.slug);
-    this.activeIndex.set(0);
     this.validation.set(null);
     this.addResult.set(null);
 
@@ -461,6 +506,7 @@ export class Details {
   orderViaWhatsApp(): void {
     const product = this.product();
     if (!product || !this.validateSelection()) {
+      this.revealMissingOption();
       return;
     }
 
@@ -488,7 +534,12 @@ export class Details {
 
   addToBag(): void {
     const product = this.product();
-    if (!product || this.adding() || !this.validateSelection()) {
+    if (!product || this.adding()) {
+      return;
+    }
+
+    if (!this.validateSelection()) {
+      this.revealMissingOption();
       return;
     }
 
@@ -497,7 +548,7 @@ export class Details {
     const payload: AddToCartRequest = {
       productId: product.id,
       quantity: this.quantity(),
-      productImage: this.galleryImages()[0] ?? product.imageUrls[0] ?? '',
+      productImage: this.selectedColourImage() ?? product.imageUrls[0] ?? '',
       productName: product.name,
       productSlug: product.slug,
       selectedSize: this.selectedSize() ?? '',
@@ -576,6 +627,9 @@ export class Details {
 
     const firstAvailable = this.colours().find((colour) => colour.stock > 0) ?? this.colours()[0];
     this.selectedColour.set(firstAvailable?.slug ?? null);
+    // Start on the selected colour's own photo so name and image always agree.
+    const startIndex = firstAvailable ? this.colourImageIndex()?.get(firstAvailable.slug) : undefined;
+    this.activeIndex.set(startIndex ?? 0);
 
     const sizes = this.sizes();
     if (sizes.length === 1 && sizes[0].stock !== 0) {
@@ -621,6 +675,57 @@ export class Details {
 
     this.validation.set(null);
     return true;
+  }
+
+  /** Brings the first missing choice into view and focuses it, so the error is never off-screen. */
+  private revealMissingOption(): void {
+    const key = this.validation();
+    const target =
+      key === 'pd.colourRequired'
+        ? '#pd-colours'
+        : key === 'pd.sizeRequired'
+          ? '#pd-sizes'
+          : '#pd-messages';
+    const element = this.host.nativeElement.querySelector<HTMLElement>(target);
+    if (!element) {
+      return;
+    }
+
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    element.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+    element
+      .querySelector<HTMLElement>('.swatch:not(.is-out), .size:not(.is-out), .swatch, .size')
+      ?.focus({ preventScroll: true });
+  }
+
+  private actionsObserver: IntersectionObserver | null = null;
+
+  private observeActions(): void {
+    if (typeof IntersectionObserver === 'undefined') {
+      return;
+    }
+
+    this.actionsObserver?.disconnect();
+    const actions = this.actionsRef()?.nativeElement;
+    const end = this.endRef()?.nativeElement;
+    if (!actions) {
+      this.actionsAbove.set(false);
+      return;
+    }
+
+    this.actionsObserver = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.target === actions) {
+          this.actionsAbove.set(!entry.isIntersecting && entry.boundingClientRect.top < 0);
+        } else {
+          this.endInView.set(entry.isIntersecting);
+        }
+      }
+    });
+    this.actionsObserver.observe(actions);
+    if (end) {
+      this.actionsObserver.observe(end);
+    }
   }
 
   private clampQuantity(): void {
