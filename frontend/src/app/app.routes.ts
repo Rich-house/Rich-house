@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { ContentPageData } from './shared/components/content-page/content-page';
 import { richHouseBrand } from './core/config/site-settings.config';
 import { authGuard } from './core/guards/auth-guard';
+import { unsavedChangesGuard } from './core/guards/unsaved-changes.guard';
 import { SeoBreadcrumbItem } from './core/services/seo.service';
 
 const defaultStoreDescription = 'Premium menswear, suits, shirts and formalwear from Rich House.';
@@ -367,11 +368,13 @@ export const routes: Routes = [
         path: 'add-product',
         loadComponent: () =>
           import('./features/admin/product-form/product-form').then((m) => m.AdminProductFormComponent),
+        canDeactivate: [unsavedChangesGuard],
       },
       {
         path: 'edit-product/:id',
         loadComponent: () =>
           import('./features/admin/product-form/product-form').then((m) => m.AdminProductFormComponent),
+        canDeactivate: [unsavedChangesGuard],
       },
       {
         path: 'categories',

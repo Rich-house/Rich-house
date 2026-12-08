@@ -6,7 +6,7 @@
       <p class="admin-page__intro">{{ pageSubtitle }}</p>
     </div>
 
-    <a class="admin-page__ghost-button" routerLink="/dashboard/products">Back to products</a>
+    <a class="admin-page__ghost-button" routerLink="/dashboard/products" [queryParams]="listQueryParams">Back to products</a>
   </header>
 
   <div class="admin-state-card" *ngIf="loading">
@@ -19,13 +19,17 @@
     <p>{{ errorMessage }}</p>
     <div class="admin-state-card__actions">
       <button class="admin-page__ghost-button" type="button" (click)="loadFormData()">Retry</button>
-      <a class="admin-page__ghost-button" routerLink="/dashboard/products">Back</a>
+      <a class="admin-page__ghost-button" routerLink="/dashboard/products" [queryParams]="listQueryParams">Back</a>
     </div>
   </div>
 
-  <form class="admin-form-card" *ngIf="!loading && !errorMessage" [formGroup]="form" (ngSubmit)="onSubmit()">
-    <section class="admin-form-section">
-      <h2>Product details</h2>
+  <form class="admin-form-card" *ngIf="!loading && !errorMessage" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+    <details class="admin-form-section" [open]="sectionOpen.details" (toggle)="onSectionToggle('details', $event)" [class.has-error]="sectionHasError('details')">
+      <summary class="admin-form-section__summary">
+        <span class="admin-form-section__title">Product details</span>
+        <span class="admin-form-section__meta">{{ form.controls.name.value || 'Name, category and description' }}</span>
+        <span class="admin-form-section__error" *ngIf="sectionHasError('details')">Needs attention</span>
+      </summary>
       <div class="admin-form-grid">
         <div class="admin-form-field">
           <label for="product-name">Name</label>
@@ -64,14 +68,18 @@
           <textarea id="product-description" rows="5" formControlName="description"></textarea>
         </div>
       </div>
-    </section>
+    </details>
 
-    <section class="admin-form-section">
-      <h2>Pricing and stock</h2>
+    <details class="admin-form-section" [open]="sectionOpen.pricing" (toggle)="onSectionToggle('pricing', $event)" [class.has-error]="sectionHasError('pricing')">
+      <summary class="admin-form-section__summary">
+        <span class="admin-form-section__title">Pricing and stock</span>
+        <span class="admin-form-section__meta">{{ pricingSummary }}</span>
+        <span class="admin-form-section__error" *ngIf="sectionHasError('pricing')">Needs attention</span>
+      </summary>
       <div class="admin-form-grid">
         <div class="admin-form-field">
           <label for="product-price">Base price</label>
-          <input id="product-price" type="number" min="0" formControlName="price" />
+          <input id="product-price" type="number" min="0" inputmode="decimal" formControlName="price" />
         </div>
         <div class="admin-form-field">
           <label for="product-compare-price">Compare-at price</label>
@@ -83,7 +91,7 @@
         </div>
         <div class="admin-form-field">
           <label for="product-stock">Stock quantity</label>
-          <input id="product-stock" type="number" min="0" formControlName="stockQuantity" />
+          <input id="product-stock" type="number" min="0" inputmode="numeric" formControlName="stockQuantity" />
         </div>
         <div class="admin-form-field">
           <label for="product-offer-start">Offer start</label>
@@ -94,10 +102,13 @@
           <input id="product-offer-end" type="datetime-local" formControlName="offerEnd" />
         </div>
       </div>
-    </section>
+    </details>
 
-    <section class="admin-form-section">
-      <h2>Sizes and colors</h2>
+    <details class="admin-form-section" [open]="sectionOpen.variants" (toggle)="onSectionToggle('variants', $event)">
+      <summary class="admin-form-section__summary">
+        <span class="admin-form-section__title">Sizes and colours</span>
+        <span class="admin-form-section__meta">{{ variantsSummary }}</span>
+      </summary>
       <div class="admin-form-grid admin-form-grid--single">
         <div class="admin-size-grid">
           <label class="admin-size-option" *ngFor="let size of sizes; trackBy: trackBySizeId">
@@ -106,28 +117,61 @@
           </label>
         </div>
 
-        <div class="admin-form-field">
-          <label for="product-colors">Colors</label>
-          <input id="product-colors" type="text" formControlName="colors" placeholder="Black, Navy, Forest Green" />
+        <div class="admin-form-field admin-colour-field">
+          <label for="product-colour-input">Colours</label>
+          <ul class="admin-colour-tags" *ngIf="colours.length > 0" aria-label="Selected colours">
+            <li *ngFor="let colour of colours" class="admin-colour-tag">
+              <span>{{ colour }}</span>
+              <button type="button" (click)="removeColour(colour)" [attr.aria-label]="'Remove ' + colour">
+                <i class="bi bi-x-lg" aria-hidden="true"></i>
+              </button>
+            </li>
+          </ul>
+          <div class="admin-colour-add">
+            <input
+              id="product-colour-input"
+              type="text"
+              [(ngModel)]="colourInput"
+              [ngModelOptions]="{ standalone: true }"
+              (keydown)="onColourKeydown($event)"
+              placeholder="Type a colour and press Enter"
+              autocomplete="off"
+              enterkeyhint="done"
+              aria-describedby="product-colour-hint" />
+            <button class="admin-page__ghost-button" type="button" (click)="addColour(colourInput)" [disabled]="!colourInput.trim()">Add</button>
+          </div>
+          <small id="product-colour-hint">Each colour becomes a choice on the product page. Tap a suggestion or type your own.</small>
+          <div class="admin-colour-suggestions" *ngIf="colourSuggestions.length > 0" aria-label="Suggested colours" role="group">
+            <button type="button" class="admin-colour-suggestion" *ngFor="let colour of colourSuggestions" (click)="addColour(colour)">
+              <i class="bi bi-plus" aria-hidden="true"></i>{{ colour }}
+            </button>
+          </div>
         </div>
       </div>
-    </section>
+    </details>
 
-    <section class="admin-form-section">
-      <h2>Merchandising</h2>
+    <details class="admin-form-section" [open]="sectionOpen.merchandising" (toggle)="onSectionToggle('merchandising', $event)">
+      <summary class="admin-form-section__summary">
+        <span class="admin-form-section__title">Merchandising</span>
+        <span class="admin-form-section__meta">{{ merchandisingSummary }}</span>
+      </summary>
       <div class="admin-toggle-grid">
         <label class="admin-checkbox-field"><input type="checkbox" formControlName="isActive" /><span>Active</span></label>
         <label class="admin-checkbox-field"><input type="checkbox" formControlName="isFeatured" /><span>Featured</span></label>
         <label class="admin-checkbox-field"><input type="checkbox" formControlName="isBestSeller" /><span>Best seller</span></label>
         <label class="admin-checkbox-field"><input type="checkbox" formControlName="isNewArrival" /><span>New arrival</span></label>
       </div>
-    </section>
+    </details>
 
-    <section class="admin-form-section">
+    <details class="admin-form-section" [open]="sectionOpen.gallery" (toggle)="onSectionToggle('gallery', $event)" [class.has-error]="sectionHasError('gallery')">
+      <summary class="admin-form-section__summary">
+        <span class="admin-form-section__title">Product gallery</span>
+        <span class="admin-form-section__meta">{{ gallerySummary }}</span>
+        <span class="admin-form-section__error" *ngIf="sectionHasError('gallery')">Add an image</span>
+      </summary>
       <div class="admin-form-section__header">
-        <h2>Product gallery</h2>
         <label class="admin-upload-button">
-          <input type="file" accept=".jpg,.jpeg,.png,.webp" multiple (change)="onFilesSelected($event)" />
+          <input id="product-gallery-upload" type="file" accept=".jpg,.jpeg,.png,.webp" multiple (change)="onFilesSelected($event)" />
           <span>Upload images</span>
         </label>
       </div>
@@ -140,13 +184,13 @@
               {{ mainImageToken === image.token ? 'Main image' : 'Set as main' }}
             </button>
             <div class="admin-media-card__controls">
-              <button class="admin-icon-button" type="button" (click)="moveImage(index, -1)" [disabled]="index === 0">
+              <button class="admin-icon-button" type="button" (click)="moveImage(index, -1)" [disabled]="index === 0" aria-label="Move image earlier">
                 <i class="bi bi-arrow-left"></i>
               </button>
-              <button class="admin-icon-button" type="button" (click)="moveImage(index, 1)" [disabled]="index === images.length - 1">
+              <button class="admin-icon-button" type="button" (click)="moveImage(index, 1)" [disabled]="index === images.length - 1" aria-label="Move image later">
                 <i class="bi bi-arrow-right"></i>
               </button>
-              <button class="admin-icon-button admin-icon-button--danger" type="button" (click)="removeImage(image.token)">
+              <button class="admin-icon-button admin-icon-button--danger" type="button" (click)="removeImage(image.token)" aria-label="Remove image">
                 <i class="bi bi-trash3"></i>
               </button>
             </div>
@@ -160,26 +204,27 @@
           <p>Upload at least one image before saving the product.</p>
         </div>
       </ng-template>
-    </section>
+    </details>
 
-    <div class="admin-form-actions">
-      <a class="admin-page__ghost-button" routerLink="/dashboard/products">Cancel</a>
-      <button class="admin-page__primary-button" type="submit" [disabled]="form.invalid || saving || images.length === 0">
-        <span *ngIf="saving" class="spinner-border spinner-border-sm" aria-hidden="true"></span>
-        <span>{{ saving ? 'Saving...' : (isEditMode ? 'Save Changes' : 'Save Product') }}</span>
-      </button>
-    </div>
-
-    <div class="admin-inline-feedback admin-inline-feedback--error" *ngIf="showSubmitValidation">
+    <div class="admin-inline-feedback admin-inline-feedback--error" *ngIf="showSubmitValidation" role="alert">
       <strong>Save is currently blocked.</strong>
       <ul>
         <li *ngFor="let reason of submitBlockedReasons">{{ reason }}</li>
       </ul>
     </div>
 
-    <div class="admin-inline-feedback admin-inline-feedback--error" *ngIf="saveErrorMessage">
+    <div class="admin-inline-feedback admin-inline-feedback--error" *ngIf="saveErrorMessage" role="alert">
       <strong>We could not save this product.</strong>
       <p>{{ saveErrorMessage }}</p>
+    </div>
+
+    <div class="admin-form-actions">
+      <span class="admin-form-actions__status" *ngIf="hasUnsavedChanges()">Unsaved changes</span>
+      <a class="admin-page__ghost-button" routerLink="/dashboard/products" [queryParams]="listQueryParams">Cancel</a>
+      <button class="admin-page__primary-button" type="submit" [disabled]="saving">
+        <span *ngIf="saving" class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+        <span>{{ saving ? 'Saving...' : (isEditMode ? 'Save Changes' : 'Save Product') }}</span>
+      </button>
     </div>
   </form>
 </section>

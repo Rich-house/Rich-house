@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { switchMap } from 'rxjs/operators';
 import { apiConfig } from '../config/api.config';
 import { AdminDashboardSummary, AdminLookupItem, AdminPagedResponse } from '../../shared/models/admin.models';
 import { AdminCategoryDetails, AdminCategoryItem } from '../../shared/models/category.models';
@@ -11,6 +12,7 @@ import {
   AdminProductListItem,
   AdminProductQuery,
 } from '../../shared/models/product.models';
+import { ProductFieldChanges, buildProductUpdateFormData } from '../utils/admin-product-update';
 import { AdminOfferDetails, AdminOfferItem, AdminOfferQuery } from '../../shared/models/offer.models';
 
 @Injectable({
@@ -69,6 +71,16 @@ export class AdminCatalogService {
 
   updateProduct(id: number, formData: FormData): Observable<AdminProductDetails> {
     return this.http.put<AdminProductDetails>(`${apiConfig.products}/${id}`, formData);
+  }
+
+  /**
+   * Changes only price, stock and/or active status. Reloads the product first and
+   * re-sends every other field as stored, through the same endpoint as the full form.
+   */
+  updateProductFields(id: number, changes: ProductFieldChanges): Observable<AdminProductDetails> {
+    return this.getProductById(id).pipe(
+      switchMap((product) => this.updateProduct(id, buildProductUpdateFormData(product, changes))),
+    );
   }
 
   deleteProduct(id: number): Observable<void> {

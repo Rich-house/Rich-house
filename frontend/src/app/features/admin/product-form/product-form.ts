@@ -1,10 +1,12 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectorRef, Component, DestroyRef, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, DestroyRef, ElementRef, HostListener, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { forkJoin, of } from 'rxjs';
 import Swal from 'sweetalert2';
+import { HasUnsavedChanges } from '../../../core/guards/unsaved-changes.guard';
+import { AdminProductsListState } from '../../../core/services/admin-products-list-state';
 import { AdminCatalogService } from '../../../core/services/admin-catalog';
 import { describeApiError } from '../../../core/utils/http-error';
 import { resolveImageUrl } from '../../../core/utils/image-url';
@@ -19,6 +21,14 @@ interface EditableImageItem {
   isNew: boolean;
 }
 
+type FormSectionKey = 'details' | 'pricing' | 'variants' | 'merchandising' | 'gallery';
+
+/** Common menswear colours offered as one-tap suggestions; any other name can still be typed. */
+const COLOUR_SUGGESTIONS = [
+  'Black', 'Navy', 'Charcoal', 'Grey', 'Light Grey', 'White', 'Ivory', 'Cream', 'Beige', 'Stone',
+  'Camel', 'Brown', 'Tobacco', 'Burgundy', 'Olive', 'Sage', 'Blue', 'Light Blue',
+];
+
 interface ProductStatusOption {
   label: string;
   value: string;
@@ -27,17 +37,19 @@ interface ProductStatusOption {
 @Component({
   selector: 'app-admin-product-form',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule, RouterLink],
   templateUrl: './product-form.html',
   styleUrl: './product-form.css',
 })
-export class AdminProductFormComponent {
+export class AdminProductFormComponent implements HasUnsavedChanges {
   private readonly fb = inject(FormBuilder);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly adminCatalogService = inject(AdminCatalogService);
   private readonly cdr = inject(ChangeDetectorRef);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly listState = inject(AdminProductsListState);
 
   readonly productId = Number(this.route.snapshot.paramMap.get('id')) || null;
   readonly isEditMode = this.productId !== null;
@@ -79,6 +91,19 @@ export class AdminProductFormComponent {
   saveErrorMessage = '';
   slugManuallyEdited = false;
   submitAttempted = false;
+  colourInput = '';
+  readonly colourSuggestionsAll = COLOUR_SUGGESTIONS;
+  readonly listQueryParams = this.listState.queryParams;
+  readonly sectionOpen: Record<FormSectionKey, boolean> = {
+    details: true,
+    pricing: true,
+    variants: true,
+    merchandising: true,
+    gallery: true,
+  };
+  /** Sizes or images changed (they live outside the reactive form). */
+  private extraDirty = false;
+  private saved = false;
 
   constructor() {
     this.form.controls.name.valueChanges
@@ -89,7 +114,121 @@ export class AdminProductFormComponent {
         }
       });
 
+    if (this.isEditMode && typeof window !== 'undefined' && window.matchMedia?.('(max-width: 47.99rem)').matches) {
+      this.sectionOpen.variants = false;
+      this.sectionOpen.merchandising = false;
+      this.sectionOpen.gallery = false;
+    }
+
     this.loadFormData();
+  }
+
+  // ---------------------------------------------------------------- unsaved changes
+
+  hasUnsavedChanges(): boolean {
+    return !this.saved && !this.loading && (this.form.dirty || this.extraDirty);
+  }
+
+  @HostListener('window:beforeunload', ['$event'])
+  onBeforeUnload(event: BeforeUnloadEvent): void {
+    if (this.hasUnsavedChanges()) {
+      event.preventDefault();
+      event.returnValue = '';
+    }
+  }
+
+  // ---------------------------------------------------------------- sections
+
+  onSectionToggle(key: FormSectionKey, event: Event): void {
+    this.sectionOpen[key] = (event.target as HTMLDetailsElement).open;
+  }
+
+  sectionHasError(key: FormSectionKey): boolean {
+    if (!this.submitAttempted) {
+      return false;
+    }
+
+    const c = this.form.controls;
+    switch (key) {
+      case 'details':
+        return c.name.invalid || c.slug.invalid || c.categoryId.invalid || c.description.invalid || c.status.invalid;
+      case 'pricing':
+        return c.price.invalid || c.stockQuantity.invalid;
+      case 'gallery':
+        return this.images.length === 0;
+      default:
+        return false;
+    }
+  }
+
+  get pricingSummary(): string {
+    const { price, stockQuantity } = this.form.getRawValue();
+    const priceText = price ? `EGP ${Number(price).toLocaleString('en-US')}` : 'No price';
+    return `${priceText} · ${stockQuantity ?? 0} in stock`;
+  }
+
+  get variantsSummary(): string {
+    const colours = this.colours.length;
+    return `${this.selectedSizeIds.size} size${this.selectedSizeIds.size === 1 ? '' : 's'} · ${colours} colour${colours === 1 ? '' : 's'}`;
+  }
+
+  get merchandisingSummary(): string {
+    const v = this.form.getRawValue();
+    const flags = [v.isFeatured && 'Featured', v.isBestSeller && 'Best seller', v.isNewArrival && 'New arrival'].filter(Boolean);
+    return [v.isActive ? 'Active' : 'Inactive', ...flags].join(' · ');
+  }
+
+  get gallerySummary(): string {
+    return `${this.images.length} image${this.images.length === 1 ? '' : 's'}`;
+  }
+
+  // ---------------------------------------------------------------- colour tags (sent to the API exactly as before)
+
+  get colours(): string[] {
+    return this.parseColors(this.form.controls.colors.value || '');
+  }
+
+  get colourSuggestions(): string[] {
+    const chosen = new Set(this.colours.map((colour) => colour.toLowerCase()));
+    return this.colourSuggestionsAll.filter((colour) => !chosen.has(colour.toLowerCase()));
+  }
+
+  addColour(raw: string): void {
+    const additions = raw
+      .split(',')
+      .map((item) => item.trim().replace(/\s+/g, ' '))
+      .filter(Boolean);
+    if (additions.length === 0) {
+      return;
+    }
+
+    const next = [...this.colours];
+    additions.forEach((colour) => {
+      if (!next.some((existing) => existing.toLowerCase() === colour.toLowerCase())) {
+        next.push(colour);
+      }
+    });
+    this.setColours(next);
+    this.colourInput = '';
+  }
+
+  removeColour(colour: string): void {
+    this.setColours(this.colours.filter((item) => item !== colour));
+  }
+
+  onColourKeydown(event: KeyboardEvent): void {
+    if (event.key === 'Enter' || event.key === ',') {
+      event.preventDefault();
+      this.addColour(this.colourInput);
+    } else if (event.key === 'Backspace' && !this.colourInput && this.colours.length > 0) {
+      this.removeColour(this.colours[this.colours.length - 1]);
+    }
+  }
+
+  private setColours(colours: string[]): void {
+    const control = this.form.controls.colors;
+    control.setValue(colours.join(', '));
+    control.markAsDirty();
   }
 
   get pageTitle(): string {
@@ -198,6 +337,7 @@ export class AdminProductFormComponent {
   }
 
   onToggleSize(sizeId: number, checked: boolean): void {
+    this.extraDirty = true;
     if (checked) {
       this.selectedSizeIds.add(sizeId);
       return;
@@ -214,6 +354,10 @@ export class AdminProductFormComponent {
     const input = event.target as HTMLInputElement;
     const files = Array.from(input.files || []);
 
+    if (files.length > 0) {
+      this.extraDirty = true;
+    }
+
     files.forEach((file, index) => {
       this.images.push({
         token: `pending-${Date.now()}-${index}`,
@@ -229,6 +373,7 @@ export class AdminProductFormComponent {
   }
 
   setMainImage(token: string): void {
+    this.extraDirty = this.extraDirty || this.mainImageToken !== token;
     this.mainImageToken = token;
   }
 
@@ -238,11 +383,13 @@ export class AdminProductFormComponent {
       return;
     }
 
+    this.extraDirty = true;
     const [image] = this.images.splice(index, 1);
     this.images.splice(targetIndex, 0, image);
   }
 
   removeImage(token: string): void {
+    this.extraDirty = true;
     this.images = this.images.filter((image) => image.token !== token);
     if (this.mainImageToken === token) {
       this.mainImageToken = this.images[0]?.token ?? null;
@@ -253,9 +400,23 @@ export class AdminProductFormComponent {
     this.submitAttempted = true;
     this.saveErrorMessage = '';
 
+    if (this.colourInput.trim()) {
+      this.addColour(this.colourInput);
+    }
+
     if (this.form.invalid || this.images.length === 0) {
       this.form.markAllAsTouched();
-      this.cdr.markForCheck();
+      (Object.keys(this.sectionOpen) as FormSectionKey[]).forEach((key) => {
+        if (this.sectionHasError(key)) {
+          this.sectionOpen[key] = true;
+        }
+      });
+      this.cdr.detectChanges();
+      this.focusFirstError();
+      return;
+    }
+
+    if (this.saving) {
       return;
     }
 
@@ -267,11 +428,12 @@ export class AdminProductFormComponent {
       : this.adminCatalogService.createProduct(formData);
 
     request$.subscribe({
-      next: () => {
+      next: (product) => {
         this.saving = false;
+        this.saved = true;
+        this.listState.setFlash(`${this.isEditMode ? 'Saved changes to' : 'Added'} ${product?.name || 'the product'}.`);
         this.cdr.markForCheck();
-        void Swal.fire('Saved', 'The product has been saved successfully.', 'success');
-        void this.router.navigate(['/dashboard/products']);
+        void this.router.navigate(['/dashboard/products'], { queryParams: this.listQueryParams });
       },
       error: (error) => {
         this.saving = false;
@@ -333,6 +495,15 @@ export class AdminProductFormComponent {
     this.mainImageToken = this.images.find((image) =>
       product.images.some((entry) => entry.url === image.url && entry.isMain),
     )?.token || this.images[0]?.token || null;
+  }
+
+  private focusFirstError(): void {
+    const root = this.host.nativeElement;
+    const target =
+      root.querySelector<HTMLElement>('input.ng-invalid, select.ng-invalid, textarea.ng-invalid') ??
+      (this.images.length === 0 ? root.querySelector<HTMLElement>('#product-gallery-upload') : null);
+    target?.scrollIntoView({ block: 'center' });
+    target?.focus({ preventScroll: true });
   }
 
   private buildFormData(): FormData {
