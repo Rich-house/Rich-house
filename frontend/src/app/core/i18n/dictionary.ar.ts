@@ -199,6 +199,7 @@ export const AR_DICTIONARY: Record<TranslationKey, string> = {
   'pd.outOfStock': 'غير متوفر',
   'pd.comboUnavailable': 'هذا اللون والمقاس غير متوفرين حاليًا.',
   'pd.sizeRequired': 'يرجى اختيار المقاس.',
+  'pd.chooseSize': 'اختر المقاس',
   'pd.colourRequired': 'يرجى اختيار اللون.',
   'pd.orderWhatsapp': 'اطلب عبر واتساب',
   'pd.orderWhatsappHint': 'يفتح واتساب ومعه القطعة واللون والمقاس والكمية جاهزة للإرسال.',

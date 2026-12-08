@@ -7,24 +7,31 @@
     </div>
 
     <button class="admin-page__primary-button" type="button" (click)="addProduct()">
-      <i class="bi bi-plus-lg"></i>
+      <i class="bi bi-plus-lg" aria-hidden="true"></i>
       <span>Add Product</span>
     </button>
   </header>
 
-  <section class="admin-filter-card">
+  <section class="admin-filter-card" aria-label="Filter products">
+    <label class="visually-hidden" for="product-search">Search products</label>
     <input
+      id="product-search"
       type="search"
-      [(ngModel)]="query.search"
+      [(ngModel)]="searchText"
+      (ngModelChange)="onSearchInput($event)"
+      (keyup.enter)="searchNow()"
       placeholder="Search by product name, slug, or SKU"
-      (keyup.enter)="applyFilters()" />
+      autocomplete="off"
+      enterkeyhint="search" />
 
-    <select [(ngModel)]="query.categoryId" (change)="applyFilters()">
+    <label class="visually-hidden" for="product-category-filter">Category</label>
+    <select id="product-category-filter" [(ngModel)]="query.categoryId" (change)="applyFilters()">
       <option [ngValue]="null">All categories</option>
       <option *ngFor="let category of categories" [ngValue]="category.id">{{ category.name }}</option>
     </select>
 
-    <select [(ngModel)]="query.isActive" (change)="applyFilters()">
+    <label class="visually-hidden" for="product-status-filter">Status</label>
+    <select id="product-status-filter" [(ngModel)]="query.isActive" (change)="applyFilters()">
       <option [ngValue]="null">All statuses</option>
       <option [ngValue]="true">Active only</option>
       <option [ngValue]="false">Inactive only</option>
@@ -47,16 +54,50 @@
     <button class="admin-page__ghost-button" type="button" (click)="loadProducts()">Retry</button>
   </div>
 
-  <div class="admin-table-card" *ngIf="!loading && !errorMessage">
+  <div class="admin-table-card" *ngIf="!loading && !errorMessage" [class.is-refreshing]="refreshing" [attr.aria-busy]="refreshing">
+    <div class="admin-results-bar">
+      <p class="admin-results-bar__count" role="status" aria-live="polite">
+        <ng-container *ngIf="pagination.totalItems > 0; else noResultsCount">
+          <strong>{{ pagination.totalItems }}</strong>
+          {{ pagination.totalItems === 1 ? 'product' : 'products' }}{{ hasActiveFilters ? ' match' : '' }}
+          <span class="admin-results-bar__range">· showing {{ rangeStart }}–{{ rangeEnd }}</span>
+        </ng-container>
+        <ng-template #noResultsCount><strong>0</strong> products{{ hasActiveFilters ? ' match' : '' }}</ng-template>
+        <span class="admin-results-bar__updating" *ngIf="refreshing">Updating…</span>
+      </p>
+      <button class="admin-text-button" type="button" *ngIf="hasActiveFilters" (click)="clearFilters()">Clear filters</button>
+    </div>
+
+    <div class="admin-bulk-bar" *ngIf="selected.size > 0" role="region" aria-label="Bulk actions">
+      <span class="admin-bulk-bar__count"><strong>{{ selected.size }}</strong> selected</span>
+      <div class="admin-bulk-bar__actions">
+        <button class="admin-chip-button" type="button" (click)="openBulk('price')">Change price</button>
+        <button class="admin-chip-button" type="button" (click)="openBulk('activate')">Activate</button>
+        <button class="admin-chip-button" type="button" (click)="openBulk('deactivate')">Deactivate</button>
+        <button class="admin-text-button" type="button" (click)="clearSelection()">Clear</button>
+      </div>
+    </div>
+
     <div class="admin-empty-state" *ngIf="products.length === 0">
       <h2>No products found</h2>
-      <p>Adjust the current filters or add a new catalog item.</p>
+      <p *ngIf="hasActiveFilters">Nothing matches these filters. Try another search or clear the filters.</p>
+      <p *ngIf="!hasActiveFilters">Add your first product to start the catalogue.</p>
+      <button class="admin-page__ghost-button" type="button" *ngIf="hasActiveFilters" (click)="clearFilters()">Clear filters</button>
     </div>
 
     <div class="table-responsive" *ngIf="products.length > 0">
-      <table class="table align-middle admin-stack-table">
+      <table class="table align-middle admin-stack-table admin-products-table">
         <thead>
           <tr>
+            <th class="admin-col-select">
+              <input
+                class="admin-select-box"
+                type="checkbox"
+                [checked]="allOnPageSelected"
+                [indeterminate]="someOnPageSelected"
+                (change)="toggleSelectAll($any($event.target).checked)"
+                aria-label="Select all products on this page" />
+            </th>
             <th>Product</th>
             <th>Category</th>
             <th>Base price</th>
@@ -68,56 +109,240 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let product of products; trackBy: trackByProductId">
-            <td data-label="Product">
+          <tr
+            *ngFor="let product of products; trackBy: trackByProductId"
+            class="admin-product-row"
+            [class.is-selected]="isSelected(product)"
+            [class.is-editing]="inlineEdit?.id === product.id"
+            [class.is-saved]="recentlySavedId === product.id"
+            [class.is-low]="stockLevelOf(product) === 'low'"
+            [class.is-out]="stockLevelOf(product) === 'out'"
+            (click)="onRowClick($event, product)">
+            <td class="admin-col-select" data-row-ignore>
+              <input
+                class="admin-select-box"
+                type="checkbox"
+                [checked]="isSelected(product)"
+                (change)="toggleSelected(product, $any($event.target).checked)"
+                [attr.aria-label]="'Select ' + product.name" />
+            </td>
+            <td class="admin-col-product" data-label="Product">
               <div class="admin-row-media">
-                <img [src]="resolveImage(product.mainImageUrl)" [alt]="product.name" width="64" height="64" />
+                <img [src]="resolveImage(product.mainImageUrl)" alt="" width="64" height="64" loading="lazy" />
                 <div>
-                  <strong>{{ product.name }}</strong>
-                  <span>#{{ product.id }}</span>
+                  <a class="admin-row-media__name" [routerLink]="['/dashboard/edit-product', product.id]">{{ product.name }}</a>
+                  <span>#{{ product.id }}<span class="admin-row-media__category"> · {{ product.categoryName }}</span></span>
                 </div>
               </div>
             </td>
-            <td data-label="Category">{{ product.categoryName }}</td>
-            <td data-label="Base price">{{ product.price | egpPrice }}</td>
-            <td data-label="Sale price">{{ product.salePrice ? (product.salePrice | egpPrice) : '—' }}</td>
-            <td data-label="Stock">{{ product.stockQuantity }}</td>
-            <td data-label="Status">
+            <td class="admin-col-category" data-label="Category">{{ product.categoryName }}</td>
+
+            <td class="admin-col-price" data-label="Price">
+              <ng-container *ngIf="inlineEdit?.id === product.id; else priceView">
+                <label class="visually-hidden" [for]="'inline-price-' + product.id">Price for {{ product.name }}</label>
+                <input
+                  class="admin-inline-input"
+                  [id]="'inline-price-' + product.id"
+                  type="number"
+                  inputmode="decimal"
+                  min="1"
+                  step="1"
+                  [(ngModel)]="inlineEdit!.price"
+                  [attr.aria-invalid]="!!inlineEdit!.priceError"
+                  [attr.aria-describedby]="inlineEdit!.priceError ? 'inline-price-error-' + product.id : null"
+                  [disabled]="inlineSaving"
+                  (keydown)="onInlineKeydown($event, product)" />
+                <small class="admin-field-error" [id]="'inline-price-error-' + product.id" *ngIf="inlineEdit!.priceError">{{ inlineEdit!.priceError }}</small>
+              </ng-container>
+              <ng-template #priceView>
+                <span class="admin-price">{{ product.price | egpPrice }}</span>
+                <span class="admin-price__sale" *ngIf="product.salePrice">Sale {{ product.salePrice | egpPrice }}</span>
+              </ng-template>
+            </td>
+            <td class="admin-col-sale" data-label="Sale price">{{ product.salePrice ? (product.salePrice | egpPrice) : '—' }}</td>
+
+            <td class="admin-col-stock" data-label="Stock">
+              <ng-container *ngIf="inlineEdit?.id === product.id; else stockView">
+                <label class="visually-hidden" [for]="'inline-stock-' + product.id">Stock for {{ product.name }}</label>
+                <input
+                  class="admin-inline-input"
+                  [id]="'inline-stock-' + product.id"
+                  type="number"
+                  inputmode="numeric"
+                  min="0"
+                  step="1"
+                  [(ngModel)]="inlineEdit!.stock"
+                  [attr.aria-invalid]="!!inlineEdit!.stockError"
+                  [attr.aria-describedby]="inlineEdit!.stockError ? 'inline-stock-error-' + product.id : null"
+                  [disabled]="inlineSaving"
+                  (keydown)="onInlineKeydown($event, product)" />
+                <small class="admin-field-error" [id]="'inline-stock-error-' + product.id" *ngIf="inlineEdit!.stockError">{{ inlineEdit!.stockError }}</small>
+              </ng-container>
+              <ng-template #stockView>
+                <span class="admin-stock">
+                  <span class="admin-stock__qty">{{ product.stockQuantity }}</span>
+                  <span class="admin-stock__badge admin-stock__badge--out" *ngIf="stockLevelOf(product) === 'out'">Out of stock</span>
+                  <span class="admin-stock__badge admin-stock__badge--low" *ngIf="stockLevelOf(product) === 'low'">Low</span>
+                </span>
+              </ng-template>
+            </td>
+
+            <td class="admin-col-status" data-label="Status">
               <span class="admin-badge" [class.admin-badge--muted]="!product.isActive">
                 {{ product.isActive ? 'Active' : 'Inactive' }}
               </span>
             </td>
-            <td data-label="Flags">
+            <td class="admin-col-flags" data-label="Flags" [class.is-empty]="!product.isFeatured && !product.isBestSeller && !product.isNewArrival">
               <div class="admin-flag-group">
                 <span *ngIf="product.isFeatured">Featured</span>
                 <span *ngIf="product.isBestSeller">Best Seller</span>
                 <span *ngIf="product.isNewArrival">New Arrival</span>
-                <span *ngIf="!product.isFeatured && !product.isBestSeller && !product.isNewArrival">—</span>
+                <span class="admin-flag-group__none" *ngIf="!product.isFeatured && !product.isBestSeller && !product.isNewArrival">—</span>
               </div>
             </td>
-            <td class="text-end" data-label="Actions">
-              <div class="admin-action-group">
-                <button class="admin-icon-button" type="button" (click)="editProduct(product.id)" title="Edit product" aria-label="Edit product">
-                  <i class="bi bi-pencil-square"></i>
-                </button>
-                <button class="admin-icon-button admin-icon-button--danger" type="button" (click)="deleteProduct(product)" title="Delete product" aria-label="Delete product">
-                  <i class="bi bi-trash3"></i>
+            <td class="text-end admin-col-actions" data-label="Actions">
+              <div class="admin-action-group" *ngIf="inlineEdit?.id === product.id; else rowActions">
+                <p class="admin-field-error admin-inline-save-error" role="alert" *ngIf="inlineEdit!.saveError">{{ inlineEdit!.saveError }}</p>
+                <button class="admin-page__ghost-button admin-compact-button" type="button" (click)="cancelInlineEdit()" [disabled]="inlineSaving">Cancel</button>
+                <button class="admin-page__primary-button admin-compact-button" type="button" (click)="saveInlineEdit(product)" [disabled]="inlineSaving">
+                  <span class="spinner-border spinner-border-sm" aria-hidden="true" *ngIf="inlineSaving"></span>
+                  <span>{{ inlineSaving ? 'Saving…' : 'Save' }}</span>
                 </button>
               </div>
+              <ng-template #rowActions>
+                <div class="admin-action-group">
+                  <button
+                    class="admin-icon-button admin-quick-edit"
+                    type="button"
+                    [id]="'quick-edit-' + product.id"
+                    (click)="startInlineEdit(product)"
+                    [disabled]="inlineSaving"
+                    title="Edit price and stock"
+                    [attr.aria-label]="'Edit price and stock for ' + product.name">
+                    <i class="bi bi-sliders2" aria-hidden="true"></i>
+                    <span class="admin-quick-edit__label">Price &amp; stock</span>
+                  </button>
+                  <button class="admin-icon-button" type="button" (click)="editProduct(product.id)" title="Edit product" [attr.aria-label]="'Edit ' + product.name">
+                    <i class="bi bi-pencil-square" aria-hidden="true"></i>
+                  </button>
+                  <button class="admin-icon-button admin-icon-button--danger" type="button" (click)="deleteProduct(product)" title="Delete product" [attr.aria-label]="'Delete ' + product.name">
+                    <i class="bi bi-trash3" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </ng-template>
             </td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <footer class="admin-pagination" *ngIf="pagination.totalPages > 1">
-      <button class="admin-page__ghost-button" type="button" [disabled]="!pagination.hasPreviousPage" (click)="goToPage(pagination.page - 1)">
-        Previous
+    <nav class="admin-pagination" *ngIf="pagination.totalPages > 1" aria-label="Product pages">
+      <button class="admin-page__ghost-button admin-pagination__button" type="button" [disabled]="!pagination.hasPreviousPage" (click)="goToPage(pagination.page - 1)">
+        <i class="bi bi-arrow-left" aria-hidden="true"></i>
+        <span>Previous</span>
       </button>
-      <span>Page {{ pagination.page }} of {{ pagination.totalPages }}</span>
-      <button class="admin-page__ghost-button" type="button" [disabled]="!pagination.hasNextPage" (click)="goToPage(pagination.page + 1)">
-        Next
+      <span class="admin-pagination__status">Page {{ pagination.page }} of {{ pagination.totalPages }}</span>
+      <button class="admin-page__ghost-button admin-pagination__button" type="button" [disabled]="!pagination.hasNextPage" (click)="goToPage(pagination.page + 1)">
+        <span>Next</span>
+        <i class="bi bi-arrow-right" aria-hidden="true"></i>
       </button>
-    </footer>
+    </nav>
+  </div>
+
+  <dialog
+    #bulkDialog
+    class="admin-dialog"
+    aria-labelledby="bulk-dialog-title"
+    (cancel)="onBulkCancel($event)"
+    (close)="onBulkClosed()">
+    <div class="admin-dialog__body" *ngIf="bulkAction">
+      <header class="admin-dialog__header">
+        <h2 id="bulk-dialog-title">{{ bulkTitle }}</h2>
+        <p>{{ selected.size }} selected product{{ selected.size === 1 ? '' : 's' }}. Only the {{ bulkAction === 'price' ? 'base price' : 'status' }} changes; everything else stays as it is.</p>
+      </header>
+
+      <div class="admin-dialog__fields" *ngIf="bulkAction === 'price' && !bulkFinished">
+        <fieldset class="admin-segmented" [disabled]="bulkRunning">
+          <legend class="visually-hidden">How to change the price</legend>
+          <label><input type="radio" name="bulk-price-mode" value="set" [(ngModel)]="bulkPriceMode" /><span>Set to</span></label>
+          <label><input type="radio" name="bulk-price-mode" value="percent" [(ngModel)]="bulkPriceMode" /><span>Adjust by %</span></label>
+        </fieldset>
+        <div class="admin-form-field">
+          <label for="bulk-price-value">{{ bulkPriceMode === 'set' ? 'New price (EGP)' : 'Change (%) — use a minus sign to lower' }}</label>
+          <input
+            id="bulk-price-value"
+            type="number"
+            [attr.inputmode]="bulkPriceMode === 'set' ? 'decimal' : 'text'"
+            [(ngModel)]="bulkPriceValue"
+            [disabled]="bulkRunning"
+            [attr.aria-invalid]="bulkPriceValue !== null && !!bulkPriceError"
+            aria-describedby="bulk-price-hint" />
+          <small id="bulk-price-hint" [class.admin-field-error]="bulkPriceValue !== null && !!bulkPriceError">
+            {{ bulkPriceValue !== null && bulkPriceError ? bulkPriceError : (bulkPriceMode === 'percent' ? 'New prices are rounded to whole pounds.' : 'Applies the same price to every selected product.') }}
+          </small>
+        </div>
+      </div>
+
+      <div class="admin-dialog__preview" *ngIf="!bulkFinished">
+        <table class="admin-preview-table">
+          <caption class="visually-hidden">Proposed changes</caption>
+          <thead>
+            <tr><th scope="col">Product</th><th scope="col">Now</th><th scope="col">After</th></tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let row of bulkPreview" [class.is-unchanged]="!row.changes">
+              <th scope="row">
+                {{ row.product.name }}
+                <small class="admin-preview-warning" *ngIf="row.warning">{{ row.warning }}</small>
+              </th>
+              <td>{{ row.before }}</td>
+              <td><strong>{{ row.after }}</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="admin-dialog__progress" role="status" aria-live="polite" *ngIf="bulkRunning">
+        <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+        Updating {{ bulkDone }} of {{ bulkTotal }}…
+      </p>
+
+      <div class="admin-dialog__results" *ngIf="bulkFinished" role="status" aria-live="polite">
+        <p class="admin-result admin-result--ok" *ngIf="bulkSucceeded.length > 0">
+          <i class="bi bi-check-circle" aria-hidden="true"></i>
+          Updated {{ bulkSucceeded.length }} product{{ bulkSucceeded.length === 1 ? '' : 's' }}.
+        </p>
+        <div class="admin-result admin-result--failed" *ngIf="bulkFailed.length > 0">
+          <p><i class="bi bi-exclamation-circle" aria-hidden="true"></i> {{ bulkFailed.length }} could not be updated:</p>
+          <ul>
+            <li *ngFor="let failure of bulkFailed"><strong>{{ failure.product.name }}</strong> — {{ failure.message }}</li>
+          </ul>
+        </div>
+      </div>
+
+      <footer class="admin-dialog__actions">
+        <ng-container *ngIf="!bulkFinished; else finishedActions">
+          <button class="admin-page__ghost-button" type="button" (click)="closeBulk()" [disabled]="bulkRunning">Cancel</button>
+          <button
+            class="admin-page__primary-button"
+            type="button"
+            (click)="applyBulk()"
+            [disabled]="bulkRunning || !!bulkPriceError || bulkChangeCount === 0">
+            {{ bulkChangeCount === 0 ? 'Nothing to change' : 'Apply to ' + bulkChangeCount + ' product' + (bulkChangeCount === 1 ? '' : 's') }}
+          </button>
+        </ng-container>
+        <ng-template #finishedActions>
+          <button class="admin-page__ghost-button" type="button" *ngIf="bulkFailed.length > 0" (click)="retryFailed()" [disabled]="bulkRunning">Retry failed</button>
+          <button class="admin-page__primary-button" type="button" (click)="closeBulk()" [disabled]="bulkRunning">Done</button>
+        </ng-template>
+      </footer>
+    </div>
+  </dialog>
+
+  <div class="admin-toast" [class.admin-toast--error]="toastTone === 'error'" [class.is-visible]="!!toastMessage" role="status" aria-live="polite">
+    <span>{{ toastMessage }}</span>
+    <button type="button" class="admin-toast__close" *ngIf="toastMessage" (click)="dismissToast()" aria-label="Dismiss message">
+      <i class="bi bi-x-lg" aria-hidden="true"></i>
+    </button>
   </div>
 </section>
