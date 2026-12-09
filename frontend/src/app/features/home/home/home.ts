@@ -76,10 +76,6 @@ export class Home {
 
   readonly fallbackImage = productPlaceholderImage;
   readonly stores = richHouseStoreLocations;
-  readonly heroSrcset =
-    'assets/editorial/hero-tailoring-960.webp 960w, assets/editorial/hero-tailoring-1280.webp 1280w, assets/editorial/hero-tailoring-1672.webp 1672w';
-  readonly heroMobileSrcset =
-    'assets/editorial/hero-tailoring-m-480.webp 480w, assets/editorial/hero-tailoring-m-640.webp 640w';
   readonly pillars: { title: TranslationKey; copy: TranslationKey; icon: string }[] = [
     { title: 'home.pillar1Title', copy: 'home.pillar1Copy', icon: 'needle' },
     { title: 'home.pillar2Title', copy: 'home.pillar2Copy', icon: 'ruler' },

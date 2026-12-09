@@ -2,15 +2,18 @@
      Phones get a separately composed portrait crop. -->
 <section class="hero" aria-labelledby="hero-title">
   <picture class="hero__media">
+    <!-- Static srcset attributes (not bindings): the browser must see the phone <source> before
+         the <img> exists, otherwise phones start fetching the desktop photo and then cancel it.
+         Keep in sync with the hero preload in index.html. -->
     <source
       media="(max-width: 47.99rem)"
       type="image/webp"
-      [attr.srcset]="heroMobileSrcset"
+      srcset="assets/editorial/hero-tailoring-m-480.webp 480w, assets/editorial/hero-tailoring-m-640.webp 640w"
       sizes="100vw" />
     <img
       class="hero__img"
       src="assets/editorial/hero-tailoring-1672.webp"
-      [attr.srcset]="heroSrcset"
+      srcset="assets/editorial/hero-tailoring-960.webp 960w, assets/editorial/hero-tailoring-1280.webp 1280w, assets/editorial/hero-tailoring-1672.webp 1672w"
       sizes="100vw"
       [alt]="'home.heroAlt' | t"
       width="1672"
