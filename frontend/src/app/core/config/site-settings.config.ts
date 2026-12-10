@@ -62,7 +62,7 @@ export const richHouseUi = {
 export const publicSiteSettings: RichHousePublicSiteSettings = {
   FacebookUrl: 'https://www.facebook.com/share/1YQkSUeoBj/?mibextid=wwXIfr',
   InstagramUrl: 'https://www.instagram.com/rich_houseeg/',
-  WhatsAppNumber: '201024682081',
+  WhatsAppNumber: '201206641391',
   PublicEmail: 'c.s@richhouseeg.com',
 };
 
