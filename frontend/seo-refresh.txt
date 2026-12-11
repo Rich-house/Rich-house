@@ -1,2 +1,2 @@
-fingerprint=
-requested=
+fingerprint=78c4e1e01750c3c26bfcdc9024997055
+requested=2026-12-11T14:00:08Z
