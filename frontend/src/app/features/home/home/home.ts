@@ -5,6 +5,7 @@ import {
   computed,
   inject,
   signal,
+  viewChild,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router, RouterLink } from '@angular/router';
@@ -55,9 +56,10 @@ const WINTER_SLUG_PATTERN = /winter/i;
 
 import { PAGE_SEO } from '../../../core/config/locale-seo';
 import { RevealDirective } from '../../../shared/directives/reveal.directive';
+import { ProductCarouselComponent } from '../../../shared/components/product-carousel/product-carousel';
 @Component({
   selector: 'app-home',
-  imports: [RevealDirective, 
+  imports: [ProductCarouselComponent, RevealDirective, 
     RouterLink,
     ProductCardComponent,
     ImageFallbackDirective,
@@ -106,6 +108,9 @@ export class Home {
     const winter = this.winterCategory();
     return this.categories().filter((category) => category !== winter && !!category.slug);
   });
+
+  /** The Best Sellers carousel (its controls sit in the rail header). */
+  readonly carousel = viewChild<ProductCarouselComponent>('carousel');
 
   readonly rails = computed<ProductRail[]>(() =>
     (
@@ -216,7 +221,7 @@ export class Home {
       ),
       bestSellers: this.section(
         this.productsService
-          .getCatalog({ page: 1, pageSize: 4, sort: 'bestSelling', bestSeller: true })
+          .getCatalog({ page: 1, pageSize: 12, sort: 'bestSelling', bestSeller: true })
           .pipe(map((response) => response.items)),
         [] as ProductCard[],
       ),

@@ -14,6 +14,8 @@ const ICONS: Record<string, string> = {
   'chevron-left': 'M15 6l-6 6 6 6',
   plus: 'M12 5v14M5 12h14',
   minus: 'M5 12h14',
+  pause: 'M9 5.5v13M15 5.5v13',
+  play: 'M8.5 5.5v13l10-6.5z',
   check: 'M5 12.5l4.5 4.5L19 7.5',
   trash: 'M4.5 7h15M10 7V5h4v2M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5',
   pin: 'M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11zM12 12.25a2.25 2.25 0 1 0 0-4.5 2.25 2.25 0 0 0 0 4.5z',
