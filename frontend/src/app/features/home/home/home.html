@@ -97,15 +97,28 @@
     @if (winterCategory(); as winter) {
       <section class="winter rh-section--ink rh-unveil-host" aria-labelledby="winter-title" appReveal>
         <div class="winter__media">
+          <!-- Poster (the video's first frame). It is the whole visual when motion is off, the
+               video is not loaded, or it cannot play; the video fades in over it once playing. -->
           <img
-            src="assets/editorial/winter-jacket-741.webp"
-            srcset="assets/editorial/winter-jacket-480.webp 480w, assets/editorial/winter-jacket-741.webp 741w"
+            class="winter__poster"
+            src="assets/editorial/winter-rotate-poster-960.webp"
+            srcset="assets/editorial/winter-rotate-poster-720.webp 720w, assets/editorial/winter-rotate-poster-960.webp 960w"
             sizes="(min-width: 48rem) 50vw, 100vw"
             [alt]="'home.winterAlt' | t"
-            width="741"
-            height="668"
+            width="960"
+            height="1280"
             loading="lazy"
             decoding="async" />
+          <video
+            class="winter__video"
+            [appLazyVideo]="winterVideo"
+            muted
+            loop
+            playsinline
+            preload="none"
+            disablepictureinpicture
+            tabindex="-1"
+            aria-hidden="true"></video>
         </div>
         <div class="winter__copy">
           <p class="rh-kicker">{{ 'home.winterKicker' | t }}</p>

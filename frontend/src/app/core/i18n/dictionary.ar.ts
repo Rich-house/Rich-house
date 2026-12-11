@@ -96,7 +96,7 @@ export const AR_DICTIONARY: Record<TranslationKey, string> = {
   'home.winterTitle': 'مجموعة الشتاء',
   'home.winterCopy': 'جاكيتات شمواه وتريكو وأوفرشيرت لأشهر البرد: تشكيلة موسمية إلى جانب بدلنا المفصّلة.',
   'home.winterCta': 'استكشف المجموعة الشتوية',
-  'home.winterAlt': 'جاكيت بومبر شمواه نبيتي بعلامة RICH HOUSE معلّق على الشماعة',
+  'home.winterAlt': 'جاكيت كريمي بغطاء رأس وسحّاب يدور ببطء دورة كاملة',
   'home.featuredKicker': 'قطع مختارة',
   'home.featuredTitle': 'مختارات',
   'home.newKicker': 'وصل حديثًا',

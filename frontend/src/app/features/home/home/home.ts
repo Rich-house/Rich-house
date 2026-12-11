@@ -32,6 +32,7 @@ import {
 import { IconComponent } from '../../../shared/components/icon/icon';
 import { ProductCardComponent } from '../../../shared/components/product-card/product-card';
 import { ImageFallbackDirective } from '../../../shared/directives/image-fallback.directive';
+import { LazyVideoDirective, type LazyVideoSource } from '../../../shared/directives/lazy-video.directive';
 import { CategoryItem } from '../../../shared/models/category.models';
 import { ProductCard } from '../../../shared/models/product.models';
 import { findSuitsCategory, sortCategoriesByBrandPriority } from '../../../core/utils/category-priority';
@@ -59,7 +60,7 @@ import { RevealDirective } from '../../../shared/directives/reveal.directive';
 import { ProductCarouselComponent } from '../../../shared/components/product-carousel/product-carousel';
 @Component({
   selector: 'app-home',
-  imports: [ProductCarouselComponent, RevealDirective, 
+  imports: [ProductCarouselComponent, RevealDirective, LazyVideoDirective, 
     RouterLink,
     ProductCardComponent,
     ImageFallbackDirective,
@@ -80,6 +81,13 @@ export class Home {
 
   readonly fallbackImage = productPlaceholderImage;
   readonly stores = richHouseStoreLocations;
+  /** Winter feature video: WebM first (smaller), MP4 for Safari; phone-sized files on phones. */
+  readonly winterVideo: readonly LazyVideoSource[] = [
+    { src: 'assets/editorial/winter-rotate-720.webm', type: 'video/webm; codecs="vp9"', media: '(max-width: 47.99rem)' },
+    { src: 'assets/editorial/winter-rotate-720.mp4', type: 'video/mp4', media: '(max-width: 47.99rem)' },
+    { src: 'assets/editorial/winter-rotate-960.webm', type: 'video/webm; codecs="vp9"', media: '(min-width: 48rem)' },
+    { src: 'assets/editorial/winter-rotate-960.mp4', type: 'video/mp4', media: '(min-width: 48rem)' },
+  ];
   readonly pillars: { title: TranslationKey; copy: TranslationKey; icon: string }[] = [
     { title: 'home.pillar1Title', copy: 'home.pillar1Copy', icon: 'needle' },
     { title: 'home.pillar2Title', copy: 'home.pillar2Copy', icon: 'ruler' },
