@@ -9,17 +9,17 @@
   "theme_color": "#1B1A18",
   "icons": [
     {
-      "src": "/assets/brand/rh-icon-192.png",
+      "src": "/assets/brand/rh-orange-192.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "/assets/brand/rh-icon-512.png",
+      "src": "/assets/brand/rh-orange-512.png",
       "sizes": "512x512",
       "type": "image/png"
     },
     {
-      "src": "/assets/brand/rh-icon-maskable-512.png",
+      "src": "/assets/brand/rh-orange-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
