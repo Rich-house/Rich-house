@@ -3,10 +3,10 @@ using Hangfire.SqlServer;
 using Marketify.CatalogImport;
 using Marketify;
 using Marketify.Date;
-using Marketify.PaymentServices;
 using Marketify.Roles;
 using Marketify.Settings;
 using Microsoft.AspNetCore.HttpOverrides;
+using Microsoft.AspNetCore.ResponseCompression;
 using Microsoft.Data.SqlClient;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
@@ -45,7 +45,9 @@ builder.Services.AddCors(options =>
             {
                 policy.WithOrigins(corsSettings.AllowedOrigins)
                       .AllowAnyHeader()
-                      .AllowAnyMethod();
+                      .AllowAnyMethod()
+                      // Saves the dashboard a preflight round trip before every authorised request.
+                      .SetPreflightMaxAge(TimeSpan.FromHours(2));
             }
         });
 });
@@ -95,7 +97,19 @@ builder.Services.AddRateLimiter(options =>
     });
 });
 builder.Services.AddMemoryCache();
-builder.Services.AddHttpClient<PaymobService>();
+
+// JSON only (the default MIME types leave images alone). The API authenticates with a bearer
+// header rather than cookies, so compressing over HTTPS does not expose it to BREACH.
+builder.Services.AddResponseCompression(options =>
+{
+    options.EnableForHttps = true;
+    options.Providers.Add<BrotliCompressionProvider>();
+    options.Providers.Add<GzipCompressionProvider>();
+});
+builder.Services.Configure<BrotliCompressionProviderOptions>(options =>
+    options.Level = System.IO.Compression.CompressionLevel.Fastest);
+builder.Services.Configure<GzipCompressionProviderOptions>(options =>
+    options.Level = System.IO.Compression.CompressionLevel.Fastest);
 
 
 var useHttpsRedirection = builder.Configuration.GetValue(
@@ -106,6 +120,7 @@ var app = builder.Build();
 var startupLogger = app.Services.GetRequiredService<ILoggerFactory>().CreateLogger("Startup");
 
 app.UseForwardedHeaders();
+app.UseResponseCompression();
 
 if (useHttpsRedirection)
 {

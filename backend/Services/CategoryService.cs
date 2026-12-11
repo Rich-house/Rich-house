@@ -45,7 +45,9 @@ public class CategoryService(
                 category.Slug ?? string.Empty,
                 category.ImageUrl,
                 category.IsActive,
-                category.DisplayOrder))
+                category.DisplayOrder,
+                category.SeoTitle,
+                category.SeoDescription))
             .SingleOrDefaultAsync(cancellationToken);
     }
 
@@ -57,7 +59,9 @@ public class CategoryService(
         {
             Name = dto.Name.Trim(),
             IsActive = dto.IsActive,
-            DisplayOrder = dto.DisplayOrder
+            DisplayOrder = dto.DisplayOrder,
+            SeoTitle = NormalizeOptionalText(dto.SeoTitle),
+            SeoDescription = NormalizeOptionalText(dto.SeoDescription)
         };
 
         category.Slug = await BuildUniqueSlugAsync(dto.Slug, category.Name, null, cancellationToken);
@@ -81,7 +85,9 @@ public class CategoryService(
                 category.Slug,
                 category.ImageUrl,
                 category.IsActive,
-                category.DisplayOrder);
+                category.DisplayOrder,
+                category.SeoTitle,
+                category.SeoDescription);
         }
         catch
         {
@@ -108,6 +114,16 @@ public class CategoryService(
         category.IsActive = dto.IsActive;
         category.DisplayOrder = dto.DisplayOrder;
         category.Slug = await BuildUniqueSlugAsync(dto.Slug, category.Name, id, cancellationToken);
+
+        if (dto.SeoTitle is not null)
+        {
+            category.SeoTitle = NormalizeOptionalText(dto.SeoTitle);
+        }
+
+        if (dto.SeoDescription is not null)
+        {
+            category.SeoDescription = NormalizeOptionalText(dto.SeoDescription);
+        }
 
         var previousImageUrl = category.ImageUrl;
         StoredImageFile? newImage = null;
@@ -140,7 +156,9 @@ public class CategoryService(
                 category.Slug ?? string.Empty,
                 category.ImageUrl,
                 category.IsActive,
-                category.DisplayOrder);
+                category.DisplayOrder,
+                category.SeoTitle,
+                category.SeoDescription);
         }
         catch
         {
@@ -191,7 +209,9 @@ public class CategoryService(
 
         return category is null
             ? null
-            : new GetCategoryByIdDTO(category.Id, category.Name, category.Slug, category.ImageUrl);
+            : new GetCategoryByIdDTO(
+                category.Id, category.Name, category.Slug, category.ImageUrl,
+                category.SeoTitle, category.SeoDescription);
     }
 
     public async Task<GetCategoryByIdDTO?> GetCategoryBySlugAsync(string slug)
@@ -209,7 +229,9 @@ public class CategoryService(
 
         return category is null
             ? null
-            : new GetCategoryByIdDTO(category.Id, category.Name, category.Slug, category.ImageUrl);
+            : new GetCategoryByIdDTO(
+                category.Id, category.Name, category.Slug, category.ImageUrl,
+                category.SeoTitle, category.SeoDescription);
     }
 
     public async Task<IEnumerable<GetCategoryByIdDTO>> GetAllCategories()
@@ -225,7 +247,9 @@ public class CategoryService(
                     category.Id,
                     category.Name,
                     category.Slug,
-                    category.ImageUrl))
+                    category.ImageUrl,
+                    category.SeoTitle,
+                    category.SeoDescription))
                 .ToListAsync();
 
             var cacheOptions = new MemoryCacheEntryOptions()
@@ -278,6 +302,9 @@ public class CategoryService(
             throw new InvalidOperationException("Category name is required.");
         }
     }
+
+    private static string? NormalizeOptionalText(string? value) =>
+        string.IsNullOrWhiteSpace(value) ? null : value.Trim();
 
     private void InvalidatePublicCategoriesCache()
     {

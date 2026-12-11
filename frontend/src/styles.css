@@ -1316,3 +1316,11 @@ html:has(.app-shell.rh-store) {
 .admin-shell__content input[type="file"] {
   max-width: 100%;
 }
+
+/*
+ * On English pages the only Arabic text is the language switcher. A system face for it avoids
+ * downloading about 86 KB of Arabic web fonts for one word.
+ */
+html:not(.rh-lang-ar) .rh-lang-label {
+  font-family: 'Segoe UI', 'SF Arabic', 'Geeza Pro', 'Noto Sans Arabic', Tahoma, sans-serif;
+}

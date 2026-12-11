@@ -50,6 +50,18 @@
         <input type="checkbox" formControlName="isActive" />
         <span>Visible on the storefront</span>
       </label>
+
+      <div class="admin-form-field admin-form-field--full">
+        <label for="category-seo-title">Search engine title (optional)</label>
+        <input id="category-seo-title" type="text" formControlName="seoTitle" maxlength="160" dir="auto" aria-describedby="category-seo-title-hint" />
+        <small class="admin-form-hint" id="category-seo-title-hint">Shown in Google results. Leave empty to use the category name. {{ form.controls.seoTitle.value?.length || 0 }}/160</small>
+      </div>
+
+      <div class="admin-form-field admin-form-field--full">
+        <label for="category-seo-description">Search engine description (optional)</label>
+        <textarea id="category-seo-description" rows="3" formControlName="seoDescription" maxlength="320" dir="auto" aria-describedby="category-seo-description-hint"></textarea>
+        <small class="admin-form-hint" id="category-seo-description-hint">About 155 characters fit. {{ form.controls.seoDescription.value?.length || 0 }}/320</small>
+      </div>
     </div>
 
     <section class="admin-form-media">

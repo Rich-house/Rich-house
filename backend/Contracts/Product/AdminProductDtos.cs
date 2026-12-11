@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using Marketify.Contracts.Common;
 
 namespace Marketify.Contracts.Product;
@@ -55,7 +56,9 @@ public sealed record AdminProductDetailsDto(
     bool IsNewArrival,
     IReadOnlyList<int> SelectedSizeIds,
     IReadOnlyList<string> Colors,
-    IReadOnlyList<AdminProductImageDto> Images);
+    IReadOnlyList<AdminProductImageDto> Images,
+    string? SeoTitle,
+    string? SeoDescription);
 
 public sealed class UpsertProductDto
 {
@@ -81,4 +84,12 @@ public sealed class UpsertProductDto
     public string? MainImageReference { get; set; }
     public List<IFormFile> Images { get; set; } = [];
     public bool FailOnDuplicateNameOrSlug { get; set; }
+
+    [StringLength(160)]
+    [DisplayFormat(ConvertEmptyStringToNull = false)]
+    public string? SeoTitle { get; set; }
+
+    [StringLength(320)]
+    [DisplayFormat(ConvertEmptyStringToNull = false)]
+    public string? SeoDescription { get; set; }
 }

@@ -5,8 +5,9 @@
         int Id ,
         string Name,
         string? Slug,
-        string? ImageUrl
-        
-        )   ;
+        string? ImageUrl,
+        string? SeoTitle,
+        string? SeoDescription
+        );
     
 }

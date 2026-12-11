@@ -222,6 +222,7 @@ export const EN_DICTIONARY = {
   'pd.colours': 'Colours',
   'pd.sizes': 'Sizes',
   'pd.related': 'You may also like',
+  'shop.categoryNotFoundTitle': 'This category is not available',
   'pd.notFoundTitle': 'This piece is not available',
   'pd.notFoundCopy': 'It may have sold out or been removed from the collection.',
   'pd.save': 'Save {percent}%',

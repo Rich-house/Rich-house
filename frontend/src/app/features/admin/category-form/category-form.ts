@@ -32,6 +32,8 @@ export class AdminCategoryFormComponent {
     displayOrder: [0, [Validators.required, Validators.min(0)]],
     isActive: [true, Validators.required],
     removeImage: [false, Validators.required],
+    seoTitle: ['', Validators.maxLength(160)],
+    seoDescription: ['', Validators.maxLength(320)],
   });
 
   currentImageUrl: string | null = null;
@@ -87,6 +89,8 @@ export class AdminCategoryFormComponent {
           displayOrder: category.displayOrder,
           isActive: category.isActive,
           removeImage: false,
+          seoTitle: category.seoTitle ?? '',
+          seoDescription: category.seoDescription ?? '',
         });
         this.slugManuallyEdited = true;
         this.loading = false;
@@ -144,6 +148,9 @@ export class AdminCategoryFormComponent {
     formData.append('DisplayOrder', String(value.displayOrder));
     formData.append('IsActive', String(value.isActive));
     formData.append('RemoveImage', String(value.removeImage));
+    // Always sent: an empty value clears the stored text.
+    formData.append('SeoTitle', value.seoTitle?.trim() || '');
+    formData.append('SeoDescription', value.seoDescription?.trim() || '');
 
     if (this.selectedFile) {
       formData.append('Image', this.selectedFile);

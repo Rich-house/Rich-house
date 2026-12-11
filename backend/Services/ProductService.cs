@@ -151,7 +151,9 @@ public class ProductService(
                     NormalizeImagePath(image.ImageUrl),
                     image.IsMain,
                     image.SortOrder))
-                .ToList());
+                .ToList(),
+            product.SeoTitle,
+            product.SeoDescription);
     }
 
     public async Task<AdminProductDetailsDto> CreateAdminProductAsync(UpsertProductDto dto, CancellationToken cancellationToken = default)
@@ -799,6 +801,16 @@ public class ProductService(
         product.IsFeatured = dto.IsFeatured;
         product.IsBestSeller = dto.IsBestSeller;
         product.IsNewArrival = dto.IsNewArrival;
+
+        if (dto.SeoTitle is not null)
+        {
+            product.SeoTitle = NormalizeOptionalText(dto.SeoTitle);
+        }
+
+        if (dto.SeoDescription is not null)
+        {
+            product.SeoDescription = NormalizeOptionalText(dto.SeoDescription);
+        }
     }
 
     private void ApplySizesAndVariants(Product product, UpsertProductDto dto)

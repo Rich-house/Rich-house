@@ -8,6 +8,8 @@ import { SeoBreadcrumbItem } from './core/services/seo.service';
 const defaultStoreDescription = 'Premium menswear, suits, shirts and formalwear from Rich House.';
 const browserTitle = richHouseBrand.browserTitle;
 const adminRobots = 'noindex,nofollow';
+/** Personal or empty pages: keep them out of search results but follow their links. */
+const privatePageSeo = { robots: 'noindex,follow' };
 const homeBreadcrumbs: SeoBreadcrumbItem[] = [{ name: 'Home', path: '/' }];
 const shopBreadcrumbs: SeoBreadcrumbItem[] = [...homeBreadcrumbs, { name: 'Shop', path: '/shop' }];
 const offersBreadcrumbs: SeoBreadcrumbItem[] = [
@@ -420,6 +422,7 @@ export const routes: Routes = [
   {
     path: 'profile',
     title: browserTitle,
+    data: { seo: privatePageSeo },
     loadComponent: () => import('./features/auth/profile/profile').then((m) => m.Profile),
     canActivate: [authGuard],
   },
@@ -438,6 +441,7 @@ export const routes: Routes = [
   {
     path: 'cart',
     title: browserTitle,
+    data: { seo: privatePageSeo },
     loadComponent: () => import('./features/cart/cart/cart').then((m) => m.Cart),
   },
   {
@@ -463,6 +467,7 @@ export const routes: Routes = [
   {
     path: 'create-order',
     title: browserTitle,
+    data: { seo: privatePageSeo },
     loadComponent: () => import('./features/order/order/order').then((m) => m.OrderComponent),
   },
   {
@@ -557,17 +562,20 @@ export const routes: Routes = [
   {
     path: 'register',
     title: browserTitle,
+    data: { seo: privatePageSeo },
     loadComponent: () => import('./features/auth/register/register').then((m) => m.RegisterComponent),
   },
   {
     path: 'confirmemail',
     title: browserTitle,
+    data: { seo: privatePageSeo },
     loadComponent: () =>
       import('./features/auth/confirmemail/confirmemail').then((m) => m.ConfirmEmailComponent),
   },
   {
     path: '**',
     title: browserTitle,
+    data: { seo: privatePageSeo },
     loadComponent: () => import('./components/not-found/not-found').then((m) => m.NotFound),
   },
 ];

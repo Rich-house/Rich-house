@@ -1,3 +1,5 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace Marketify.Contracts.Category;
 
 public sealed record AdminCategoryListItemDto(
@@ -15,7 +17,9 @@ public sealed record AdminCategoryDetailsDto(
     string Slug,
     string? ImageUrl,
     bool IsActive,
-    int DisplayOrder);
+    int DisplayOrder,
+    string? SeoTitle,
+    string? SeoDescription);
 
 public sealed class UpsertCategoryDto
 {
@@ -25,4 +29,12 @@ public sealed class UpsertCategoryDto
     public int DisplayOrder { get; set; }
     public bool RemoveImage { get; set; }
     public IFormFile? Image { get; set; }
+
+    [StringLength(160)]
+    [DisplayFormat(ConvertEmptyStringToNull = false)]
+    public string? SeoTitle { get; set; }
+
+    [StringLength(320)]
+    [DisplayFormat(ConvertEmptyStringToNull = false)]
+    public string? SeoDescription { get; set; }
 }

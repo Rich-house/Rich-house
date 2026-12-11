@@ -1,5 +1,4 @@
 import { CanDeactivateFn } from '@angular/router';
-import Swal from 'sweetalert2';
 
 export interface HasUnsavedChanges {
   hasUnsavedChanges(): boolean;
@@ -11,6 +10,8 @@ export const unsavedChangesGuard: CanDeactivateFn<HasUnsavedChanges> = async (co
     return true;
   }
 
+  // Imported on demand: this guard is referenced by the route table, which every visitor loads.
+  const { default: Swal } = await import('sweetalert2');
   const result = await Swal.fire({
     title: 'Leave without saving?',
     text: 'Your changes to this product have not been saved.',

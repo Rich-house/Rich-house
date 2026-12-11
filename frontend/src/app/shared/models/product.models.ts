@@ -179,4 +179,6 @@ export interface AdminProductDetails {
   selectedSizeIds: number[];
   colors: string[];
   images: AdminProductImage[];
+  seoTitle?: string | null;
+  seoDescription?: string | null;
 }

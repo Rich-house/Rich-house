@@ -21,7 +21,7 @@ interface EditableImageItem {
   isNew: boolean;
 }
 
-type FormSectionKey = 'details' | 'pricing' | 'variants' | 'merchandising' | 'gallery';
+type FormSectionKey = 'details' | 'pricing' | 'variants' | 'merchandising' | 'gallery' | 'seo';
 
 /** Common menswear colours offered as one-tap suggestions; any other name can still be typed. */
 const COLOUR_SUGGESTIONS = [
@@ -77,6 +77,8 @@ export class AdminProductFormComponent implements HasUnsavedChanges {
     isBestSeller: [false, Validators.required],
     isNewArrival: [false, Validators.required],
     colors: [''],
+    seoTitle: ['', Validators.maxLength(160)],
+    seoDescription: ['', Validators.maxLength(320)],
   });
 
   categories: AdminCategoryItem[] = [];
@@ -100,6 +102,7 @@ export class AdminProductFormComponent implements HasUnsavedChanges {
     variants: true,
     merchandising: true,
     gallery: true,
+    seo: false,
   };
   /** Sizes or images changed (they live outside the reactive form). */
   private extraDirty = false;
@@ -159,6 +162,13 @@ export class AdminProductFormComponent implements HasUnsavedChanges {
       default:
         return false;
     }
+  }
+
+  get seoSummary(): string {
+    const { seoTitle, seoDescription } = this.form.getRawValue();
+    return seoTitle?.trim() || seoDescription?.trim()
+      ? 'Custom text set'
+      : 'Optional. Uses the product name and description';
   }
 
   get pricingSummary(): string {
@@ -484,6 +494,8 @@ export class AdminProductFormComponent implements HasUnsavedChanges {
       isBestSeller: product.isBestSeller,
       isNewArrival: product.isNewArrival,
       colors: product.colors.join(', '),
+      seoTitle: product.seoTitle ?? '',
+      seoDescription: product.seoDescription ?? '',
     });
     this.slugManuallyEdited = true;
     this.selectedSizeIds = new Set(product.selectedSizeIds);
@@ -522,6 +534,9 @@ export class AdminProductFormComponent implements HasUnsavedChanges {
     formData.append('IsFeatured', String(rawValue.isFeatured));
     formData.append('IsBestSeller', String(rawValue.isBestSeller));
     formData.append('IsNewArrival', String(rawValue.isNewArrival));
+    // Always sent: an empty value clears the stored text.
+    formData.append('SeoTitle', rawValue.seoTitle?.trim() || '');
+    formData.append('SeoDescription', rawValue.seoDescription?.trim() || '');
 
     if (rawValue.compareAtPrice !== null && rawValue.compareAtPrice !== undefined) {
       formData.append('CompareAtPrice', String(rawValue.compareAtPrice));

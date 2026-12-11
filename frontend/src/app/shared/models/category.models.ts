@@ -3,6 +3,8 @@ export interface CategoryItem {
   name: string;
   slug: string | null;
   imageUrl: string | null;
+  seoTitle?: string | null;
+  seoDescription?: string | null;
 }
 
 export interface AdminCategoryItem {
@@ -22,4 +24,6 @@ export interface AdminCategoryDetails {
   imageUrl: string | null;
   isActive: boolean;
   displayOrder: number;
+  seoTitle?: string | null;
+  seoDescription?: string | null;
 }
