@@ -1,17 +1,23 @@
-name: Refresh SEO pages
+name: Refresh SEO pages and product feeds
 
-# Product and category pages are generated at build time. Every 3 hours this compares the live
-# catalogue with the one the current deployment was built from, and asks Vercel for a new
-# production build only when something changed. Read-only against the API; no checkout of
-# secrets into the build. Without the VERCEL_DEPLOY_HOOK_URL secret it only reports.
+# Product/category pages, the sitemap and the product feeds are generated at build time from the
+# live catalogue. Every 3 hours this compares the catalogue with the one the live site was built
+# from. When it changed, it commits frontend/seo-refresh.txt to main; Vercel's existing Git
+# integration deploys every push to main, so the site rebuilds with fresh pages and feeds.
+# Read-only against the API. Never commits twice for the same catalogue.
 
 on:
   schedule:
     - cron: '23 */3 * * *'
   workflow_dispatch:
+    inputs:
+      force:
+        description: 'Rebuild even if the catalogue is unchanged'
+        type: boolean
+        default: false
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: refresh-seo
@@ -20,39 +26,48 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: |
-            frontend/scripts
-            frontend/src/app/core/config/locale-seo.ts
-          sparse-checkout-cone-mode: false
+          ref: main
+          fetch-depth: 1
 
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
 
-      - name: Compare catalogue with the live deployment
+      - name: Compare catalogue with the live site
         id: compare
         run: |
-          live="$(curl -fsS --max-time 30 https://www.richhouseeg.com/seo-version.txt || echo none)"
-          current="$(node frontend/scripts/generate-seo-assets.mjs --fingerprint)"
-          echo "live=$live current=$current"
-          if [ "$live" = "$current" ]; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
+          live="$(curl -fsS --max-time 30 https://www.richhouseeg.com/seo-version.txt | tr -d '[:space:]' || echo none)"
+          current="$(node frontend/scripts/generate-seo-assets.mjs --fingerprint | tr -d '[:space:]')"
+          requested="$(sed -n 's/^fingerprint=//p' frontend/seo-refresh.txt 2>/dev/null | tr -d '[:space:]')"
+          echo "live=$live current=$current last-requested=$requested"
+          echo "current=$current" >> "$GITHUB_OUTPUT"
+          if [ "${{ inputs.force }}" = "true" ]; then
+            echo "refresh=true" >> "$GITHUB_OUTPUT"
+          elif [ "$live" = "$current" ]; then
+            echo "::notice::Live pages match the catalogue."
+            echo "refresh=false" >> "$GITHUB_OUTPUT"
+          elif [ "$requested" = "$current" ]; then
+            # Already asked for this catalogue; a build may be running or have failed. Don't loop.
+            echo "::warning::A rebuild for catalogue $current was already requested but is not live yet. Check the latest Vercel deployment."
+            echo "refresh=false" >> "$GITHUB_OUTPUT"
           else
-            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "refresh=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Trigger a production build
-        if: steps.compare.outputs.changed == 'true'
-        env:
-          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+      - name: Commit refresh marker (triggers the Vercel production build)
+        if: steps.compare.outputs.refresh == 'true'
         run: |
-          if [ -z "$HOOK" ]; then
-            echo "::notice::Catalogue changed, but VERCEL_DEPLOY_HOOK_URL is not set. Pages refresh on the next deployment."
-            exit 0
-          fi
-          curl -fsS --max-time 30 -X POST "$HOOK" > /dev/null
-          echo "::notice::Catalogue changed; production build requested."
+          printf 'fingerprint=%s\nrequested=%s\n' "${{ steps.compare.outputs.current }}" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > frontend/seo-refresh.txt
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add frontend/seo-refresh.txt
+          git commit -m "chore(seo): refresh generated pages and feeds (catalogue ${{ steps.compare.outputs.current }})"
+          for attempt in 1 2 3; do
+            git pull --rebase --quiet origin main && git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1

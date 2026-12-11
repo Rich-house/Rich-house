@@ -18,6 +18,8 @@ const seo = await loadLocaleSeo();
 const template = await readFile(resolve(browserDir, 'index.html'), 'utf8');
 
 const LOCALES = { en: 'en_US', ar: 'ar_EG' };
+/** Placeholder copy left on a few early products; never published in feeds. */
+const PLACEHOLDER_COPY = /provisional catalog entry/i;
 const socialImage = `${siteUrl}/assets/brand/rh-social-1200x630.png`;
 const logo = `${siteUrl}/assets/brand/rh-icon-512.png`;
 const absolute = (path) => new URL(path, `${siteUrl}/`).href;
@@ -138,6 +140,7 @@ await writeFile(
 );
 await writeFeeds();
 await writeFile(resolve(browserDir, 'seo-version.txt'), `${catalog.fingerprint}\n`, 'utf8');
+await writeFile(resolve(browserDir, 'seo-build.txt'), `fingerprint=${catalog.fingerprint}\nbuilt=${new Date().toISOString()}\n`, 'utf8');
 console.info(`Prerendered ${written} pages (+404.html), catalogue ${catalog.fingerprint}.`);
 
 function render(page) {
@@ -301,7 +304,13 @@ async function writeFeeds() {
       return {
         id: `RH-${product.id}`,
         title: plain(product.name).slice(0, 150),
-        description: plain(product.description || product.shortDescription || product.name).slice(0, 5000),
+        // A few early entries still carry placeholder copy; the feeds use the short description
+        // for those instead of publishing it. The product text itself is not changed.
+        description: plain(
+          (!PLACEHOLDER_COPY.test(product.description ?? '') && product.description) ||
+            product.shortDescription ||
+            product.name,
+        ).slice(0, 5000),
         link: absolute(`/product/${product.slug.trim()}`),
         image: absoluteApiUrl(product.imageUrls[0]),
         extraImages: product.imageUrls.slice(1, 11).map(absoluteApiUrl),
