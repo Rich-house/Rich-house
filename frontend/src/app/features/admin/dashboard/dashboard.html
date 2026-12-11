@@ -1,55 +1,67 @@
-<div class="admin-shell">
+<app-admin-theme />
+<div class="admin-shell" [class.is-drawer-open]="sidebarOpen()">
+  <a class="admin-shell__skip" href="#admin-main">Skip to content</a>
+
   <header class="admin-shell__topbar">
     <button
+      #menuButton
       class="admin-shell__mobile-toggle"
       type="button"
       (click)="toggleSidebar()"
-      [attr.aria-expanded]="sidebarOpen"
+      [attr.aria-expanded]="sidebarOpen()"
       aria-controls="admin-sidebar"
-      aria-label="Open dashboard navigation">
-      <i class="bi bi-list" aria-hidden="true"></i>
+      [attr.aria-label]="sidebarOpen() ? 'Close dashboard navigation' : 'Open dashboard navigation'">
+      <i class="bi" [class.bi-list]="!sidebarOpen()" [class.bi-x-lg]="sidebarOpen()" aria-hidden="true"></i>
     </button>
-    <span class="admin-shell__topbar-title">Rich House dashboard</span>
+    <div class="admin-shell__topbar-text">
+      <span class="admin-shell__topbar-brand">Rich House</span>
+      <span class="admin-shell__topbar-title">{{ sectionTitle() }}</span>
+    </div>
   </header>
 
-  <button
-    *ngIf="sidebarOpen"
-    class="admin-shell__overlay"
-    type="button"
-    (click)="closeSidebar()"
-    aria-label="Close dashboard navigation"></button>
+  @if (sidebarOpen()) {
+    <div class="admin-shell__overlay" (click)="closeSidebar()" aria-hidden="true"></div>
+  }
 
-  <aside id="admin-sidebar" class="admin-shell__sidebar" [class.is-open]="sidebarOpen">
-    <div class="admin-shell__brand">
+  <aside
+    #sidebar
+    id="admin-sidebar"
+    class="admin-shell__sidebar"
+    [class.is-open]="sidebarOpen()"
+    [attr.role]="sidebarOpen() ? 'dialog' : null"
+    [attr.aria-modal]="sidebarOpen() ? 'true' : null"
+    [attr.aria-label]="sidebarOpen() ? 'Dashboard navigation' : null"
+    (keydown)="onSidebarKeydown($event)">
+    <a class="admin-shell__brand" routerLink="/dashboard/overview">
       <img [src]="brand.logoPath" [alt]="brand.logoAlt" width="140" height="60" />
-      <div>
-        <p>Rich House</p>
-        <span>Catalog dashboard</span>
-      </div>
-    </div>
+      <span>Catalogue dashboard</span>
+    </a>
 
-    <nav class="admin-shell__nav" aria-label="Dashboard navigation">
-      <ng-container *ngFor="let item of navItems; trackBy: trackByRoute">
+    <nav class="admin-shell__nav" aria-label="Dashboard">
+      @for (item of navItems; track item.route) {
         <a
           [routerLink]="item.route"
-          routerLinkActive="is-active"
-          ariaCurrentWhenActive="page"
-          [routerLinkActiveOptions]="{ exact: item.route === '/dashboard/overview' }"
-          [attr.title]="item.superAdminOnly && !canManageUsers ? 'Super admin access required' : null"
-          (click)="closeSidebar()">
-          <i [class]="'bi ' + item.icon"></i>
+          [class.is-active]="isSectionActive(item)"
+          [attr.aria-current]="isSectionActive(item) ? 'page' : null">
+          <i [class]="'bi ' + item.icon" aria-hidden="true"></i>
           <span>{{ item.label }}</span>
         </a>
-      </ng-container>
+      }
     </nav>
 
-    <button class="admin-shell__logout" type="button" (click)="onLogout()">
-      <i class="bi bi-box-arrow-right"></i>
-      <span>Logout</span>
-    </button>
+    <div class="admin-shell__footer">
+      <a class="admin-shell__store-link" href="/" target="_blank" rel="noopener">
+        <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+        <span>View storefront<span class="visually-hidden"> (opens in a new tab)</span></span>
+      </a>
+      <button class="admin-shell__logout" type="button" (click)="onLogout()">
+        <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+        <span>Log out</span>
+      </button>
+    </div>
   </aside>
 
-  <main class="admin-shell__content">
-    <router-outlet></router-outlet>
+  <main id="admin-main" class="admin-shell__content" tabindex="-1">
+    <router-outlet />
   </main>
 </div>

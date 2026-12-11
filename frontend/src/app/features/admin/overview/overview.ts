@@ -5,7 +5,22 @@ import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { AdminCatalogService } from '../../../core/services/admin-catalog';
 import { describeApiError } from '../../../core/utils/http-error';
 import { AdminDashboardSummary, AdminRecentItem } from '../../../shared/models/admin.models';
-import { resolveImageUrl, productPlaceholderImage } from '../../../core/utils/image-url';
+import {
+  productPlaceholderImage,
+  productSmallSrcset,
+  resolveImageUrl,
+  resolveImageVariantUrl,
+} from '../../../core/utils/image-url';
+import { Params } from '@angular/router';
+
+interface OverviewMetric {
+  label: string;
+  value: number;
+  link?: string;
+  queryParams?: Params;
+  tone?: 'warning';
+  hint?: string;
+}
 
 @Component({
   selector: 'app-admin-overview',
@@ -77,6 +92,54 @@ export class AdminOverviewComponent {
 
   resolveImage(path?: string | null): string {
     return resolveImageUrl(path);
+  }
+
+  /** Small existing derivative for list thumbnails (never the full-size original). */
+  thumb(path?: string | null): string {
+    return resolveImageVariantUrl(path, 96);
+  }
+
+  thumbSrcset(path?: string | null): string {
+    return path ? productSmallSrcset(path) : '';
+  }
+
+  /** Figures grouped the way the catalogue is managed; each opens the matching list. */
+  get metricGroups(): { title: string; metrics: OverviewMetric[] }[] {
+    const s = this.summary;
+    if (!s) {
+      return [];
+    }
+
+    return [
+      {
+        title: 'Catalogue',
+        metrics: [
+          { label: 'Products', value: s.totalProducts, link: '/dashboard/products' },
+          { label: 'Active', value: s.activeProducts, link: '/dashboard/products', queryParams: { status: 'active' } },
+          { label: 'Inactive', value: s.inactiveProducts, link: '/dashboard/products', queryParams: { status: 'inactive' } },
+          { label: 'Categories', value: s.totalCategories, link: '/dashboard/categories' },
+        ],
+      },
+      {
+        title: 'Merchandising',
+        metrics: [
+          { label: 'Live campaign offers', value: s.activeOffers, link: '/dashboard/offers' },
+          { label: 'Products on sale', value: s.activeProductDiscounts, hint: 'Products with an active sale price' },
+          {
+            label: 'Low stock',
+            value: s.lowStockProducts,
+            link: '/dashboard/products',
+            queryParams: { lowStock: '1' },
+            tone: s.lowStockProducts > 0 ? 'warning' : undefined,
+            hint: '1 to 5 pieces left',
+          },
+        ],
+      },
+    ];
+  }
+
+  get liveIntegrations(): number {
+    return this.trackingStatus.filter((integration) => integration.configured && integration.enabled).length;
   }
 
   trackByRecentId(_index: number, item: AdminRecentItem): number {
