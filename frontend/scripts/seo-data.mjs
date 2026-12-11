@@ -10,17 +10,25 @@ export const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..'
 export const siteUrl = trim(process.env.RICH_HOUSE_SITE_URL || 'https://www.richhouseeg.com');
 export const apiUrl = trim(process.env.RICH_HOUSE_API_URL || 'https://richhouse-api.runasp.net');
 
-/** Loads src/app/core/config/locale-seo.ts (plain TypeScript, no Angular) for use in Node. */
+/**
+ * Loads the plain-TypeScript config shared with the app (locale-seo.ts, storefront-content.ts)
+ * for use in Node. They have no Angular imports; type-only imports are erased.
+ */
 export async function loadLocaleSeo() {
   const ts = (await import('typescript')).default;
-  const source = await readFile(resolve(projectRoot, 'src/app/core/config/locale-seo.ts'), 'utf8');
-  const { outputText } = ts.transpileModule(source, {
-    compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
-  });
-  const tmp = resolve(projectRoot, 'node_modules/.cache/rich-house-seo/locale-seo.mjs');
-  await mkdir(dirname(tmp), { recursive: true });
-  await writeFile(tmp, outputText, 'utf8');
-  return import(`${pathToFileURL(tmp).href}?v=${Date.now()}`);
+  const cacheDir = resolve(projectRoot, 'node_modules/.cache/rich-house-seo');
+  await mkdir(cacheDir, { recursive: true });
+  const modules = {};
+  for (const name of ['locale-seo', 'storefront-content']) {
+    const source = await readFile(resolve(projectRoot, `src/app/core/config/${name}.ts`), 'utf8');
+    const { outputText } = ts.transpileModule(source, {
+      compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
+    });
+    const target = resolve(cacheDir, `${name}.mjs`);
+    await writeFile(target, outputText.replace(/from '\.\/([\w-]+)'/g, "from './$1.mjs'"), 'utf8');
+    Object.assign(modules, await import(`${pathToFileURL(target).href}?v=${Date.now()}`));
+  }
+  return modules;
 }
 
 export async function fetchJson(path) {

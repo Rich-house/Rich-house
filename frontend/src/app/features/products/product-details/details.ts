@@ -67,6 +67,7 @@ interface ProductReview {
 const LOW_STOCK_THRESHOLD = 3;
 const MAX_QUANTITY = 20;
 
+import { TrackingService } from '../../../core/marketing/tracking.service';
 @Component({
   selector: 'app-details',
   standalone: true,
@@ -92,6 +93,7 @@ export class Details {
   private readonly router = inject(Router);
   private readonly productService = inject(ProductsService);
   private readonly seoService = inject(SeoService);
+  private readonly tracking = inject(TrackingService);
   readonly authService = inject(Auth);
   readonly i18n = inject(I18nService);
 
@@ -581,6 +583,9 @@ export class Details {
     );
     const url = buildWhatsAppUrl(publicSiteSettings.WhatsAppNumber, message);
     if (url) {
+      this.tracking.whatsAppOrderStarted([
+        { id: product.id, name: product.name, price: this.unitPrice(), quantity: this.quantity(), category: product.categoryName },
+      ]);
       window.open(url, '_blank', 'noopener,noreferrer');
     }
   }
@@ -616,6 +621,13 @@ export class Details {
         next: () => {
           this.adding.set(false);
           this.addResult.set('added');
+          this.tracking.addToCart({
+            id: product.id,
+            name: product.name,
+            price: payload.unitPrice ?? product.price,
+            quantity: payload.quantity,
+            category: product.categoryName,
+          });
         },
         error: () => {
           this.adding.set(false);
@@ -700,6 +712,7 @@ export class Details {
     }
 
     this.seoService.setProductSeo(product);
+    this.tracking.viewItem({ id: product.id, name: product.name, price: product.offerPrice ?? product.price, category: product.categoryName });
     // Legacy /details/:id links land on the product's one public address.
     if (this.route.snapshot.paramMap.has('id') && product.slug?.trim()) {
       void this.router.navigate(['/product', product.slug.trim()], { replaceUrl: true });

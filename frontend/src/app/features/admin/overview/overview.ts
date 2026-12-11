@@ -1,4 +1,6 @@
 import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
+import { TrackingService } from '../../../core/marketing/tracking.service';
 import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { AdminCatalogService } from '../../../core/services/admin-catalog';
 import { describeApiError } from '../../../core/utils/http-error';
@@ -8,7 +10,7 @@ import { resolveImageUrl, productPlaceholderImage } from '../../../core/utils/im
 @Component({
   selector: 'app-admin-overview',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink],
   templateUrl: './overview.html',
   styleUrl: './overview.css',
 })
@@ -20,9 +22,28 @@ export class AdminOverviewComponent {
   loading = true;
   errorMessage = '';
   readonly fallbackImage = productPlaceholderImage;
+  readonly skeletonCards = Array.from({ length: 7 }, (_, index) => index);
+  readonly trackingStatus = inject(TrackingService).status();
+  /** Products in the published Google feed (read from the site itself). */
+  feedItems: number | null = null;
 
   constructor() {
     this.loadSummary();
+    this.loadFeedCount();
+  }
+
+  private loadFeedCount(): void {
+    if (typeof fetch === 'undefined') {
+      return;
+    }
+
+    fetch('/feeds/google-merchant.xml', { cache: 'no-cache' })
+      .then((response) => (response.ok ? response.text() : Promise.reject()))
+      .then((text) => {
+        this.feedItems = (text.match(/<item>/g) ?? []).length;
+        this.cdr.markForCheck();
+      })
+      .catch(() => undefined);
   }
 
   loadSummary(): void {

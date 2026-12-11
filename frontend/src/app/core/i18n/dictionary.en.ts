@@ -7,6 +7,9 @@ export const EN_DICTIONARY = {
   // Common
   'common.brand': 'RICH HOUSE',
   'common.retry': 'Try again',
+  'campaign.error': 'This collection could not be loaded. Check your connection and try again.',
+  'campaign.empty': 'New pieces for this collection are on their way.',
+  'campaign.notFoundTitle': 'This collection is not available',
   'common.backHome': 'Back to home',
   'common.browse': 'Browse the collection',
   'common.viewAll': 'View all',

@@ -5,6 +5,9 @@ export const AR_DICTIONARY: Record<TranslationKey, string> = {
   // Common
   'common.brand': 'ريتش هاوس',
   'common.retry': 'حاول مرة أخرى',
+  'campaign.error': 'تعذّر تحميل هذه المجموعة. تحقّق من اتصالك وحاول مرة أخرى.',
+  'campaign.empty': 'قطع جديدة لهذه المجموعة في الطريق.',
+  'campaign.notFoundTitle': 'هذه المجموعة غير متاحة',
   'common.backHome': 'العودة إلى الرئيسية',
   'common.browse': 'تصفح المجموعة',
   'common.viewAll': 'عرض الكل',

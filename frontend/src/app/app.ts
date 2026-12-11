@@ -19,6 +19,8 @@ import {
   resolveImageVariantUrl,
 } from './core/utils/image-url';
 
+import { TrackingService } from './core/marketing/tracking.service';
+import { captureAttribution } from './core/marketing/attribution';
 @Component({
   selector: 'app-root',
   imports: [CommonModule, RouterOutlet, Header, Footer, WhatsAppButtonComponent, TranslatePipe],
@@ -31,6 +33,7 @@ export class App {
   private readonly seoService = inject(SeoService);
   private readonly productsService = inject(ProductsService);
   private readonly i18n = inject(I18nService);
+  private readonly tracking = inject(TrackingService);
 
   private readonly currentUrl = toSignal(
     this.router.events.pipe(
@@ -54,6 +57,10 @@ export class App {
     // Admin and auth screens are never translated: keep them English / LTR.
     effect(() => this.i18n.setStorefrontActive(this.showCustomerChrome()));
     this.warmInitialStorefrontData();
+    if (typeof window !== 'undefined') {
+      captureAttribution(window.location, document.referrer);
+    }
+    this.tracking.start();
 
     // Route defaults are applied before the page component is created. Applying them any later
     // overwrites the tags of a page whose data was already cached (e.g. a prefetched product).
@@ -65,6 +72,13 @@ export class App {
       .subscribe((event) => {
         this.applyRouteSeo(event.state.root, event.urlAfterRedirects);
       });
+
+    this.router.events
+      .pipe(
+        filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe((event) => this.tracking.pageView(event.urlAfterRedirects));
   }
 
   skipToContent(event: Event): void {

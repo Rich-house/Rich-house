@@ -2,8 +2,8 @@
   <header class="admin-page__header">
     <div>
       <p class="admin-page__eyebrow">Users Admin</p>
-      <h1>Administrator access</h1>
-      <p class="admin-page__intro">Review administrator accounts and remove access when needed.</p>
+      <h1>User accounts</h1>
+      <p class="admin-page__intro">Review administrator and customer accounts and remove access when needed.</p>
     </div>
 
     <div class="admin-search">
@@ -28,27 +28,45 @@
     <button class="admin-page__ghost-button" type="button" (click)="loadUsers()">Retry</button>
   </div>
 
+  <div class="admin-role-filter" role="group" aria-label="Filter by role" *ngIf="!loading && !errorMessage && users.length > 1">
+    <button type="button" *ngFor="let option of roleFilters" [class.is-active]="roleFilter === option.value" [attr.aria-pressed]="roleFilter === option.value" (click)="roleFilter = option.value">
+      {{ option.label }} <span>{{ countFor(option.value) }}</span>
+    </button>
+  </div>
+
   <div class="admin-table-card" *ngIf="!loading && !errorMessage">
+    <div class="admin-empty-state" *ngIf="users.length > 0 && visibleUsers.length === 0">
+      <h2>No users with this role</h2>
+      <p>Choose another role filter.</p>
+    </div>
     <div class="admin-empty-state" *ngIf="users.length === 0">
       <h2>No administrator found</h2>
       <p>Try a different email search or reset the directory view.</p>
     </div>
 
-    <div class="table-responsive" *ngIf="users.length > 0">
+    <div class="table-responsive" *ngIf="visibleUsers.length > 0">
       <table class="table align-middle admin-stack-table">
         <thead>
           <tr>
-            <th>Email</th>
+            <th>User</th>
+            <th>Roles</th>
             <th class="text-end">Actions</th>
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let user of users; trackBy: trackByEmail">
+          <tr *ngFor="let user of visibleUsers; trackBy: trackByEmail">
             <td data-label="Email">
               <div class="admin-user-row">
-                <span>{{ user.email.charAt(0).toUpperCase() }}</span>
-                <strong>{{ user.email }}</strong>
+                <span aria-hidden="true">{{ user.email.charAt(0).toUpperCase() }}</span>
+                <div class="admin-user-row__text">
+                  <strong>{{ user.displayName?.trim() || user.email }}</strong>
+                  <small *ngIf="user.displayName?.trim()">{{ user.email }}</small>
+                </div>
               </div>
+            </td>
+            <td data-label="Roles">
+              <span class="admin-role" *ngFor="let role of user.roles ?? []" [class.admin-role--staff]="role !== 'Customer'">{{ role }}</span>
+              <span class="admin-role" *ngIf="!(user.roles?.length)">No role</span>
             </td>
             <td class="text-end" data-label="Actions">
               <button class="admin-icon-button admin-icon-button--danger" type="button" (click)="deleteUser(user)" title="Delete user" aria-label="Delete user">

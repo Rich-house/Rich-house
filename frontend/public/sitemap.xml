@@ -109,6 +109,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/terms"/>
   </url>
   <url>
+    <loc>https://www.richhouseeg.com/collections/winter</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/collections/winter"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/collections/winter"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/collections/winter"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/collections/winter</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/collections/winter"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/collections/winter"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/collections/winter"/>
+  </url>
+  <url>
     <loc>https://www.richhouseeg.com/shop/shoes</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/shop/shoes"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/shop/shoes"/>

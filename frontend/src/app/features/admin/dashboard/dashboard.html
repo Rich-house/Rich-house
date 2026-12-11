@@ -33,6 +33,7 @@
         <a
           [routerLink]="item.route"
           routerLinkActive="is-active"
+          ariaCurrentWhenActive="page"
           [routerLinkActiveOptions]="{ exact: item.route === '/dashboard/overview' }"
           [attr.title]="item.superAdminOnly && !canManageUsers ? 'Super admin access required' : null"
           (click)="closeSidebar()">

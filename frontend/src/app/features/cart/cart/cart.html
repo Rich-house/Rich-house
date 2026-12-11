@@ -140,7 +140,7 @@
           </div>
 
           @if (whatsAppHref(); as href) {
-            <a class="rh-btn rh-btn--whatsapp rh-btn--block" [href]="href" target="_blank" rel="noopener noreferrer">
+            <a class="rh-btn rh-btn--whatsapp rh-btn--block" [href]="href" target="_blank" rel="noopener noreferrer" (click)="onWhatsAppOrder()">
               <app-icon name="whatsapp" />
               {{ 'cart.orderAll' | t }}
               <span class="rh-sr-only">{{ 'common.newTab' | t }}</span>

@@ -16,11 +16,12 @@ if (process.argv.includes('--fingerprint')) {
   process.exit(0);
 }
 
-const { PAGE_SEO, localizePath } = await loadLocaleSeo();
+const { PAGE_SEO, localizePath, activeCampaigns } = await loadLocaleSeo();
 const absolute = (path) => new URL(path, `${siteUrl}/`).href;
 
 const paths = [
   ...Object.values(PAGE_SEO).map((page) => page.path),
+  ...activeCampaigns().map((campaign) => `/collections/${campaign.slug}`),
   ...catalog.categories.filter((c) => c.slug?.trim()).map((c) => `/shop/${c.slug.trim()}`),
   ...catalog.products.filter((p) => p.slug?.trim()).map((p) => `/product/${p.slug.trim()}`),
 ];

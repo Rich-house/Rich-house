@@ -7,7 +7,11 @@ import { describeApiError } from '../../../core/utils/http-error';
 
 interface AdminUser {
   email: string;
+  displayName?: string | null;
+  roles?: string[];
 }
+
+type RoleFilter = 'all' | 'staff' | 'customers';
 
 @Component({
   selector: 'app-admin-users',
@@ -24,6 +28,25 @@ export class AdminUsersComponent {
   loading = true;
   errorMessage = '';
   searchEmail = '';
+  roleFilter: RoleFilter = 'all';
+  readonly roleFilters: { value: RoleFilter; label: string }[] = [
+    { value: 'all', label: 'All' },
+    { value: 'staff', label: 'Admins' },
+    { value: 'customers', label: 'Customers' },
+  ];
+
+  get visibleUsers(): AdminUser[] {
+    return this.users.filter((user) => this.matchesRole(user, this.roleFilter));
+  }
+
+  countFor(filter: RoleFilter): number {
+    return this.users.filter((user) => this.matchesRole(user, filter)).length;
+  }
+
+  private matchesRole(user: AdminUser, filter: RoleFilter): boolean {
+    const staff = (user.roles ?? []).some((role) => role === 'Admin' || role === 'SuperAdmin');
+    return filter === 'all' || (filter === 'staff' ? staff : !staff);
+  }
 
   constructor() {
     this.loadUsers();
@@ -57,7 +80,8 @@ export class AdminUsersComponent {
     this.loading = true;
     this.authService.getUserByEmail(email).subscribe({
       next: (user) => {
-        this.users = user ? [user] : [];
+        // The single-user endpoint names the person `fullName`; the list uses `displayName`.
+        this.users = user ? [{ ...user, displayName: user.displayName ?? user.fullName ?? null }] : [];
         this.loading = false;
         this.cdr.markForCheck();
       },

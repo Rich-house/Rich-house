@@ -1,0 +1,87 @@
+@if (campaign(); as campaign) {
+  @let text = copy()!;
+  <section class="campaign-hero rh-section--ink" aria-labelledby="campaign-title">
+    <div class="campaign-hero__media">
+      <img
+        [src]="campaign.image.src"
+        [attr.srcset]="campaign.image.srcset"
+        sizes="(min-width: 48rem) 50vw, 100vw"
+        [alt]="campaign.image.alt[i18n.lang()]"
+        [width]="campaign.image.width"
+        [height]="campaign.image.height"
+        fetchpriority="high"
+        decoding="async" />
+    </div>
+    <div class="campaign-hero__copy">
+      <p class="rh-kicker rh-rise">{{ text.kicker }}</p>
+      <h1 id="campaign-title" class="campaign-hero__title rh-rise rh-rise--2">{{ text.title }}</h1>
+      <p class="rh-lede rh-rise rh-rise--3">{{ text.intro }}</p>
+      <div class="campaign-hero__actions rh-rise rh-rise--4">
+        <a class="rh-btn rh-btn--light" [routerLink]="campaign.shopPath">
+          {{ text.cta }}
+          <app-icon class="rh-flip-rtl" name="arrow-right" />
+        </a>
+        @if (whatsAppHref(); as href) {
+          <a class="rh-btn rh-btn--ghost-light" [href]="href" target="_blank" rel="noopener">
+            {{ 'contact.whatsapp' | t }}
+            <span class="rh-sr-only">{{ 'common.newTab' | t }}</span>
+          </a>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="rh-section" aria-labelledby="campaign-products-title" appReveal>
+    <div class="rh-wrap">
+      <div class="rh-head">
+        <h2 id="campaign-products-title">{{ text.title }}</h2>
+        <a class="rh-textlink" [routerLink]="campaign.shopPath">
+          {{ 'common.viewAll' | t }}
+          <app-icon class="rh-flip-rtl" name="arrow-right" />
+        </a>
+      </div>
+
+      @switch (state()) {
+        @case ('loading') {
+          <div class="rh-product-grid rh-product-grid--4" aria-busy="true">
+            <span class="rh-sr-only" role="status">{{ 'common.loading' | t }}</span>
+            @for (item of skeletons; track item) {
+              <div class="campaign-skeleton" aria-hidden="true">
+                <div class="campaign-skeleton__image rh-skeleton"></div>
+                <div class="campaign-skeleton__line rh-skeleton"></div>
+                <div class="campaign-skeleton__line campaign-skeleton__line--short rh-skeleton"></div>
+              </div>
+            }
+          </div>
+        }
+        @case ('error') {
+          <div class="rh-state" role="alert">
+            <p>{{ 'campaign.error' | t }}</p>
+            <button class="rh-btn" type="button" (click)="retry()">{{ 'common.retry' | t }}</button>
+          </div>
+        }
+        @default {
+          @if (items().length) {
+            <div class="rh-product-grid rh-product-grid--4">
+              @for (product of items(); track product.id; let index = $index) {
+                <app-product-card [product]="product" [priority]="index < 2" />
+              }
+            </div>
+          } @else {
+            <div class="rh-state">
+              <p>{{ 'campaign.empty' | t }}</p>
+              <a class="rh-btn" routerLink="/shop">{{ 'shop.allTitle' | t }}</a>
+            </div>
+          }
+        }
+      }
+    </div>
+  </section>
+} @else {
+  <section class="rh-section">
+    <div class="rh-wrap rh-state">
+      <h1>{{ 'campaign.notFoundTitle' | t }}</h1>
+      <a class="rh-btn" routerLink="/shop">{{ 'shop.allTitle' | t }}</a>
+    </div>
+  </section>
+}
