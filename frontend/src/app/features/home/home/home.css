@@ -382,18 +382,39 @@
 }
 
 .winter__media {
-  /* Phones show the whole photograph at its own proportions. */
+  position: relative;
+  /* Phones keep the same near-square panel as before. */
   aspect-ratio: 741 / 668;
   overflow: hidden;
-  background: #2a2825;
+  /* Matches the video's own black, so a portrait clip in a wider panel has no visible edges. */
+  background: #000;
 }
 
-.winter__media img {
+/* The portrait clip is shown whole (contain), never cropped; poster and video share one frame. */
+.winter__poster,
+.winter__video {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  /* Keep the jacket centred when the panel crops the near-square photo. */
-  object-position: 60% 40%;
+  object-fit: contain;
+  object-position: 50% 50%;
+}
+
+.winter__video {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 500ms var(--rh-ease);
+}
+
+.winter__video.is-playing {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .winter__video {
+    display: none;
+  }
 }
 
 .winter__copy {
@@ -421,6 +442,14 @@
   .winter__media {
     aspect-ratio: auto;
     min-height: 34rem;
+  }
+
+  /* The panel used to take its height from the near-square photograph (741 x 668). Poster and
+     video are absolutely positioned now, so this spacer keeps that exact height. */
+  .winter__media::before {
+    content: '';
+    display: block;
+    padding-top: 90.15%;
   }
 
   .winter__copy {
@@ -668,6 +697,7 @@
 
     .cat__media img,
     .winter__media img,
+    .winter__media video,
     .editorial__fig img {
       animation: rh-unveil-zoom linear both;
       animation-timeline: --rh-unveil;

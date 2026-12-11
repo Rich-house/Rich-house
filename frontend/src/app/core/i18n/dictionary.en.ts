@@ -99,7 +99,7 @@ export const EN_DICTIONARY = {
   'home.winterCopy':
     'Suede bombers, knitwear and overshirts for the colder months: a seasonal edit alongside our tailoring.',
   'home.winterCta': 'Explore Winter Collection',
-  'home.winterAlt': 'A burgundy suede bomber jacket with a RICH HOUSE label, hanging on a rail',
+  'home.winterAlt': 'A cream hooded zip jacket turning slowly through a full rotation',
   'home.featuredKicker': 'Selected pieces',
   'home.featuredTitle': 'Featured',
   'home.newKicker': 'Just in',
