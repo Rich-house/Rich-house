@@ -17,13 +17,13 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { ProductCard as CatalogProductCard } from '../../models/product.models';
 import { ProductCardComponent } from '../product-card/product-card';
 
-const AUTOPLAY_MS = 3500;
-const SLIDE_MS = 650;
+const AUTOPLAY_MS = 2800;
+const SLIDE_MS = 600;
 const RESUME_AFTER_INTERACTION_MS = 8000;
 const SWIPE_THRESHOLD_PX = 40;
 
 /**
- * Auto-advancing product rail. One card slides every 3.5 s (650 ms); the first card is then
+ * Auto-advancing product rail. One card slides every 2.8 s (600 ms); the first card is then
  * moved to the end, so the loop never jumps or runs out. Existing card elements are reused
  * (no clones), so no image is requested twice. Swipe, trackpad and the buttons move it by
  * hand; it pauses on hover, focus, interaction, off-screen, hidden tab and reduced motion.
@@ -61,7 +61,6 @@ export class ProductCarouselComponent {
   readonly order = computed(() => this.products());
   readonly hovered = signal(false);
   readonly focused = signal(false);
-  readonly userPaused = signal(false);
   private readonly interactedAt = signal(0);
   /** Bumped after each slide so the autoplay timer re-arms. */
   private readonly tick = signal(0);
@@ -72,9 +71,7 @@ export class ProductCarouselComponent {
   readonly visibleCount = signal(4);
 
   readonly canSlide = computed(() => this.order().length > Math.floor(this.visibleCount()));
-  readonly autoplayOn = computed(
-    () => this.canSlide() && !this.reducedMotion() && !this.userPaused(),
-  );
+  readonly autoplayOn = computed(() => this.canSlide() && !this.reducedMotion());
 
   private animating = false;
   private timer: ReturnType<typeof setTimeout> | null = null;
@@ -95,7 +92,7 @@ export class ProductCarouselComponent {
       this.clearTimer();
       if (!blocked) {
         const sinceInteraction = Date.now() - interactedAt;
-        // A slide starts every 3.5 s: the 650 ms movement is part of the interval.
+        // A slide starts every 2.8 s: the 600 ms movement is part of the interval.
         const wait =
           sinceInteraction < RESUME_AFTER_INTERACTION_MS
             ? RESUME_AFTER_INTERACTION_MS - sinceInteraction
@@ -161,10 +158,6 @@ export class ProductCarouselComponent {
 
   previous(byUser = true): void {
     this.move(-1, byUser);
-  }
-
-  togglePause(): void {
-    this.userPaused.update((paused) => !paused);
   }
 
   /** Position of a product in the original list, for "3 of 7". */

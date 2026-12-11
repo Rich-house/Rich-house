@@ -7,8 +7,6 @@ export const AR_DICTIONARY: Record<TranslationKey, string> = {
   'common.retry': 'حاول مرة أخرى',
   'carousel.previous': 'المنتجات السابقة',
   'carousel.next': 'المنتجات التالية',
-  'carousel.pause': 'إيقاف التمرير التلقائي',
-  'carousel.play': 'استئناف التمرير التلقائي',
   'carousel.slideOf': '{index} من {total}',
   'campaign.error': 'تعذّر تحميل هذه المجموعة. تحقّق من اتصالك وحاول مرة أخرى.',
   'campaign.empty': 'قطع جديدة لهذه المجموعة في الطريق.',
