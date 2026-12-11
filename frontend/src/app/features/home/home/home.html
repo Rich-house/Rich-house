@@ -205,11 +205,6 @@
                   <button class="rail__btn" type="button" (click)="carousel()!.previous()" [attr.aria-label]="'carousel.previous' | t" [attr.aria-controls]="'rail-track-' + rail.id">
                     <app-icon class="rh-flip-rtl" name="arrow-left" />
                   </button>
-                  @if (!carousel()!.reducedMotion()) {
-                    <button class="rail__btn" type="button" (click)="carousel()!.togglePause()" [attr.aria-pressed]="carousel()!.userPaused()" [attr.aria-label]="(carousel()!.userPaused() ? 'carousel.play' : 'carousel.pause') | t" [attr.aria-controls]="'rail-track-' + rail.id">
-                      <app-icon [name]="carousel()!.userPaused() ? 'play' : 'pause'" />
-                    </button>
-                  }
                   <button class="rail__btn" type="button" (click)="carousel()!.next()" [attr.aria-label]="'carousel.next' | t" [attr.aria-controls]="'rail-track-' + rail.id">
                     <app-icon class="rh-flip-rtl" name="arrow-right" />
                   </button>
