@@ -37,7 +37,7 @@
   object-position: 50% 0%;
   transform-origin: 50% 30%;
   /* Visible from the first frame (LCP-safe); only settles from a slight zoom. */
-  animation: hero-settle 1800ms var(--rh-ease) both;
+  animation: hero-settle 2600ms var(--rh-ease-out) both;
 }
 
 .hero__shade {
@@ -91,6 +91,46 @@
   font-size: clamp(1.75rem, 1.45rem + 1.6vw, 2.75rem);
   line-height: 1.38 !important;
   letter-spacing: 0;
+}
+
+/* Slow reveal: the headline rises out of its own line box (transform only, no layout change);
+   kicker, copy and buttons follow in sequence. Reduced motion shows everything at once. */
+.hero__title {
+  overflow: hidden;
+  /* Room for ascenders/Arabic marks inside the mask without moving the layout. */
+  padding-block: 0.12em;
+  margin-block: -0.12em;
+}
+
+.hero__title-in {
+  display: block;
+  animation: hero-title-in 1100ms var(--rh-ease-out) 140ms both;
+}
+
+.hero__kicker.rh-rise {
+  animation-duration: 800ms;
+  animation-timing-function: var(--rh-ease-out);
+}
+
+.hero__text.rh-rise {
+  animation-duration: 800ms;
+  animation-timing-function: var(--rh-ease-out);
+  animation-delay: 420ms;
+}
+
+.hero__actions.rh-rise {
+  animation-duration: 800ms;
+  animation-timing-function: var(--rh-ease-out);
+  animation-delay: 560ms;
+}
+
+@keyframes hero-title-in {
+  from {
+    transform: translate3d(0, 112%, 0);
+  }
+  to {
+    transform: none;
+  }
 }
 
 .hero__text {
@@ -236,7 +276,7 @@
 
 @keyframes hero-settle {
   from {
-    transform: scale(1.04);
+    transform: scale(1.07);
   }
   to {
     transform: scale(1);
@@ -244,7 +284,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero__img {
+  .hero__img,
+  .hero__title-in {
     animation: none;
   }
 }
@@ -599,5 +640,56 @@
 @media (max-width: 29.99rem) {
   .assist .rh-btn {
     width: 100%;
+  }
+}
+
+/* ---------- Image unveil on scroll ----------
+   Scroll-linked (no JavaScript): a photograph opens from the top as it enters the viewport while
+   it settles from a slight zoom. Only clip-path/scale animate, so layout never moves.
+   Browsers without scroll-driven animations keep the existing section fade (RevealDirective).
+   `scale` is the individual property, so the hover `transform` zoom still works on top of it. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* The unveil replaces the section fade for these sections: never both at once. */
+    .rh-unveil-host.rh-reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    .cat__media,
+    .winter__media,
+    .editorial__fig {
+      view-timeline: --rh-unveil block;
+      animation: rh-unveil-clip linear both;
+      animation-timeline: --rh-unveil;
+      animation-range: entry 0% entry 85%;
+    }
+
+    .cat__media img,
+    .winter__media img,
+    .editorial__fig img {
+      animation: rh-unveil-zoom linear both;
+      animation-timeline: --rh-unveil;
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+
+@keyframes rh-unveil-clip {
+  from {
+    clip-path: inset(14% 0 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes rh-unveil-zoom {
+  from {
+    scale: 1.12;
+  }
+  to {
+    scale: 1;
   }
 }

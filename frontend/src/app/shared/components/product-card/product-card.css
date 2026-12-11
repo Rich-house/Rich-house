@@ -46,6 +46,11 @@
   }
 }
 
+/* Keyboard users get the same second view as pointer users (it is requested on focusin). */
+.pc__link:focus-visible .pc__img--alt {
+  opacity: 1;
+}
+
 .pc--soldout .pc__img {
   filter: grayscale(0.35);
   opacity: 0.8;
@@ -114,10 +119,18 @@
   overflow: hidden;
 }
 
-.pc__link:hover .pc__name {
+/* The name underline fades in instead of snapping, for hover and keyboard focus alike. */
+.pc__name {
   text-decoration: underline;
+  text-decoration-color: transparent;
   text-underline-offset: 3px;
   text-decoration-thickness: 1px;
+  transition: text-decoration-color var(--rh-dur) var(--rh-ease);
+}
+
+.pc__link:hover .pc__name,
+.pc__link:focus-visible .pc__name {
+  text-decoration-color: currentColor;
 }
 
 .pc__price {
