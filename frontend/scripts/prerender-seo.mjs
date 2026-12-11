@@ -99,6 +99,19 @@ for (const product of catalog.products) {
   }
 }
 
+for (const campaign of seo.activeCampaigns()) {
+  const path = `/collections/${campaign.slug}`;
+  for (const language of ['en', 'ar']) {
+    pages.push({
+      path,
+      language,
+      ...campaign.seo[language],
+      image: `${siteUrl}/${campaign.image.src}`,
+      breadcrumbs: [...breadcrumbHome, { name: campaign.copy.en.title, path }],
+    });
+  }
+}
+
 let written = 0;
 for (const page of pages) {
   const file = page.file ?? seo.localizePath(page.path, page.language);
@@ -123,6 +136,7 @@ await writeFile(
   render({ path: '/', language: 'en', title: seo.BRAND_EN, description: seo.PAGE_SEO.home.en.description, robots: 'noindex,follow' }),
   'utf8',
 );
+await writeFeeds();
 await writeFile(resolve(browserDir, 'seo-version.txt'), `${catalog.fingerprint}\n`, 'utf8');
 console.info(`Prerendered ${written} pages (+404.html), catalogue ${catalog.fingerprint}.`);
 
@@ -258,4 +272,81 @@ async function findBrowserDir(root) {
     }
   }
   throw new Error(`No built index.html under ${root}.`);
+}
+
+/**
+ * Product feeds for Google Merchant Center and Meta Commerce Manager, from the same live
+ * catalogue as the pages. Product-level items (no per-size variants), original photos (no
+ * re-encoding), real prices and stock only. Served at /feeds/google-merchant.xml and
+ * /feeds/meta-catalog.xml; nothing is sent anywhere until a platform is set up to fetch them.
+ */
+async function writeFeeds() {
+  const taxonomy = (product) => {
+    const slug = `${product.categorySlug ?? ''}`.toLowerCase();
+    if (slug.includes('shoe')) return 'Apparel & Accessories > Shoes';
+    if (slug.includes('belt')) return 'Apparel & Accessories > Clothing Accessories > Belts';
+    if (slug === 'tie' || slug.includes('ties')) return 'Apparel & Accessories > Clothing Accessories > Neckties';
+    return 'Apparel & Accessories > Clothing';
+  };
+  const money = (value) => `${Number(value).toFixed(2)} EGP`;
+  const plain = (value) => String(value ?? '').replace(/\s+/g, ' ').trim();
+
+  const items = catalog.products
+    .filter((product) => product.slug?.trim() && product.imageUrls?.length && plain(product.name))
+    .map((product) => {
+      const effective = Number(product.offerPrice ?? product.price);
+      const regular = Math.max(Number(product.price), Number(product.compareAtPrice ?? 0));
+      const onSale = effective < regular;
+      const kids = `${product.categorySlug ?? ''}`.toLowerCase().includes('kid');
+      return {
+        id: `RH-${product.id}`,
+        title: plain(product.name).slice(0, 150),
+        description: plain(product.description || product.shortDescription || product.name).slice(0, 5000),
+        link: absolute(`/product/${product.slug.trim()}`),
+        image: absoluteApiUrl(product.imageUrls[0]),
+        extraImages: product.imageUrls.slice(1, 11).map(absoluteApiUrl),
+        availability: product.stockQuantity > 0 ? 'in stock' : 'out of stock',
+        price: money(onSale ? regular : effective),
+        salePrice: onSale ? money(effective) : null,
+        productType: plain(product.categoryName),
+        category: taxonomy(product),
+        ageGroup: kids ? 'kids' : 'adult',
+      };
+    });
+
+  const xml = (value) => esc(value).replace(/'/g, '&apos;');
+  const rss = (title) => `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
+  <channel>
+    <title>${xml(title)}</title>
+    <link>${xml(absolute('/'))}</link>
+    <description>Rich House menswear catalogue</description>
+${items
+  .map(
+    (item) => `    <item>
+      <g:id>${xml(item.id)}</g:id>
+      <g:title>${xml(item.title)}</g:title>
+      <g:description>${xml(item.description)}</g:description>
+      <g:link>${xml(item.link)}</g:link>
+      <g:image_link>${xml(item.image)}</g:image_link>
+${item.extraImages.map((url) => `      <g:additional_image_link>${xml(url)}</g:additional_image_link>\n`).join('')}      <g:availability>${item.availability}</g:availability>
+      <g:price>${item.price}</g:price>
+${item.salePrice ? `      <g:sale_price>${item.salePrice}</g:sale_price>\n` : ''}      <g:condition>new</g:condition>
+      <g:brand>Rich House</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>${xml(item.category)}</g:google_product_category>
+      <g:product_type>${xml(item.productType)}</g:product_type>
+      <g:gender>male</g:gender>
+      <g:age_group>${item.ageGroup}</g:age_group>
+    </item>`,
+  )
+  .join('\n')}
+  </channel>
+</rss>
+`;
+
+  await mkdir(resolve(browserDir, 'feeds'), { recursive: true });
+  await writeFile(resolve(browserDir, 'feeds/google-merchant.xml'), rss('Rich House (Google Merchant Center)'), 'utf8');
+  await writeFile(resolve(browserDir, 'feeds/meta-catalog.xml'), rss('Rich House (Meta catalogue)'), 'utf8');
+  console.info(`Wrote product feeds: ${items.length} items.`);
 }

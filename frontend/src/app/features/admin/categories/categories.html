@@ -23,13 +23,29 @@
     <button class="admin-page__ghost-button" type="button" (click)="loadCategories()">Retry</button>
   </div>
 
+  <div class="admin-list-tools" *ngIf="!loading && !errorMessage && categories.length > 0">
+    <label class="visually-hidden" for="category-filter-search">Search categories</label>
+    <input id="category-filter-search" type="search" placeholder="Search by name or slug" [value]="filterText" (input)="filterText = $any($event.target).value" />
+    <label class="visually-hidden" for="category-filter-status">Status</label>
+    <select id="category-filter-status" [value]="filterStatus" (change)="filterStatus = $any($event.target).value">
+      <option value="all">All statuses</option>
+      <option value="active">Active</option>
+      <option value="inactive">Inactive</option>
+    </select>
+    <span class="admin-list-tools__count" role="status">{{ visibleCategories.length }} of {{ categories.length }}</span>
+  </div>
+
   <div class="admin-table-card" *ngIf="!loading && !errorMessage">
+    <div class="admin-empty-state" *ngIf="categories.length > 0 && visibleCategories.length === 0">
+      <h2>No matching categories</h2>
+      <p>Change the search or status filter.</p>
+    </div>
     <div class="admin-empty-state" *ngIf="categories.length === 0">
       <h2>No categories yet</h2>
       <p>Create the first category to start structuring the Rich House catalog.</p>
     </div>
 
-    <div class="table-responsive" *ngIf="categories.length > 0">
+    <div class="table-responsive" *ngIf="visibleCategories.length > 0">
       <table class="table align-middle admin-stack-table">
         <thead>
           <tr>
@@ -42,7 +58,7 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let category of categories; trackBy: trackByCategoryId">
+          <tr *ngFor="let category of visibleCategories; trackBy: trackByCategoryId">
             <td data-label="Category">
               <div class="admin-row-media">
                 <img [src]="resolveImage(category.imageUrl)" [alt]="category.name" width="64" height="64" />
@@ -62,6 +78,9 @@
             <td data-label="Products">{{ category.productCount }}</td>
             <td class="text-end" data-label="Actions">
               <div class="admin-action-group">
+                <a *ngIf="category.isActive && category.slug" class="admin-icon-button" [href]="'/shop/' + category.slug" target="_blank" rel="noopener" title="View on site" [attr.aria-label]="'View ' + category.name + ' on the site (opens in a new tab)'">
+                  <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                </a>
                 <button class="admin-icon-button" type="button" (click)="editCategory(category.id)" title="Edit category" aria-label="Edit category">
                   <i class="bi bi-pencil-square"></i>
                 </button>

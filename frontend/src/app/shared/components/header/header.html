@@ -1,9 +1,16 @@
 <header class="rh-header" [class.is-raised]="searchOpen() || collectionsOpen()">
   <div class="rh-announce rh-on-dark">
-    <p class="rh-announce__track">
-      <span class="rh-announce__item">{{ 'header.announcement1' | t }}</span>
-      <span class="rh-announce__sep" aria-hidden="true"></span>
-      <span class="rh-announce__item">{{ 'header.announcement2' | t }}</span>
+    <p class="rh-announce__track" [class.rh-announce__track--single]="announcements.length === 1">
+      @for (item of announcements; track item.id; let last = $last) {
+        @if (item.link) {
+          <a class="rh-announce__item" [routerLink]="item.link">{{ i18n.isArabic() ? item.ar : item.en }}</a>
+        } @else {
+          <span class="rh-announce__item">{{ i18n.isArabic() ? item.ar : item.en }}</span>
+        }
+        @if (!last) {
+          <span class="rh-announce__sep" aria-hidden="true"></span>
+        }
+      }
     </p>
   </div>
 
@@ -115,7 +122,7 @@
 
     @if (searchOpen()) {
       <div class="rh-search" id="rh-search">
-        <form class="rh-search__form" role="search" (ngSubmit)="submitSearch()">
+        <form class="rh-search__form" role="search" (submit)="$event.preventDefault(); submitSearch()">
           <label class="rh-sr-only" for="rh-search-input">{{ 'header.searchLabel' | t }}</label>
           <app-icon class="rh-search__icon" name="search" />
           <input
@@ -126,7 +133,8 @@
             name="q"
             autocomplete="off"
             enterkeyhint="search"
-            [(ngModel)]="searchText"
+            [value]="searchText"
+            (input)="searchText = $any($event.target).value"
             [placeholder]="'header.searchPlaceholder' | t" />
           <button class="rh-btn" type="submit">{{ 'header.searchSubmit' | t }}</button>
         </form>

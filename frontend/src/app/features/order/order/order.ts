@@ -23,6 +23,7 @@ import { EgpPricePipe } from '../../../shared/pipes/egp-price.pipe';
  * Order review page. Kept reachable at /create-order for existing links, but the normal
  * customer flow now orders straight from the product page or the bag.
  */
+import { TrackingService } from '../../../core/marketing/tracking.service';
 @Component({
   selector: 'app-order',
   standalone: true,
@@ -44,6 +45,15 @@ export class OrderComponent {
 
   readonly items = computed(() => this.cart()?.items ?? []);
   readonly total = computed(() => this.items().reduce((sum, item) => sum + item.unitPrice * item.quantity, 0));
+  private readonly tracking = inject(TrackingService);
+
+  /** Reports the WhatsApp tap as a lead (when tracking is configured); the link opens as before. */
+  onWhatsAppOrder(): void {
+    this.tracking.whatsAppOrderStarted(
+      this.items().map((item) => ({ id: item.productId, name: item.productName, price: item.unitPrice, quantity: item.quantity })),
+    );
+  }
+
   readonly whatsAppHref = computed(() => {
     const cart = this.cart();
     if (!cart?.items.length) {

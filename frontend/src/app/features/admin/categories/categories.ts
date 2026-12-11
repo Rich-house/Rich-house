@@ -85,6 +85,18 @@ export class AdminCategoriesComponent {
     return resolveImageUrl(path);
   }
 
+  filterText = '';
+  filterStatus: 'all' | 'active' | 'inactive' = 'all';
+
+  get visibleCategories(): AdminCategoryItem[] {
+    const text = this.filterText.trim().toLowerCase();
+    return this.categories.filter(
+      (category) =>
+        (this.filterStatus === 'all' || category.isActive === (this.filterStatus === 'active')) &&
+        (!text || category.name.toLowerCase().includes(text) || category.slug.toLowerCase().includes(text)),
+    );
+  }
+
   trackByCategoryId(_index: number, category: AdminCategoryItem): number {
     return category.id;
   }

@@ -14,9 +14,12 @@ interface AuthResponsePayload {
 
 interface JwtPayload {
   exp?: number;
-  role?: string;
-  'http://schemas.microsoft.com/ws/2008/06/identity/claims/role'?: string;
+  role?: string | string[];
+  'http://schemas.microsoft.com/ws/2008/06/identity/claims/role'?: string | string[];
 }
+
+/** Highest role first: a token can carry several (e.g. Admin and SuperAdmin). */
+const ROLE_PRECEDENCE = ['SuperAdmin', 'Admin'];
 
 const authStorageKeys = ['token', 'firstName', 'lastName', 'email', 'Email'] as const;
 const invalidStoredValues = new Set(['', 'null', 'undefined']);
@@ -119,11 +122,12 @@ export class Auth {
 
     try {
       const decodedToken = jwtDecode<JwtPayload>(token);
-      const role =
+      const claim =
         decodedToken.role
         || decodedToken['http://schemas.microsoft.com/ws/2008/06/identity/claims/role'];
+      const roles = (Array.isArray(claim) ? claim : [claim]).filter((value): value is string => !!value);
 
-      return role || null;
+      return ROLE_PRECEDENCE.find((role) => roles.includes(role)) ?? roles[0] ?? null;
     } catch {
       return null;
     }

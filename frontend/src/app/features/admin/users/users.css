@@ -125,3 +125,56 @@
     flex-direction: column;
   }
 }
+
+.admin-user-row__text {
+  display: grid;
+  min-width: 0;
+}
+
+.admin-user-row__text small {
+  color: #6f6a60;
+  overflow-wrap: anywhere;
+}
+
+.admin-role {
+  display: inline-flex;
+  margin: 0.15rem 0.3rem 0.15rem 0;
+  border-radius: 999px;
+  padding: 0.3rem 0.65rem;
+  background: rgba(30, 30, 30, 0.07);
+  color: #5f5a53;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.admin-role--staff {
+  background: rgba(176, 138, 68, 0.14);
+  color: #7a5c22;
+}
+
+.admin-role-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.admin-role-filter button {
+  min-height: 44px;
+  border: 1px solid rgba(30, 30, 30, 0.14);
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+  background: #fffdf9;
+  font-weight: 600;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.admin-role-filter button.is-active {
+  border-color: #1e1e1e;
+  background: #1e1e1e;
+  color: #fffdf9;
+}
+
+.admin-role-filter span {
+  margin-inline-start: 0.35rem;
+  opacity: 0.75;
+}

@@ -32,6 +32,7 @@ import { EgpPricePipe } from '../../../shared/pipes/egp-price.pipe';
 const NOTES_STORAGE_KEY = 'rich_house_order_notes';
 const MAX_QUANTITY = 99;
 
+import { TrackingService } from '../../../core/marketing/tracking.service';
 @Component({
   selector: 'app-cart',
   standalone: true,
@@ -69,6 +70,15 @@ export class Cart {
   readonly total = computed(() =>
     this.items().reduce((sum, item) => sum + item.unitPrice * item.quantity, 0),
   );
+
+  private readonly tracking = inject(TrackingService);
+
+  /** Reports the WhatsApp tap as a lead (when tracking is configured); the link opens as before. */
+  onWhatsAppOrder(): void {
+    this.tracking.whatsAppOrderStarted(
+      this.items().map((item) => ({ id: item.productId, name: item.productName, price: item.unitPrice, quantity: item.quantity })),
+    );
+  }
 
   readonly whatsAppHref = computed(() => {
     const cart = this.cart();

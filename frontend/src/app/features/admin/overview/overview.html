@@ -9,9 +9,19 @@
     <button class="admin-page__ghost-button" type="button" (click)="loadSummary()">Refresh</button>
   </header>
 
-  <div class="admin-state-card" *ngIf="loading">
-    <div class="spinner-border spinner-border-sm" aria-hidden="true"></div>
-    <span>Loading dashboard overview...</span>
+  <nav class="overview-actions" aria-label="Quick actions">
+    <a class="overview-action" routerLink="/dashboard/add-product"><i class="bi bi-plus-lg" aria-hidden="true"></i>Add product</a>
+    <a class="overview-action" routerLink="/dashboard/add-offer"><i class="bi bi-percent" aria-hidden="true"></i>Create offer</a>
+    <a class="overview-action" routerLink="/dashboard/add-category"><i class="bi bi-grid" aria-hidden="true"></i>Add category</a>
+    <a class="overview-action" href="/" target="_blank" rel="noopener"><i class="bi bi-arrow-up-right" aria-hidden="true"></i>View storefront<span class="visually-hidden"> (opens in a new tab)</span></a>
+  </nav>
+
+  <div class="overview-stats" *ngIf="loading" aria-busy="true">
+    <span class="visually-hidden" role="status">Loading dashboard overview...</span>
+    <div class="overview-stat-card overview-skeleton" *ngFor="let item of skeletonCards" aria-hidden="true">
+      <span class="overview-skeleton__line"></span>
+      <span class="overview-skeleton__value"></span>
+    </div>
   </div>
 
   <div class="admin-state-card admin-state-card--error" *ngIf="!loading && errorMessage">
@@ -22,34 +32,40 @@
 
   <ng-container *ngIf="!loading && summary">
     <div class="overview-stats">
-      <article class="overview-stat-card">
+      <a class="overview-stat-card overview-stat-card--link" [routerLink]="'/dashboard/products'">
         <span>Total products</span>
         <strong>{{ summary.totalProducts }}</strong>
-      </article>
-      <article class="overview-stat-card">
+        <i class="bi bi-arrow-right overview-stat-card__go" aria-hidden="true"></i>
+      </a>
+      <a class="overview-stat-card overview-stat-card--link" [routerLink]="'/dashboard/products'" [queryParams]="{ status: 'active' }">
         <span>Active products</span>
         <strong>{{ summary.activeProducts }}</strong>
-      </article>
-      <article class="overview-stat-card">
+        <i class="bi bi-arrow-right overview-stat-card__go" aria-hidden="true"></i>
+      </a>
+      <a class="overview-stat-card overview-stat-card--link" [routerLink]="'/dashboard/products'" [queryParams]="{ status: 'inactive' }">
         <span>Inactive products</span>
         <strong>{{ summary.inactiveProducts }}</strong>
-      </article>
-      <article class="overview-stat-card">
+        <i class="bi bi-arrow-right overview-stat-card__go" aria-hidden="true"></i>
+      </a>
+      <a class="overview-stat-card overview-stat-card--link" [routerLink]="'/dashboard/categories'">
         <span>Total categories</span>
         <strong>{{ summary.totalCategories }}</strong>
-      </article>
-      <article class="overview-stat-card">
+        <i class="bi bi-arrow-right overview-stat-card__go" aria-hidden="true"></i>
+      </a>
+      <a class="overview-stat-card overview-stat-card--link" [routerLink]="'/dashboard/offers'">
         <span>Active campaign offers</span>
         <strong>{{ summary.activeOffers }}</strong>
-      </article>
+        <i class="bi bi-arrow-right overview-stat-card__go" aria-hidden="true"></i>
+      </a>
       <article class="overview-stat-card">
         <span>Active product discounts</span>
         <strong>{{ summary.activeProductDiscounts }}</strong>
       </article>
-      <article class="overview-stat-card">
+      <a class="overview-stat-card overview-stat-card--link" [routerLink]="'/dashboard/products'" [queryParams]="{ lowStock: '1' }">
         <span>Low-stock products</span>
         <strong>{{ summary.lowStockProducts }}</strong>
-      </article>
+        <i class="bi bi-arrow-right overview-stat-card__go" aria-hidden="true"></i>
+      </a>
     </div>
 
     <div class="overview-grid">
@@ -93,5 +109,34 @@
         </article>
       </section>
     </div>
+
+    <section class="overview-panel overview-status" aria-labelledby="overview-status-title">
+      <div class="overview-panel__header">
+        <h2 id="overview-status-title">Search, feeds and tracking</h2>
+      </div>
+      <ul class="overview-status__list">
+        <li>
+          <span>Sitemap (English and Arabic)</span>
+          <a href="/sitemap.xml" target="_blank" rel="noopener">Open<span class="visually-hidden"> sitemap in a new tab</span></a>
+        </li>
+        <li>
+          <span>Google Merchant Center feed <em *ngIf="feedItems !== null">{{ feedItems }} products</em></span>
+          <a href="/feeds/google-merchant.xml" target="_blank" rel="noopener">Open<span class="visually-hidden"> Google feed in a new tab</span></a>
+        </li>
+        <li>
+          <span>Meta catalogue feed</span>
+          <a href="/feeds/meta-catalog.xml" target="_blank" rel="noopener">Open<span class="visually-hidden"> Meta feed in a new tab</span></a>
+        </li>
+        <li *ngFor="let integration of trackingStatus">
+          <span>{{ integration.name }}</span>
+          <span class="admin-badge" [class.admin-badge--muted]="!(integration.configured && integration.enabled)">
+            {{ integration.configured ? (integration.enabled ? 'Active' : 'Configured, off') : 'Not configured' }}
+          </span>
+        </li>
+      </ul>
+      <p class="overview-status__note">
+        Tracking stays off until account IDs are added. Sales and order figures will appear here once website orders are recorded.
+      </p>
+    </section>
   </ng-container>
 </section>

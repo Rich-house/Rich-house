@@ -310,6 +310,11 @@ export const routes: Routes = [
     loadComponent: () => import('./features/products/product-list/product').then((m) => m.Product),
   },
   {
+    path: 'collections/:slug',
+    title: browserTitle,
+    loadComponent: () => import('./features/campaign/campaign').then((m) => m.CampaignPage),
+  },
+  {
     path: 'product/:slug',
     title: browserTitle,
     data: {

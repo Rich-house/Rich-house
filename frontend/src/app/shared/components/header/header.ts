@@ -10,7 +10,6 @@ import {
   viewChild,
 } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
-import { FormsModule } from '@angular/forms';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter } from 'rxjs';
 import { I18nService } from '../../../core/i18n/i18n.service';
@@ -28,9 +27,10 @@ interface NavLink {
   fragment?: string;
 }
 
+import { activeAnnouncements } from '../../../core/config/storefront-content';
 @Component({
   selector: 'app-header',
-  imports: [FormsModule, RouterLink, TranslatePipe, CategoryNamePipe, IconComponent, LogoComponent],
+  imports: [RouterLink, TranslatePipe, CategoryNamePipe, IconComponent, LogoComponent],
   templateUrl: './header.html',
   styleUrl: './header.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -59,6 +59,8 @@ export class Header {
   readonly collectionsOpen = signal(false);
   readonly currentUrl = signal(this.router.url);
   searchText = '';
+  /** Configured in core/config/storefront-content.ts. */
+  readonly announcements = activeAnnouncements();
 
   readonly menuCategories = computed(() => this.categories().slice(0, 12));
 

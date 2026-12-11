@@ -379,8 +379,16 @@
 }
 
 .opt__guide {
+  position: relative;
   padding: 0;
   font-size: var(--rh-text-2xs);
+}
+
+/* Larger tap area (44px) without changing the layout. */
+.opt__guide::after {
+  content: '';
+  position: absolute;
+  inset: -13px -6px;
 }
 
 .opt__guide ::ng-deep svg {
