@@ -176,7 +176,7 @@ export class Header {
   }
 
   toggleLanguage(): void {
-    this.i18n.toggleLanguage();
+    this.i18n.switchLanguage(this.i18n.isArabic() ? 'en' : 'ar');
   }
 
   submitSearch(): void {

@@ -11,7 +11,8 @@
     "test": "ng test",
     "start:local": "bash ../start-rich-house.sh",
     "stop:local": "bash ../stop-rich-house.sh",
-    "status:local": "bash ../status-rich-house.sh"
+    "status:local": "bash ../status-rich-house.sh",
+    "postbuild": "node ./scripts/prerender-seo.mjs"
   },
   "prettier": {
     "printWidth": 100,

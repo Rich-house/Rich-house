@@ -1,0 +1,58 @@
+name: Refresh SEO pages
+
+# Product and category pages are generated at build time. Every 3 hours this compares the live
+# catalogue with the one the current deployment was built from, and asks Vercel for a new
+# production build only when something changed. Read-only against the API; no checkout of
+# secrets into the build. Without the VERCEL_DEPLOY_HOOK_URL secret it only reports.
+
+on:
+  schedule:
+    - cron: '23 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: refresh-seo
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            frontend/scripts
+            frontend/src/app/core/config/locale-seo.ts
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Compare catalogue with the live deployment
+        id: compare
+        run: |
+          live="$(curl -fsS --max-time 30 https://www.richhouseeg.com/seo-version.txt || echo none)"
+          current="$(node frontend/scripts/generate-seo-assets.mjs --fingerprint)"
+          echo "live=$live current=$current"
+          if [ "$live" = "$current" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Trigger a production build
+        if: steps.compare.outputs.changed == 'true'
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::notice::Catalogue changed, but VERCEL_DEPLOY_HOOK_URL is not set. Pages refresh on the next deployment."
+            exit 0
+          fi
+          curl -fsS --max-time 30 -X POST "$HOOK" > /dev/null
+          echo "::notice::Catalogue changed; production build requested."

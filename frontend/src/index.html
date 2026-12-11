@@ -49,11 +49,19 @@
     <link rel="preconnect" href="https://richhouse-api.runasp.net" />
     <script>
       (() => {
-        let lang = 'en';
-        try { lang = localStorage.getItem('rich_house_language') === 'ar' ? 'ar' : 'en'; } catch {}
-        const path = window.location.pathname.replace(/\/+$/, '') || '/';
+        // Arabic pages live under /ar. A visitor who chose Arabic and follows a link without /ar
+        // is moved to the Arabic address before the app starts (no reload).
+        let stored = 'en';
+        try { stored = localStorage.getItem('rich_house_language') === 'ar' ? 'ar' : 'en'; } catch {}
+        const location = window.location;
+        let arabic = /^\/ar(?:\/|$)/.test(location.pathname);
+        const path = location.pathname.replace(/^\/ar(?=\/|$)/, '').replace(/\/+$/, '') || '/';
         const storefront = !/^\/(?:admin|dashboard|login|register|confirmemail)(?:\/|$)/.test(path);
-        if (storefront && lang === 'ar') {
+        if (storefront && !arabic && stored === 'ar') {
+          history.replaceState(history.state, '', '/ar' + (path === '/' ? '' : path) + location.search + location.hash);
+          arabic = true;
+        }
+        if (storefront && arabic) {
           document.documentElement.lang = 'ar';
           document.documentElement.dir = 'rtl';
           document.documentElement.classList.add('rh-lang-ar');

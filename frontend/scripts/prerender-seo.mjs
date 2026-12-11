@@ -1,0 +1,260 @@
+// Postbuild: writes one HTML file per public page and language, so crawlers and link previews
+// (WhatsApp, Facebook, X) get the right title, description, image, canonical and hreflang
+// without running JavaScript. Each file is the built index.html with a different <head>; the
+// app boots exactly as before and keeps the same tags up to date while the visitor browses.
+//
+// Unknown addresses get 404.html: the same app (it shows its not-found page), with a real
+// 404 status and noindex.
+import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
+import { dirname, resolve } from 'node:path';
+import { imageVariantUrl, absoluteApiUrl, loadLocaleSeo, projectRoot, siteUrl } from './seo-data.mjs';
+
+const distRoot = resolve(projectRoot, 'dist');
+const browserDir = await findBrowserDir(distRoot);
+const catalog = JSON.parse(
+  await readFile(resolve(projectRoot, 'node_modules/.cache/rich-house-seo/catalog.json'), 'utf8'),
+);
+const seo = await loadLocaleSeo();
+const template = await readFile(resolve(browserDir, 'index.html'), 'utf8');
+
+const LOCALES = { en: 'en_US', ar: 'ar_EG' };
+const socialImage = `${siteUrl}/assets/brand/rh-social-1200x630.png`;
+const logo = `${siteUrl}/assets/brand/rh-icon-512.png`;
+const absolute = (path) => new URL(path, `${siteUrl}/`).href;
+const breadcrumbHome = [{ name: 'Home', path: '/' }];
+const breadcrumbShop = [...breadcrumbHome, { name: 'Shop', path: '/shop' }];
+
+const pages = [];
+
+const pageBreadcrumb = { shop: breadcrumbShop, offers: [...breadcrumbHome, { name: 'Offers', path: '/offers' }] };
+for (const [key, page] of Object.entries(seo.PAGE_SEO)) {
+  for (const language of ['en', 'ar']) {
+    pages.push({
+      path: page.path,
+      language,
+      ...page[language],
+      breadcrumbs: page.path === '/' ? breadcrumbHome : pageBreadcrumb[key] ?? [...breadcrumbHome, { name: titleCase(key), path: page.path }],
+    });
+  }
+}
+
+for (const category of catalog.categories) {
+  if (!category.slug?.trim()) continue;
+  const path = `/shop/${category.slug.trim()}`;
+  for (const language of ['en', 'ar']) {
+    pages.push({
+      path,
+      language,
+      ...seo.categorySeo(category, language),
+      image: category.imageUrl ? imageVariantUrl(category.imageUrl, 640) : null,
+      breadcrumbs: [...breadcrumbShop, { name: category.name, path }],
+    });
+  }
+}
+
+for (const product of catalog.products) {
+  const slug = product.slug?.trim();
+  const path = slug ? `/product/${slug}` : `/details/${product.id}`;
+  const categoryPath = product.categorySlug ? `/shop/${product.categorySlug}` : '/shop';
+  for (const language of ['en', 'ar']) {
+    const copy = seo.productSeo(product, language);
+    const url = absolute(seo.localizePath(path, language));
+    const page = {
+      path,
+      language,
+      ...copy,
+      type: 'product',
+      image: imageVariantUrl(product.imageUrls?.[0], 720),
+      breadcrumbs: [
+        ...breadcrumbShop,
+        ...(product.categoryName ? [{ name: product.categoryName, path: categoryPath }] : []),
+        { name: product.name, path },
+      ],
+      product: {
+        '@context': 'https://schema.org',
+        '@type': 'Product',
+        name: product.name,
+        description: copy.description,
+        url,
+        image: (product.imageUrls ?? []).map(absoluteApiUrl),
+        sku: product.sku || undefined,
+        category: product.categoryName || undefined,
+        brand: { '@type': 'Brand', name: seo.BRAND_EN },
+        offers: {
+          '@type': 'Offer',
+          priceCurrency: 'EGP',
+          price: product.offerPrice ?? product.price,
+          availability: product.stockQuantity > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+          itemCondition: 'https://schema.org/NewCondition',
+          url,
+          seller: { '@type': 'Organization', name: seo.BRAND_EN },
+        },
+      },
+    };
+    pages.push(page);
+    // Legacy /details/:id address: same tags, canonical to the slug URL.
+    if (slug) {
+      pages.push({ ...page, file: seo.localizePath(`/details/${product.id}`, language) });
+    }
+  }
+}
+
+let written = 0;
+for (const page of pages) {
+  const file = page.file ?? seo.localizePath(page.path, page.language);
+  await writePage(file, render(page));
+  written += 1;
+}
+
+await writeFile(
+  resolve(browserDir, '404.html'),
+  render({
+    path: '/',
+    language: 'en',
+    title: 'Page not found | Rich House',
+    description: seo.PAGE_SEO.home.en.description,
+    robots: 'noindex,follow',
+  }),
+  'utf8',
+);
+// App-only screens (bag, account, dashboard...) are served this neutral copy: never indexed.
+await writeFile(
+  resolve(browserDir, 'shell.html'),
+  render({ path: '/', language: 'en', title: seo.BRAND_EN, description: seo.PAGE_SEO.home.en.description, robots: 'noindex,follow' }),
+  'utf8',
+);
+await writeFile(resolve(browserDir, 'seo-version.txt'), `${catalog.fingerprint}\n`, 'utf8');
+console.info(`Prerendered ${written} pages (+404.html), catalogue ${catalog.fingerprint}.`);
+
+function render(page) {
+  const { language } = page;
+  const other = language === 'ar' ? 'en' : 'ar';
+  const robots = page.robots ?? 'index,follow';
+  const url = absolute(seo.localizePath(page.path, language));
+  const image = page.image ?? socialImage;
+  const structured = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'ClothingStore',
+      '@id': `${absolute('/')}#store`,
+      name: seo.BRAND_EN,
+      url: absolute(seo.localizePath('/', language)),
+      logo,
+      image: socialImage,
+      areaServed: 'EG',
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: page.title,
+      description: page.description,
+      url,
+      image,
+      inLanguage: language,
+    },
+  ];
+  if (page.breadcrumbs?.length) {
+    structured.push({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: page.breadcrumbs.map((crumb, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: seo.breadcrumbNameFor(crumb.name, language),
+        item: absolute(seo.localizePath(crumb.path, language)),
+      })),
+    });
+  }
+  if (page.product) structured.push(page.product);
+
+  const tags = [
+    `<title>${esc(page.title)}</title>`,
+    meta('name', 'description', page.description),
+    meta('name', 'robots', robots),
+    `<link rel="canonical" href="${esc(url)}" />`,
+    ...(robots.startsWith('noindex')
+      ? []
+      : [
+          alternate('en', absolute(seo.localizePath(page.path, 'en'))),
+          alternate('ar', absolute(seo.localizePath(page.path, 'ar'))),
+          alternate('x-default', absolute(seo.localizePath(page.path, 'en'))),
+        ]),
+    meta('property', 'og:site_name', seo.BRAND_EN),
+    meta('property', 'og:locale', LOCALES[language]),
+    meta('property', 'og:locale:alternate', LOCALES[other]),
+    meta('property', 'og:type', page.type ?? 'website'),
+    meta('property', 'og:title', page.title),
+    meta('property', 'og:description', page.description),
+    meta('property', 'og:url', url),
+    meta('property', 'og:image', image),
+    meta('property', 'og:image:alt', page.title),
+    meta('name', 'twitter:card', 'summary_large_image'),
+    meta('name', 'twitter:title', page.title),
+    meta('name', 'twitter:description', page.description),
+    meta('name', 'twitter:image', image),
+    meta('name', 'twitter:image:alt', page.title),
+    `<script id="rich-house-structured-data" type="application/ld+json">${JSON.stringify(structured).replace(/</g, '\\u003c')}</script>`,
+  ].join('\n    ');
+
+  let html = template
+    .replace(/<title>[\s\S]*?<\/title>\s*/i, '')
+    .replace(/<meta\s+(?:name|property)="(?:description|keywords|robots|og:[^"]+|twitter:[^"]+)"[^>]*>\s*/gi, '')
+    .replace(/<link\s+rel="(?:canonical|alternate)"[^>]*>\s*/gi, '')
+    .replace(/<script id="rich-house-structured-data"[\s\S]*?<\/script>\s*/i, '');
+
+  const viewport = html.match(/<meta\s+name="viewport"[^>]*>/i);
+  if (!viewport) throw new Error('index.html has no viewport meta to anchor the SEO tags.');
+  html = html.replace(viewport[0], `${viewport[0]}\n    ${tags}`);
+  if (language === 'ar') {
+    html = html.replace(/<html[^>]*>/i, '<html lang="ar" dir="rtl" class="rh-lang-ar">');
+  }
+  return html;
+}
+
+async function writePage(path, html) {
+  // /shop → shop.html, /ar → ar.html, / → index.html (left alone for English).
+  if (path === '/') {
+    await writeFile(resolve(browserDir, 'index.html'), html, 'utf8');
+    return;
+  }
+  const target = resolve(browserDir, `.${path}.html`);
+  if (!target.startsWith(browserDir)) throw new Error(`Refusing to write outside the build: ${path}`);
+  await mkdir(dirname(target), { recursive: true });
+  await writeFile(target, html, 'utf8');
+}
+
+function meta(attribute, key, value) {
+  return `<meta ${attribute}="${key}" content="${esc(value)}" />`;
+}
+
+function alternate(hreflang, href) {
+  return `<link rel="alternate" hreflang="${hreflang}" href="${esc(href)}" />`;
+}
+
+function esc(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function titleCase(key) {
+  return { sizeGuide: 'Size Guide', returns: 'Returns and Exchanges', privacy: 'Privacy Policy' }[key] ??
+    key.charAt(0).toUpperCase() + key.slice(1);
+}
+
+async function findBrowserDir(root) {
+  for (const entry of await readdir(root, { withFileTypes: true })) {
+    if (entry.isDirectory()) {
+      const candidate = resolve(root, entry.name, 'browser');
+      try {
+        await readFile(resolve(candidate, 'index.html'));
+        return candidate;
+      } catch {
+        // keep looking
+      }
+    }
+  }
+  throw new Error(`No built index.html under ${root}.`);
+}

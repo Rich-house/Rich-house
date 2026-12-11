@@ -669,6 +669,7 @@ export class Details {
         if (error?.status === 404) {
           this.seoService.setPageSeo({
             title: `Product not found | ${richHouseBrand.name}`,
+            ar: { title: 'المنتج غير متاح | ريتش هاوس' },
             robots: 'noindex,follow',
             url: this.router.url,
           });
@@ -699,6 +700,10 @@ export class Details {
     }
 
     this.seoService.setProductSeo(product);
+    // Legacy /details/:id links land on the product's one public address.
+    if (this.route.snapshot.paramMap.has('id') && product.slug?.trim()) {
+      void this.router.navigate(['/product', product.slug.trim()], { replaceUrl: true });
+    }
     this.loadReviews(product.id);
     this.productService
       .getProductsByCategoryId(product.categoryId)

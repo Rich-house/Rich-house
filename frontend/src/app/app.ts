@@ -9,6 +9,7 @@ import { RouteSeoConfig, SeoService } from './core/services/seo.service';
 import { WhatsAppButtonComponent } from './shared/components/whatsapp-button/whatsapp-button';
 import { ProductsService } from './core/services/product';
 import { I18nService } from './core/i18n/i18n.service';
+import { stripLanguagePrefix } from './core/config/locale-seo';
 import { TranslatePipe } from './core/i18n/translate.pipe';
 import {
   PRODUCT_GALLERY_SIZES,
@@ -76,7 +77,7 @@ export class App {
       return;
     }
 
-    const path = window.location.pathname.replace(/\/+$/, '') || '/';
+    const path = stripLanguagePrefix(window.location.pathname).replace(/\/+$/, '') || '/';
     if (path === '/shop' && !window.location.search) {
       this.productsService
         .getCatalog({ page: 1, pageSize: 12, sort: 'featured' })
@@ -156,7 +157,7 @@ export class App {
     this.seoService.applyRouteSeo(
       {
         ...seoConfig,
-        title: activeRoute.title || seoConfig.title,
+        title: seoConfig.title || activeRoute.title,
       },
       url,
     );

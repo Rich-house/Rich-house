@@ -1,393 +1,1155 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.richhouseeg.com/</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/"/>
   </url>
   <url>
     <loc>https://www.richhouseeg.com/shop</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/shop"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/shop"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/shop"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/shop</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/shop"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/shop"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/shop"/>
   </url>
   <url>
     <loc>https://www.richhouseeg.com/offers</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/offers"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/offers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/offers"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/offers</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/offers"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/offers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/offers"/>
   </url>
   <url>
     <loc>https://www.richhouseeg.com/about</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/about"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/about"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/about"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/about"/>
   </url>
   <url>
     <loc>https://www.richhouseeg.com/contact</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/contact"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/contact"/>
   </url>
   <url>
-    <loc>https://www.richhouseeg.com/shop/blazers</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.richhouseeg.com/ar/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/contact"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/contact"/>
   </url>
   <url>
-    <loc>https://www.richhouseeg.com/shop/kids</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.richhouseeg.com/size-guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/size-guide"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/size-guide"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/size-guide"/>
   </url>
   <url>
-    <loc>https://www.richhouseeg.com/shop/tie</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.richhouseeg.com/ar/size-guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/size-guide"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/size-guide"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/size-guide"/>
   </url>
   <url>
-    <loc>https://www.richhouseeg.com/shop/wedding-suits-3</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.richhouseeg.com/returns</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/returns"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/returns"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/returns"/>
   </url>
   <url>
-    <loc>https://www.richhouseeg.com/shop/suits</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.richhouseeg.com/ar/returns</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/returns"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/returns"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/returns"/>
   </url>
   <url>
-    <loc>https://www.richhouseeg.com/shop/t-shirts</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.richhouseeg.com/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/privacy"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/privacy"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/terms"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/terms"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/terms"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/terms"/>
   </url>
   <url>
     <loc>https://www.richhouseeg.com/shop/shoes</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/shop/shoes"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/shop/shoes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/shop/shoes"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/shop/shoes</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/shop/shoes"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/shop/shoes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/shop/shoes"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/shop/suits</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/shop/suits"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/shop/suits"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/shop/suits"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/shop/suits</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/shop/suits"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/shop/suits"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/shop/suits"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/shop/t-shirts</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/shop/t-shirts"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/shop/t-shirts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/shop/t-shirts"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/shop/t-shirts</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/shop/t-shirts"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/shop/t-shirts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/shop/t-shirts"/>
   </url>
   <url>
     <loc>https://www.richhouseeg.com/shop/belts</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/shop/belts"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/shop/belts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/shop/belts"/>
   </url>
   <url>
-    <loc>https://www.richhouseeg.com/product/black-patent-leather-metal-bit-loafers</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://www.richhouseeg.com/ar/shop/belts</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/shop/belts"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/shop/belts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/shop/belts"/>
   </url>
   <url>
-    <loc>https://www.richhouseeg.com/product/textured-cobalt-blue-suit</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://www.richhouseeg.com/shop/blazers</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/shop/blazers"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/shop/blazers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/shop/blazers"/>
   </url>
   <url>
-    <loc>https://www.richhouseeg.com/product/men-s-black-textured-tassel-loafers</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://www.richhouseeg.com/ar/shop/blazers</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/shop/blazers"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/shop/blazers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/shop/blazers"/>
   </url>
   <url>
-    <loc>https://www.richhouseeg.com/product/men-s-black-patent-leather-metal-bit-loafers</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://www.richhouseeg.com/shop/tie</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/shop/tie"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/shop/tie"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/shop/tie"/>
   </url>
   <url>
-    <loc>https://www.richhouseeg.com/product/men-s-black-patent-leather-chunky-loafers</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://www.richhouseeg.com/ar/shop/tie</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/shop/tie"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/shop/tie"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/shop/tie"/>
   </url>
   <url>
-    <loc>https://www.richhouseeg.com/product/men-s-black-patent-leather-classic-loafers</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://www.richhouseeg.com/shop/kids</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/shop/kids"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/shop/kids"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/shop/kids"/>
   </url>
   <url>
-    <loc>https://www.richhouseeg.com/product/men-s-black-patterned-slip-on-loafers</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://www.richhouseeg.com/ar/shop/kids</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/shop/kids"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/shop/kids"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/shop/kids"/>
   </url>
   <url>
-    <loc>https://www.richhouseeg.com/product/brown-crocodile-texture-chain-loafer</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://www.richhouseeg.com/shop/wedding-suits-3</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/shop/wedding-suits-3"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/shop/wedding-suits-3"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/shop/wedding-suits-3"/>
   </url>
   <url>
-    <loc>https://www.richhouseeg.com/product/dark-brown-leather-loafers</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://www.richhouseeg.com/ar/shop/wedding-suits-3</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/shop/wedding-suits-3"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/shop/wedding-suits-3"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/shop/wedding-suits-3"/>
   </url>
   <url>
-    <loc>https://www.richhouseeg.com/product/olive-green-suede-loafers</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://www.richhouseeg.com/shop/winter-collection</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/shop/winter-collection"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/shop/winter-collection"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/shop/winter-collection"/>
   </url>
   <url>
-    <loc>https://www.richhouseeg.com/product/cognac-brown-leather-loafers</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.richhouseeg.com/product/black-patent-chunky-loafers</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.richhouseeg.com/product/burgundy-suede-loafers</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.richhouseeg.com/product/black-velvet-horsebit-loafers</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.richhouseeg.com/product/black-patent-leather-loafers</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.richhouseeg.com/product/white-tuxedo-blazer</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.richhouseeg.com/product/royal-blue-textured-3-piece-suit</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.richhouseeg.com/product/forest-green-3-piece-suit</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.richhouseeg.com/product/camel-tan-3-piece-suit</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.richhouseeg.com/product/charcoal-gray-3-piece-formal-suit</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.richhouseeg.com/product/linen-beige-patterned-suit</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.richhouseeg.com/product/pink-linen-blend-blazer</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.richhouseeg.com/product/navy-patterned-3-piece-suit</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.richhouseeg.com/product/beige-textured-blazer</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.richhouseeg.com/product/light-grey-textured-blazer</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.richhouseeg.com/product/black-velvet-tuxedo</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.richhouseeg.com/product/kids-formal-wear</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.richhouseeg.com/product/light-grey-kids-suit</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.richhouseeg.com/product/grey-paisley-tie</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.richhouseeg.com/product/classic-black-tie</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.richhouseeg.com/product/white-luxury-tuxedo</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.richhouseeg.com/product/light-grey-casual-blazer</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.richhouseeg.com/product/brown-leather-loafers</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.richhouseeg.com/product/brown-leather-half-boots</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.richhouseeg.com/product/classic-black-derby-shoes</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.richhouseeg.com/product/camel-casual-shoes</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.richhouseeg.com/product/burnt-brown-shoes</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.richhouseeg.com/product/brown-loafers</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.richhouseeg.com/product/black-formal-shoes</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.richhouseeg.com/product/slim-fit-3-piece-suit-olive</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.richhouseeg.com/product/navy-loafers</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.richhouseeg.com/product/brown-lace-up-shoes</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.richhouseeg.com/product/textured-black-formal-belt</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.richhouseeg.com/product/classic-black-leather-belt</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.richhouseeg.com/product/purple-graphic-cotton-t-shirt</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.richhouseeg.com/product/tobacco-three-piece-suit</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.richhouseeg.com/product/camel-double-breasted-suit</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.richhouseeg.com/product/light-grey-contrast-waistcoat-suit</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.richhouseeg.com/product/black-three-piece-suit</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.richhouseeg.com/product/black-suit-grey-waistcoat</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.richhouseeg.com/product/navy-pinstripe-double-breasted-suit</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://www.richhouseeg.com/ar/shop/winter-collection</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/shop/winter-collection"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/shop/winter-collection"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/shop/winter-collection"/>
   </url>
   <url>
     <loc>https://www.richhouseeg.com/product/light-grey-three-piece-suit</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/light-grey-three-piece-suit"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/light-grey-three-piece-suit"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/light-grey-three-piece-suit"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/light-grey-three-piece-suit</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/light-grey-three-piece-suit"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/light-grey-three-piece-suit"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/light-grey-three-piece-suit"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/navy-pinstripe-double-breasted-suit</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/navy-pinstripe-double-breasted-suit"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/navy-pinstripe-double-breasted-suit"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/navy-pinstripe-double-breasted-suit"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/navy-pinstripe-double-breasted-suit</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/navy-pinstripe-double-breasted-suit"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/navy-pinstripe-double-breasted-suit"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/navy-pinstripe-double-breasted-suit"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/black-suit-grey-waistcoat</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/black-suit-grey-waistcoat"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/black-suit-grey-waistcoat"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/black-suit-grey-waistcoat"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/black-suit-grey-waistcoat</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/black-suit-grey-waistcoat"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/black-suit-grey-waistcoat"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/black-suit-grey-waistcoat"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/textured-cobalt-blue-suit</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/textured-cobalt-blue-suit"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/textured-cobalt-blue-suit"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/textured-cobalt-blue-suit"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/textured-cobalt-blue-suit</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/textured-cobalt-blue-suit"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/textured-cobalt-blue-suit"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/textured-cobalt-blue-suit"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/black-three-piece-suit</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/black-three-piece-suit"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/black-three-piece-suit"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/black-three-piece-suit"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/black-three-piece-suit</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/black-three-piece-suit"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/black-three-piece-suit"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/black-three-piece-suit"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/light-grey-contrast-waistcoat-suit</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/light-grey-contrast-waistcoat-suit"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/light-grey-contrast-waistcoat-suit"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/light-grey-contrast-waistcoat-suit"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/light-grey-contrast-waistcoat-suit</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/light-grey-contrast-waistcoat-suit"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/light-grey-contrast-waistcoat-suit"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/light-grey-contrast-waistcoat-suit"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/camel-double-breasted-suit</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/camel-double-breasted-suit"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/camel-double-breasted-suit"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/camel-double-breasted-suit"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/camel-double-breasted-suit</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/camel-double-breasted-suit"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/camel-double-breasted-suit"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/camel-double-breasted-suit"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/tobacco-three-piece-suit</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/tobacco-three-piece-suit"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/tobacco-three-piece-suit"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/tobacco-three-piece-suit"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/tobacco-three-piece-suit</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/tobacco-three-piece-suit"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/tobacco-three-piece-suit"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/tobacco-three-piece-suit"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/purple-graphic-cotton-t-shirt</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/purple-graphic-cotton-t-shirt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/purple-graphic-cotton-t-shirt"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/purple-graphic-cotton-t-shirt"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/purple-graphic-cotton-t-shirt</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/purple-graphic-cotton-t-shirt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/purple-graphic-cotton-t-shirt"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/purple-graphic-cotton-t-shirt"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/classic-black-leather-belt</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/classic-black-leather-belt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/classic-black-leather-belt"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/classic-black-leather-belt"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/classic-black-leather-belt</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/classic-black-leather-belt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/classic-black-leather-belt"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/classic-black-leather-belt"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/textured-black-formal-belt</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/textured-black-formal-belt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/textured-black-formal-belt"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/textured-black-formal-belt"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/textured-black-formal-belt</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/textured-black-formal-belt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/textured-black-formal-belt"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/textured-black-formal-belt"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/brown-lace-up-shoes</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/brown-lace-up-shoes"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/brown-lace-up-shoes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/brown-lace-up-shoes"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/brown-lace-up-shoes</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/brown-lace-up-shoes"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/brown-lace-up-shoes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/brown-lace-up-shoes"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/navy-loafers</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/navy-loafers"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/navy-loafers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/navy-loafers"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/navy-loafers</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/navy-loafers"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/navy-loafers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/navy-loafers"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/slim-fit-3-piece-suit-olive</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/slim-fit-3-piece-suit-olive"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/slim-fit-3-piece-suit-olive"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/slim-fit-3-piece-suit-olive"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/slim-fit-3-piece-suit-olive</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/slim-fit-3-piece-suit-olive"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/slim-fit-3-piece-suit-olive"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/slim-fit-3-piece-suit-olive"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/black-formal-shoes</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/black-formal-shoes"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/black-formal-shoes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/black-formal-shoes"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/black-formal-shoes</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/black-formal-shoes"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/black-formal-shoes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/black-formal-shoes"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/brown-loafers</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/brown-loafers"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/brown-loafers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/brown-loafers"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/brown-loafers</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/brown-loafers"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/brown-loafers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/brown-loafers"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/burnt-brown-shoes</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/burnt-brown-shoes"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/burnt-brown-shoes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/burnt-brown-shoes"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/burnt-brown-shoes</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/burnt-brown-shoes"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/burnt-brown-shoes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/burnt-brown-shoes"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/camel-casual-shoes</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/camel-casual-shoes"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/camel-casual-shoes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/camel-casual-shoes"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/camel-casual-shoes</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/camel-casual-shoes"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/camel-casual-shoes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/camel-casual-shoes"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/classic-black-derby-shoes</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/classic-black-derby-shoes"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/classic-black-derby-shoes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/classic-black-derby-shoes"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/classic-black-derby-shoes</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/classic-black-derby-shoes"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/classic-black-derby-shoes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/classic-black-derby-shoes"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/brown-leather-half-boots</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/brown-leather-half-boots"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/brown-leather-half-boots"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/brown-leather-half-boots"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/brown-leather-half-boots</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/brown-leather-half-boots"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/brown-leather-half-boots"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/brown-leather-half-boots"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/brown-leather-loafers</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/brown-leather-loafers"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/brown-leather-loafers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/brown-leather-loafers"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/brown-leather-loafers</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/brown-leather-loafers"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/brown-leather-loafers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/brown-leather-loafers"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/light-grey-casual-blazer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/light-grey-casual-blazer"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/light-grey-casual-blazer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/light-grey-casual-blazer"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/light-grey-casual-blazer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/light-grey-casual-blazer"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/light-grey-casual-blazer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/light-grey-casual-blazer"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/white-luxury-tuxedo</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/white-luxury-tuxedo"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/white-luxury-tuxedo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/white-luxury-tuxedo"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/white-luxury-tuxedo</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/white-luxury-tuxedo"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/white-luxury-tuxedo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/white-luxury-tuxedo"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/classic-black-tie</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/classic-black-tie"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/classic-black-tie"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/classic-black-tie"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/classic-black-tie</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/classic-black-tie"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/classic-black-tie"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/classic-black-tie"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/grey-paisley-tie</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/grey-paisley-tie"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/grey-paisley-tie"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/grey-paisley-tie"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/grey-paisley-tie</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/grey-paisley-tie"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/grey-paisley-tie"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/grey-paisley-tie"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/light-grey-kids-suit</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/light-grey-kids-suit"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/light-grey-kids-suit"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/light-grey-kids-suit"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/light-grey-kids-suit</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/light-grey-kids-suit"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/light-grey-kids-suit"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/light-grey-kids-suit"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/kids-formal-wear</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/kids-formal-wear"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/kids-formal-wear"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/kids-formal-wear"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/kids-formal-wear</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/kids-formal-wear"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/kids-formal-wear"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/kids-formal-wear"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/black-velvet-tuxedo</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/black-velvet-tuxedo"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/black-velvet-tuxedo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/black-velvet-tuxedo"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/black-velvet-tuxedo</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/black-velvet-tuxedo"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/black-velvet-tuxedo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/black-velvet-tuxedo"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/light-grey-textured-blazer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/light-grey-textured-blazer"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/light-grey-textured-blazer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/light-grey-textured-blazer"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/light-grey-textured-blazer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/light-grey-textured-blazer"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/light-grey-textured-blazer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/light-grey-textured-blazer"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/beige-textured-blazer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/beige-textured-blazer"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/beige-textured-blazer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/beige-textured-blazer"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/beige-textured-blazer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/beige-textured-blazer"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/beige-textured-blazer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/beige-textured-blazer"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/navy-patterned-3-piece-suit</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/navy-patterned-3-piece-suit"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/navy-patterned-3-piece-suit"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/navy-patterned-3-piece-suit"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/navy-patterned-3-piece-suit</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/navy-patterned-3-piece-suit"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/navy-patterned-3-piece-suit"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/navy-patterned-3-piece-suit"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/pink-linen-blend-blazer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/pink-linen-blend-blazer"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/pink-linen-blend-blazer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/pink-linen-blend-blazer"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/pink-linen-blend-blazer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/pink-linen-blend-blazer"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/pink-linen-blend-blazer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/pink-linen-blend-blazer"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/linen-beige-patterned-suit</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/linen-beige-patterned-suit"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/linen-beige-patterned-suit"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/linen-beige-patterned-suit"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/linen-beige-patterned-suit</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/linen-beige-patterned-suit"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/linen-beige-patterned-suit"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/linen-beige-patterned-suit"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/charcoal-gray-3-piece-formal-suit</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/charcoal-gray-3-piece-formal-suit"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/charcoal-gray-3-piece-formal-suit"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/charcoal-gray-3-piece-formal-suit"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/charcoal-gray-3-piece-formal-suit</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/charcoal-gray-3-piece-formal-suit"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/charcoal-gray-3-piece-formal-suit"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/charcoal-gray-3-piece-formal-suit"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/camel-tan-3-piece-suit</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/camel-tan-3-piece-suit"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/camel-tan-3-piece-suit"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/camel-tan-3-piece-suit"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/camel-tan-3-piece-suit</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/camel-tan-3-piece-suit"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/camel-tan-3-piece-suit"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/camel-tan-3-piece-suit"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/forest-green-3-piece-suit</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/forest-green-3-piece-suit"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/forest-green-3-piece-suit"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/forest-green-3-piece-suit"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/forest-green-3-piece-suit</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/forest-green-3-piece-suit"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/forest-green-3-piece-suit"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/forest-green-3-piece-suit"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/royal-blue-textured-3-piece-suit</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/royal-blue-textured-3-piece-suit"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/royal-blue-textured-3-piece-suit"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/royal-blue-textured-3-piece-suit"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/royal-blue-textured-3-piece-suit</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/royal-blue-textured-3-piece-suit"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/royal-blue-textured-3-piece-suit"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/royal-blue-textured-3-piece-suit"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/white-tuxedo-blazer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/white-tuxedo-blazer"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/white-tuxedo-blazer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/white-tuxedo-blazer"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/white-tuxedo-blazer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/white-tuxedo-blazer"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/white-tuxedo-blazer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/white-tuxedo-blazer"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/black-patent-leather-loafers</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/black-patent-leather-loafers"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/black-patent-leather-loafers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/black-patent-leather-loafers"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/black-patent-leather-loafers</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/black-patent-leather-loafers"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/black-patent-leather-loafers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/black-patent-leather-loafers"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/black-velvet-horsebit-loafers</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/black-velvet-horsebit-loafers"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/black-velvet-horsebit-loafers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/black-velvet-horsebit-loafers"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/black-velvet-horsebit-loafers</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/black-velvet-horsebit-loafers"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/black-velvet-horsebit-loafers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/black-velvet-horsebit-loafers"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/burgundy-suede-loafers</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/burgundy-suede-loafers"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/burgundy-suede-loafers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/burgundy-suede-loafers"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/burgundy-suede-loafers</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/burgundy-suede-loafers"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/burgundy-suede-loafers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/burgundy-suede-loafers"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/black-patent-chunky-loafers</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/black-patent-chunky-loafers"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/black-patent-chunky-loafers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/black-patent-chunky-loafers"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/black-patent-chunky-loafers</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/black-patent-chunky-loafers"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/black-patent-chunky-loafers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/black-patent-chunky-loafers"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/cognac-brown-leather-loafers</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/cognac-brown-leather-loafers"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/cognac-brown-leather-loafers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/cognac-brown-leather-loafers"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/cognac-brown-leather-loafers</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/cognac-brown-leather-loafers"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/cognac-brown-leather-loafers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/cognac-brown-leather-loafers"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/olive-green-suede-loafers</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/olive-green-suede-loafers"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/olive-green-suede-loafers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/olive-green-suede-loafers"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/olive-green-suede-loafers</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/olive-green-suede-loafers"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/olive-green-suede-loafers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/olive-green-suede-loafers"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/dark-brown-leather-loafers</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/dark-brown-leather-loafers"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/dark-brown-leather-loafers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/dark-brown-leather-loafers"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/dark-brown-leather-loafers</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/dark-brown-leather-loafers"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/dark-brown-leather-loafers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/dark-brown-leather-loafers"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/brown-crocodile-texture-chain-loafer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/brown-crocodile-texture-chain-loafer"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/brown-crocodile-texture-chain-loafer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/brown-crocodile-texture-chain-loafer"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/brown-crocodile-texture-chain-loafer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/brown-crocodile-texture-chain-loafer"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/brown-crocodile-texture-chain-loafer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/brown-crocodile-texture-chain-loafer"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/black-patent-leather-metal-bit-loafers</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/black-patent-leather-metal-bit-loafers"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/black-patent-leather-metal-bit-loafers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/black-patent-leather-metal-bit-loafers"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/black-patent-leather-metal-bit-loafers</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/black-patent-leather-metal-bit-loafers"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/black-patent-leather-metal-bit-loafers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/black-patent-leather-metal-bit-loafers"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/men-s-black-patterned-slip-on-loafers</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/men-s-black-patterned-slip-on-loafers"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/men-s-black-patterned-slip-on-loafers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/men-s-black-patterned-slip-on-loafers"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/men-s-black-patterned-slip-on-loafers</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/men-s-black-patterned-slip-on-loafers"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/men-s-black-patterned-slip-on-loafers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/men-s-black-patterned-slip-on-loafers"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/men-s-black-patent-leather-classic-loafers</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/men-s-black-patent-leather-classic-loafers"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/men-s-black-patent-leather-classic-loafers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/men-s-black-patent-leather-classic-loafers"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/men-s-black-patent-leather-classic-loafers</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/men-s-black-patent-leather-classic-loafers"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/men-s-black-patent-leather-classic-loafers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/men-s-black-patent-leather-classic-loafers"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/men-s-black-patent-leather-chunky-loafers</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/men-s-black-patent-leather-chunky-loafers"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/men-s-black-patent-leather-chunky-loafers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/men-s-black-patent-leather-chunky-loafers"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/men-s-black-patent-leather-chunky-loafers</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/men-s-black-patent-leather-chunky-loafers"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/men-s-black-patent-leather-chunky-loafers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/men-s-black-patent-leather-chunky-loafers"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/men-s-black-patent-leather-metal-bit-loafers</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/men-s-black-patent-leather-metal-bit-loafers"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/men-s-black-patent-leather-metal-bit-loafers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/men-s-black-patent-leather-metal-bit-loafers"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/men-s-black-patent-leather-metal-bit-loafers</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/men-s-black-patent-leather-metal-bit-loafers"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/men-s-black-patent-leather-metal-bit-loafers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/men-s-black-patent-leather-metal-bit-loafers"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/men-s-black-textured-tassel-loafers</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/men-s-black-textured-tassel-loafers"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/men-s-black-textured-tassel-loafers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/men-s-black-textured-tassel-loafers"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/men-s-black-textured-tassel-loafers</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/men-s-black-textured-tassel-loafers"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/men-s-black-textured-tassel-loafers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/men-s-black-textured-tassel-loafers"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/black-contrast-trim-three-piece-tuxedo</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/black-contrast-trim-three-piece-tuxedo"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/black-contrast-trim-three-piece-tuxedo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/black-contrast-trim-three-piece-tuxedo"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/black-contrast-trim-three-piece-tuxedo</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/black-contrast-trim-three-piece-tuxedo"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/black-contrast-trim-three-piece-tuxedo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/black-contrast-trim-three-piece-tuxedo"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/ivory-and-blue-kids-three-piece-suit</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/ivory-and-blue-kids-three-piece-suit"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/ivory-and-blue-kids-three-piece-suit"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/ivory-and-blue-kids-three-piece-suit"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/ivory-and-blue-kids-three-piece-suit</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/ivory-and-blue-kids-three-piece-suit"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/ivory-and-blue-kids-three-piece-suit"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/ivory-and-blue-kids-three-piece-suit"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/beige-three-piece-suit-with-contrast-waistcoat</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/beige-three-piece-suit-with-contrast-waistcoat"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/beige-three-piece-suit-with-contrast-waistcoat"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/beige-three-piece-suit-with-contrast-waistcoat"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/beige-three-piece-suit-with-contrast-waistcoat</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/beige-three-piece-suit-with-contrast-waistcoat"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/beige-three-piece-suit-with-contrast-waistcoat"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/beige-three-piece-suit-with-contrast-waistcoat"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/ivory-tuxedo-with-double-stripe-lapels</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/ivory-tuxedo-with-double-stripe-lapels"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/ivory-tuxedo-with-double-stripe-lapels"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/ivory-tuxedo-with-double-stripe-lapels"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/ivory-tuxedo-with-double-stripe-lapels</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/ivory-tuxedo-with-double-stripe-lapels"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/ivory-tuxedo-with-double-stripe-lapels"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/ivory-tuxedo-with-double-stripe-lapels"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/ivory-three-piece-tuxedo-with-black-shawl-lapel</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/ivory-three-piece-tuxedo-with-black-shawl-lapel"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/ivory-three-piece-tuxedo-with-black-shawl-lapel"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/ivory-three-piece-tuxedo-with-black-shawl-lapel"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/ivory-three-piece-tuxedo-with-black-shawl-lapel</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/ivory-three-piece-tuxedo-with-black-shawl-lapel"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/ivory-three-piece-tuxedo-with-black-shawl-lapel"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/ivory-three-piece-tuxedo-with-black-shawl-lapel"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/charcoal-shawl-lapel-three-piece-tuxedo</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/charcoal-shawl-lapel-three-piece-tuxedo"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/charcoal-shawl-lapel-three-piece-tuxedo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/charcoal-shawl-lapel-three-piece-tuxedo"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/charcoal-shawl-lapel-three-piece-tuxedo</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/charcoal-shawl-lapel-three-piece-tuxedo"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/charcoal-shawl-lapel-three-piece-tuxedo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/charcoal-shawl-lapel-three-piece-tuxedo"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/black-tuxedo-with-textured-grey-shawl-collar</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/black-tuxedo-with-textured-grey-shawl-collar"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/black-tuxedo-with-textured-grey-shawl-collar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/black-tuxedo-with-textured-grey-shawl-collar"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/black-tuxedo-with-textured-grey-shawl-collar</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/black-tuxedo-with-textured-grey-shawl-collar"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/black-tuxedo-with-textured-grey-shawl-collar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/black-tuxedo-with-textured-grey-shawl-collar"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/ivory-double-stripe-tuxedo-with-black-trousers</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/ivory-double-stripe-tuxedo-with-black-trousers"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/ivory-double-stripe-tuxedo-with-black-trousers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/ivory-double-stripe-tuxedo-with-black-trousers"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/ivory-double-stripe-tuxedo-with-black-trousers</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/ivory-double-stripe-tuxedo-with-black-trousers"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/ivory-double-stripe-tuxedo-with-black-trousers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/ivory-double-stripe-tuxedo-with-black-trousers"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/ivory-tuxedo-with-double-breasted-waistcoat-and-black-trousers</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/ivory-tuxedo-with-double-breasted-waistcoat-and-black-trousers"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/ivory-tuxedo-with-double-breasted-waistcoat-and-black-trousers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/ivory-tuxedo-with-double-breasted-waistcoat-and-black-trousers"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/ivory-tuxedo-with-double-breasted-waistcoat-and-black-trousers</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/ivory-tuxedo-with-double-breasted-waistcoat-and-black-trousers"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/ivory-tuxedo-with-double-breasted-waistcoat-and-black-trousers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/ivory-tuxedo-with-double-breasted-waistcoat-and-black-trousers"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/black-contrast-lapel-tuxedo-with-crossover-waistcoat</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/black-contrast-lapel-tuxedo-with-crossover-waistcoat"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/black-contrast-lapel-tuxedo-with-crossover-waistcoat"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/black-contrast-lapel-tuxedo-with-crossover-waistcoat"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/black-contrast-lapel-tuxedo-with-crossover-waistcoat</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/black-contrast-lapel-tuxedo-with-crossover-waistcoat"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/black-contrast-lapel-tuxedo-with-crossover-waistcoat"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/black-contrast-lapel-tuxedo-with-crossover-waistcoat"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/ivory-kids-tuxedo-with-black-lapels-and-contrast-cuffs</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/ivory-kids-tuxedo-with-black-lapels-and-contrast-cuffs"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/ivory-kids-tuxedo-with-black-lapels-and-contrast-cuffs"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/ivory-kids-tuxedo-with-black-lapels-and-contrast-cuffs"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/ivory-kids-tuxedo-with-black-lapels-and-contrast-cuffs</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/ivory-kids-tuxedo-with-black-lapels-and-contrast-cuffs"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/ivory-kids-tuxedo-with-black-lapels-and-contrast-cuffs"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/ivory-kids-tuxedo-with-black-lapels-and-contrast-cuffs"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/ivory-kids-shawl-lapel-three-piece-tuxedo</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/ivory-kids-shawl-lapel-three-piece-tuxedo"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/ivory-kids-shawl-lapel-three-piece-tuxedo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/ivory-kids-shawl-lapel-three-piece-tuxedo"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/ivory-kids-shawl-lapel-three-piece-tuxedo</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/ivory-kids-shawl-lapel-three-piece-tuxedo"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/ivory-kids-shawl-lapel-three-piece-tuxedo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/ivory-kids-shawl-lapel-three-piece-tuxedo"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/black-kids-shawl-lapel-three-piece-tuxedo</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/black-kids-shawl-lapel-three-piece-tuxedo"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/black-kids-shawl-lapel-three-piece-tuxedo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/black-kids-shawl-lapel-three-piece-tuxedo"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/black-kids-shawl-lapel-three-piece-tuxedo</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/black-kids-shawl-lapel-three-piece-tuxedo"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/black-kids-shawl-lapel-three-piece-tuxedo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/black-kids-shawl-lapel-three-piece-tuxedo"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/contrast-trim-marl-zip-jacket</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/contrast-trim-marl-zip-jacket"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/contrast-trim-marl-zip-jacket"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/contrast-trim-marl-zip-jacket"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/contrast-trim-marl-zip-jacket</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/contrast-trim-marl-zip-jacket"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/contrast-trim-marl-zip-jacket"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/contrast-trim-marl-zip-jacket"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/ribbed-raglan-crew-sweater</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/ribbed-raglan-crew-sweater"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/ribbed-raglan-crew-sweater"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/ribbed-raglan-crew-sweater"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/ribbed-raglan-crew-sweater</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/ribbed-raglan-crew-sweater"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/ribbed-raglan-crew-sweater"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/ribbed-raglan-crew-sweater"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/piped-raglan-hoodie</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/piped-raglan-hoodie"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/piped-raglan-hoodie"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/piped-raglan-hoodie"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/piped-raglan-hoodie</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/piped-raglan-hoodie"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/piped-raglan-hoodie"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/piped-raglan-hoodie"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/embroidered-collared-zip-jacket</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/embroidered-collared-zip-jacket"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/embroidered-collared-zip-jacket"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/embroidered-collared-zip-jacket"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/embroidered-collared-zip-jacket</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/embroidered-collared-zip-jacket"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/embroidered-collared-zip-jacket"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/embroidered-collared-zip-jacket"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/contrast-collar-ribbed-polo-sweater</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/contrast-collar-ribbed-polo-sweater"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/contrast-collar-ribbed-polo-sweater"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/contrast-collar-ribbed-polo-sweater"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/contrast-collar-ribbed-polo-sweater</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/contrast-collar-ribbed-polo-sweater"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/contrast-collar-ribbed-polo-sweater"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/contrast-collar-ribbed-polo-sweater"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/textured-stand-collar-zip-jacket</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/textured-stand-collar-zip-jacket"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/textured-stand-collar-zip-jacket"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/textured-stand-collar-zip-jacket"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/textured-stand-collar-zip-jacket</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/textured-stand-collar-zip-jacket"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/textured-stand-collar-zip-jacket"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/textured-stand-collar-zip-jacket"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/washed-flap-pocket-jacket</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/washed-flap-pocket-jacket"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/washed-flap-pocket-jacket"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/washed-flap-pocket-jacket"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/washed-flap-pocket-jacket</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/washed-flap-pocket-jacket"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/washed-flap-pocket-jacket"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/washed-flap-pocket-jacket"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/chenille-quarter-zip-sweater</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/chenille-quarter-zip-sweater"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/chenille-quarter-zip-sweater"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/chenille-quarter-zip-sweater"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/chenille-quarter-zip-sweater</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/chenille-quarter-zip-sweater"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/chenille-quarter-zip-sweater"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/chenille-quarter-zip-sweater"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/velour-half-zip-pullover</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/velour-half-zip-pullover"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/velour-half-zip-pullover"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/velour-half-zip-pullover"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/velour-half-zip-pullover</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/velour-half-zip-pullover"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/velour-half-zip-pullover"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/velour-half-zip-pullover"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/painted-waffle-henley</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/painted-waffle-henley"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/painted-waffle-henley"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/painted-waffle-henley"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/painted-waffle-henley</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/painted-waffle-henley"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/painted-waffle-henley"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/painted-waffle-henley"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/marl-knit-placket-zip-jacket</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/marl-knit-placket-zip-jacket"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/marl-knit-placket-zip-jacket"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/marl-knit-placket-zip-jacket"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/marl-knit-placket-zip-jacket</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/marl-knit-placket-zip-jacket"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/marl-knit-placket-zip-jacket"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/marl-knit-placket-zip-jacket"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/diagonal-stripe-collared-zip-jacket</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/diagonal-stripe-collared-zip-jacket"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/diagonal-stripe-collared-zip-jacket"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/diagonal-stripe-collared-zip-jacket"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/diagonal-stripe-collared-zip-jacket</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/diagonal-stripe-collared-zip-jacket"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/diagonal-stripe-collared-zip-jacket"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/diagonal-stripe-collared-zip-jacket"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/product/contrast-placket-button-jacket</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/contrast-placket-button-jacket"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/contrast-placket-button-jacket"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/contrast-placket-button-jacket"/>
+  </url>
+  <url>
+    <loc>https://www.richhouseeg.com/ar/product/contrast-placket-button-jacket</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.richhouseeg.com/product/contrast-placket-button-jacket"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.richhouseeg.com/ar/product/contrast-placket-button-jacket"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.richhouseeg.com/product/contrast-placket-button-jacket"/>
   </url>
 </urlset>
