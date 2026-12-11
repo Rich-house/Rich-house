@@ -1,142 +1,157 @@
-<section class="admin-page">
+<section class="admin-page overview">
   <header class="admin-page__header">
     <div>
       <p class="admin-page__eyebrow">Overview</p>
-      <h1>Catalog management</h1>
-      <p class="admin-page__intro">Track inventory health, current offers, and recent catalog updates.</p>
+      <h1>Catalogue at a glance</h1>
+      <p class="admin-page__intro">Stock health, live offers and the latest catalogue changes.</p>
     </div>
 
-    <button class="admin-page__ghost-button" type="button" (click)="loadSummary()">Refresh</button>
+    <nav class="admin-page__header-actions" aria-label="Quick actions">
+      <a class="admin-page__primary-button" routerLink="/dashboard/add-product"><i class="bi bi-plus-lg" aria-hidden="true"></i>Add product</a>
+      <a class="admin-page__ghost-button" routerLink="/dashboard/add-offer"><i class="bi bi-percent" aria-hidden="true"></i>Create offer</a>
+      <a class="admin-page__ghost-button" routerLink="/dashboard/add-category"><i class="bi bi-grid" aria-hidden="true"></i>Add category</a>
+    </nav>
   </header>
 
-  <nav class="overview-actions" aria-label="Quick actions">
-    <a class="overview-action" routerLink="/dashboard/add-product"><i class="bi bi-plus-lg" aria-hidden="true"></i>Add product</a>
-    <a class="overview-action" routerLink="/dashboard/add-offer"><i class="bi bi-percent" aria-hidden="true"></i>Create offer</a>
-    <a class="overview-action" routerLink="/dashboard/add-category"><i class="bi bi-grid" aria-hidden="true"></i>Add category</a>
-    <a class="overview-action" href="/" target="_blank" rel="noopener"><i class="bi bi-arrow-up-right" aria-hidden="true"></i>View storefront<span class="visually-hidden"> (opens in a new tab)</span></a>
-  </nav>
-
-  <div class="overview-stats" *ngIf="loading" aria-busy="true">
-    <span class="visually-hidden" role="status">Loading dashboard overview...</span>
-    <div class="overview-stat-card overview-skeleton" *ngFor="let item of skeletonCards" aria-hidden="true">
-      <span class="overview-skeleton__line"></span>
-      <span class="overview-skeleton__value"></span>
+  <!-- Loading: same shape as the figures, so nothing jumps when they arrive. -->
+  <div class="overview-metrics" *ngIf="loading" aria-busy="true">
+    <span class="visually-hidden" role="status">Loading the overview…</span>
+    <div class="overview-group" *ngFor="let group of [4, 3]" aria-hidden="true">
+      <span class="admin-skeleton overview-skeleton__title"></span>
+      <div class="overview-group__grid">
+        <div class="overview-metric" *ngFor="let item of skeletonCards.slice(0, group)">
+          <span class="admin-skeleton overview-skeleton__label"></span>
+          <span class="admin-skeleton overview-skeleton__value"></span>
+        </div>
+      </div>
     </div>
   </div>
 
-  <div class="admin-state-card admin-state-card--error" *ngIf="!loading && errorMessage">
-    <h2>Overview unavailable</h2>
+  <div class="admin-state-card admin-state-card--error" *ngIf="!loading && errorMessage" role="alert">
+    <h2>The overview could not be loaded</h2>
     <p>{{ errorMessage }}</p>
-    <button class="admin-page__ghost-button" type="button" (click)="loadSummary()">Retry</button>
+    <button class="admin-page__ghost-button" type="button" (click)="loadSummary()">Try again</button>
   </div>
 
   <ng-container *ngIf="!loading && summary">
-    <div class="overview-stats">
-      <a class="overview-stat-card overview-stat-card--link" [routerLink]="'/dashboard/products'">
-        <span>Total products</span>
-        <strong>{{ summary.totalProducts }}</strong>
-        <i class="bi bi-arrow-right overview-stat-card__go" aria-hidden="true"></i>
-      </a>
-      <a class="overview-stat-card overview-stat-card--link" [routerLink]="'/dashboard/products'" [queryParams]="{ status: 'active' }">
-        <span>Active products</span>
-        <strong>{{ summary.activeProducts }}</strong>
-        <i class="bi bi-arrow-right overview-stat-card__go" aria-hidden="true"></i>
-      </a>
-      <a class="overview-stat-card overview-stat-card--link" [routerLink]="'/dashboard/products'" [queryParams]="{ status: 'inactive' }">
-        <span>Inactive products</span>
-        <strong>{{ summary.inactiveProducts }}</strong>
-        <i class="bi bi-arrow-right overview-stat-card__go" aria-hidden="true"></i>
-      </a>
-      <a class="overview-stat-card overview-stat-card--link" [routerLink]="'/dashboard/categories'">
-        <span>Total categories</span>
-        <strong>{{ summary.totalCategories }}</strong>
-        <i class="bi bi-arrow-right overview-stat-card__go" aria-hidden="true"></i>
-      </a>
-      <a class="overview-stat-card overview-stat-card--link" [routerLink]="'/dashboard/offers'">
-        <span>Active campaign offers</span>
-        <strong>{{ summary.activeOffers }}</strong>
-        <i class="bi bi-arrow-right overview-stat-card__go" aria-hidden="true"></i>
-      </a>
-      <article class="overview-stat-card">
-        <span>Active product discounts</span>
-        <strong>{{ summary.activeProductDiscounts }}</strong>
-      </article>
-      <a class="overview-stat-card overview-stat-card--link" [routerLink]="'/dashboard/products'" [queryParams]="{ lowStock: '1' }">
-        <span>Low-stock products</span>
-        <strong>{{ summary.lowStockProducts }}</strong>
-        <i class="bi bi-arrow-right overview-stat-card__go" aria-hidden="true"></i>
-      </a>
-    </div>
-
-    <div class="overview-grid">
-      <section class="overview-panel">
-        <div class="overview-panel__header">
-          <h2>Recent products</h2>
-          <span>{{ summary.recentProducts.length }}</span>
+    <div class="overview-metrics">
+      <section class="overview-group" *ngFor="let group of metricGroups" [attr.aria-label]="group.title">
+        <h2 class="overview-group__title">{{ group.title }}</h2>
+        <div class="overview-group__grid">
+          <ng-container *ngFor="let metric of group.metrics">
+            <a
+              *ngIf="metric.link; else plainMetric"
+              class="overview-metric overview-metric--link"
+              [class.overview-metric--warning]="metric.tone === 'warning'"
+              [routerLink]="metric.link"
+              [queryParams]="metric.queryParams ?? null"
+              [attr.title]="metric.hint ?? null">
+              <span class="overview-metric__label">{{ metric.label }}</span>
+              <strong class="overview-metric__value">{{ metric.value }}</strong>
+              <i class="bi bi-arrow-right overview-metric__go" aria-hidden="true"></i>
+            </a>
+            <ng-template #plainMetric>
+              <div class="overview-metric" [attr.title]="metric.hint ?? null">
+                <span class="overview-metric__label">{{ metric.label }}</span>
+                <strong class="overview-metric__value">{{ metric.value }}</strong>
+              </div>
+            </ng-template>
+          </ng-container>
         </div>
-
-        <div class="overview-empty" *ngIf="summary.recentProducts.length === 0">
-          No products have been added yet.
-        </div>
-
-        <article class="overview-recent-item" *ngFor="let item of summary.recentProducts; trackBy: trackByRecentId">
-          <img [src]="resolveImage(item.imageUrl)" [alt]="item.title" width="64" height="64" />
-          <div>
-            <h3>{{ item.title }}</h3>
-            <p>{{ item.subtitle || 'Product' }}</p>
-            <span>{{ item.status }} • {{ item.createdAt | date:'mediumDate' }}</span>
-          </div>
-        </article>
-      </section>
-
-      <section class="overview-panel">
-        <div class="overview-panel__header">
-          <h2>Recent campaign offers</h2>
-          <span>{{ summary.recentOffers.length }}</span>
-        </div>
-
-        <div class="overview-empty" *ngIf="summary.recentOffers.length === 0">
-          No campaign offers have been created yet.
-        </div>
-
-        <article class="overview-recent-item" *ngFor="let item of summary.recentOffers; trackBy: trackByRecentId">
-          <img [src]="resolveImage(item.imageUrl)" [alt]="item.title" width="64" height="64" />
-          <div>
-            <h3>{{ item.title }}</h3>
-            <p>{{ item.subtitle || 'Offer' }}</p>
-            <span>{{ item.status }} • {{ item.createdAt | date:'mediumDate' }}</span>
-          </div>
-        </article>
       </section>
     </div>
 
-    <section class="overview-panel overview-status" aria-labelledby="overview-status-title">
-      <div class="overview-panel__header">
-        <h2 id="overview-status-title">Search, feeds and tracking</h2>
+    <div class="overview-layout">
+      <section class="admin-panel overview-panel overview-panel--wide" aria-labelledby="recent-products-title">
+        <div class="overview-panel__header">
+          <h2 id="recent-products-title">Recently added products</h2>
+          <a class="overview-panel__link admin-text-link" routerLink="/dashboard/products">All products</a>
+        </div>
+
+        <p class="overview-empty" *ngIf="summary.recentProducts.length === 0">No products yet. Add the first one to start the catalogue.</p>
+
+        <ul class="overview-list" *ngIf="summary.recentProducts.length > 0">
+          <li *ngFor="let item of summary.recentProducts; trackBy: trackByRecentId">
+            <a class="overview-item" [routerLink]="['/dashboard/edit-product', item.id]">
+              <img
+                [src]="thumb(item.imageUrl)"
+                [attr.srcset]="thumbSrcset(item.imageUrl) || null"
+                sizes="52px"
+                alt=""
+                width="52"
+                height="52"
+                loading="lazy"
+                decoding="async" />
+              <span class="overview-item__text">
+                <strong>{{ item.title }}</strong>
+                <span>{{ item.subtitle || 'Uncategorised' }}</span>
+              </span>
+              <span class="overview-item__meta">
+                <span class="admin-badge" [class.admin-badge--muted]="item.status !== 'Active'">{{ item.status }}</span>
+                <time [attr.datetime]="item.createdAt">{{ item.createdAt | date: 'd MMM' }}</time>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <div class="overview-side">
+        <section class="admin-panel overview-panel" aria-labelledby="recent-offers-title">
+          <div class="overview-panel__header">
+            <h2 id="recent-offers-title">Campaign offers</h2>
+            <a class="overview-panel__link admin-text-link" routerLink="/dashboard/offers">Manage</a>
+          </div>
+
+          <p class="overview-empty" *ngIf="summary.recentOffers.length === 0">
+            No campaign offers yet.
+            <a routerLink="/dashboard/add-offer">Create one</a>
+          </p>
+
+          <ul class="overview-list" *ngIf="summary.recentOffers.length > 0">
+            <li *ngFor="let item of summary.recentOffers; trackBy: trackByRecentId">
+              <a class="overview-item" [routerLink]="['/dashboard/edit-offer', item.id]">
+                <span class="overview-item__text">
+                  <strong>{{ item.title }}</strong>
+                  <span>{{ item.subtitle }}</span>
+                </span>
+                <span class="overview-item__meta">
+                  <span class="admin-badge" [class.admin-badge--muted]="item.status !== 'Active'">{{ item.status }}</span>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </section>
+
+        <section class="admin-panel overview-panel overview-status" aria-labelledby="overview-status-title">
+          <div class="overview-panel__header">
+            <h2 id="overview-status-title">Search &amp; feeds</h2>
+          </div>
+          <ul class="overview-status__list">
+            <li>
+              <span class="overview-status__name">Sitemap</span>
+              <span class="overview-status__value">English &amp; Arabic</span>
+              <a href="/sitemap.xml" target="_blank" rel="noopener" aria-label="Open the sitemap (new tab)"><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+            </li>
+            <li>
+              <span class="overview-status__name">Google Merchant feed</span>
+              <span class="overview-status__value">{{ feedItems !== null ? feedItems + ' products' : 'Published' }}</span>
+              <a href="/feeds/google-merchant.xml" target="_blank" rel="noopener" aria-label="Open the Google Merchant feed (new tab)"><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+            </li>
+            <li>
+              <span class="overview-status__name">Meta catalogue feed</span>
+              <span class="overview-status__value">{{ feedItems !== null ? feedItems + ' products' : 'Published' }}</span>
+              <a href="/feeds/meta-catalog.xml" target="_blank" rel="noopener" aria-label="Open the Meta catalogue feed (new tab)"><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+            </li>
+            <li>
+              <span class="overview-status__name">Ad tracking</span>
+              <span class="admin-badge" [class.admin-badge--muted]="liveIntegrations === 0">
+                {{ liveIntegrations === 0 ? 'Off · not configured' : liveIntegrations + ' of ' + trackingStatus.length + ' on' }}
+              </span>
+            </li>
+          </ul>
+          <p class="overview-status__note">Pages and feeds refresh automatically when the catalogue changes.</p>
+        </section>
       </div>
-      <ul class="overview-status__list">
-        <li>
-          <span>Sitemap (English and Arabic)</span>
-          <a href="/sitemap.xml" target="_blank" rel="noopener">Open<span class="visually-hidden"> sitemap in a new tab</span></a>
-        </li>
-        <li>
-          <span>Google Merchant Center feed <em *ngIf="feedItems !== null">{{ feedItems }} products</em></span>
-          <a href="/feeds/google-merchant.xml" target="_blank" rel="noopener">Open<span class="visually-hidden"> Google feed in a new tab</span></a>
-        </li>
-        <li>
-          <span>Meta catalogue feed</span>
-          <a href="/feeds/meta-catalog.xml" target="_blank" rel="noopener">Open<span class="visually-hidden"> Meta feed in a new tab</span></a>
-        </li>
-        <li *ngFor="let integration of trackingStatus">
-          <span>{{ integration.name }}</span>
-          <span class="admin-badge" [class.admin-badge--muted]="!(integration.configured && integration.enabled)">
-            {{ integration.configured ? (integration.enabled ? 'Active' : 'Configured, off') : 'Not configured' }}
-          </span>
-        </li>
-      </ul>
-      <p class="overview-status__note">
-        Tracking stays off until account IDs are added. Sales and order figures will appear here once website orders are recorded.
-      </p>
-    </section>
+    </div>
   </ng-container>
 </section>
