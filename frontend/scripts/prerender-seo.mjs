@@ -171,7 +171,8 @@ function render(page) {
     `<title>${esc(page.title)}</title>`,
     meta('name', 'description', page.description),
     meta('name', 'robots', robots),
-    `<link rel="canonical" href="${esc(url)}" />`,
+    // A noindex page (404, app shell) names no canonical: the app sets the real one after boot.
+    ...(robots.startsWith('noindex') ? [] : [`<link rel="canonical" href="${esc(url)}" />`]),
     ...(robots.startsWith('noindex')
       ? []
       : [

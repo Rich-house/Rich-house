@@ -52,7 +52,7 @@
   @case ('ready') {
     <!-- Categories -->
     @if (gridCategories().length) {
-      <section class="rh-section" aria-labelledby="cats-title">
+      <section class="rh-section" aria-labelledby="cats-title" appReveal>
         <div class="rh-wrap">
           <div class="rh-head">
             <div>
@@ -95,7 +95,7 @@
 
     <!-- Winter Collection feature -->
     @if (winterCategory(); as winter) {
-      <section class="winter rh-section--ink" aria-labelledby="winter-title">
+      <section class="winter rh-section--ink" aria-labelledby="winter-title" appReveal>
         <div class="winter__media">
           <img
             src="assets/editorial/winter-jacket-741.webp"
@@ -121,7 +121,7 @@
 
     <!-- Featured -->
     @if (featured().length) {
-      <section class="rh-section" aria-labelledby="featured-title">
+      <section class="rh-section" aria-labelledby="featured-title" appReveal>
         <div class="rh-wrap">
           <div class="rh-head">
             <div>
@@ -143,7 +143,7 @@
     }
 
     <!-- Editorial -->
-    <section class="editorial rh-section rh-section--paper" aria-labelledby="editorial-title">
+    <section class="editorial rh-section rh-section--paper" aria-labelledby="editorial-title" appReveal>
       <div class="rh-wrap editorial__grid">
         <figure class="editorial__fig editorial__fig--a">
           <img
@@ -192,7 +192,7 @@
 
     <!-- Product rails -->
     @for (rail of rails(); track rail.id) {
-      <section class="rh-section rail" [attr.aria-labelledby]="'rail-' + rail.id">
+      <section class="rh-section rail" [attr.aria-labelledby]="'rail-' + rail.id" appReveal>
         <div class="rh-wrap">
           <div class="rh-head">
             <div>
@@ -232,7 +232,7 @@
 }
 
 <!-- Stores -->
-<section class="stores rh-section rh-section--sand" aria-labelledby="stores-title">
+<section class="stores rh-section rh-section--sand" aria-labelledby="stores-title" appReveal>
   <div class="rh-wrap">
     <div class="rh-head">
       <div>
@@ -267,7 +267,7 @@
 
 <!-- WhatsApp help -->
 @if (whatsAppUrl) {
-  <section class="assist rh-section--tight" aria-labelledby="assist-title">
+  <section class="assist rh-section--tight" aria-labelledby="assist-title" appReveal>
     <div class="rh-wrap assist__inner">
       <div>
         <h2 id="assist-title" class="assist__title">{{ 'home.whatsappTitle' | t }}</h2>
