@@ -651,6 +651,12 @@ main {
   --rh-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --rh-dur: 220ms;
   --rh-dur-slow: 520ms;
+  /* Motion scale: micro 160, control 220, product 300, drawer 300, reveal 480. */
+  --rh-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --rh-dur-micro: 160ms;
+  --rh-dur-product: 300ms;
+  --rh-dur-drawer: 300ms;
+  --rh-dur-reveal: 480ms;
 
   /* Re-map shared tokens inside the storefront */
   --rh-color-text: var(--rh-ink);
@@ -1323,4 +1329,33 @@ html:has(.app-shell.rh-store) {
  */
 html:not(.rh-lang-ar) .rh-lang-label {
   font-family: 'Segoe UI', 'SF Arabic', 'Geeza Pro', 'Noto Sans Arabic', Tahoma, sans-serif;
+}
+
+/* One-time scroll entrance (RevealDirective). Only applied by script to content below the fold. */
+.rh-reveal {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity var(--rh-dur-reveal, 480ms) var(--rh-ease-out, ease-out) var(--rh-reveal-delay, 0ms),
+    transform var(--rh-dur-reveal, 480ms) var(--rh-ease-out, ease-out) var(--rh-reveal-delay, 0ms);
+}
+
+.rh-reveal.rh-reveal--in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rh-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+@media print {
+  .rh-reveal {
+    opacity: 1;
+    transform: none;
+  }
 }

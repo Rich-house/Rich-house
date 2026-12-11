@@ -54,9 +54,10 @@ interface ProductRail {
 const WINTER_SLUG_PATTERN = /winter/i;
 
 import { PAGE_SEO } from '../../../core/config/locale-seo';
+import { RevealDirective } from '../../../shared/directives/reveal.directive';
 @Component({
   selector: 'app-home',
-  imports: [
+  imports: [RevealDirective, 
     RouterLink,
     ProductCardComponent,
     ImageFallbackDirective,
