@@ -53,6 +53,7 @@ interface ProductRail {
 
 const WINTER_SLUG_PATTERN = /winter/i;
 
+import { PAGE_SEO } from '../../../core/config/locale-seo';
 @Component({
   selector: 'app-home',
   imports: [
@@ -258,7 +259,8 @@ export class Home {
 
         this.state.set('ready');
         this.seoService.setPageSeo({
-          title: richHouseBrand.homeTitle,
+          title: PAGE_SEO.home.en.title,
+          ar: PAGE_SEO.home.ar,
           description:
             "RICH HOUSE: men's suits, wedding suits, blazers and formalwear, tailored for every occasion. Visit our stores in Nasr City and Mohandessin or order via WhatsApp.",
           keywords: richHouseBrand.defaultKeywords,

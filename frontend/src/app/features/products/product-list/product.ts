@@ -12,7 +12,6 @@ import { ActivatedRoute, NavigationEnd, Router, RouterModule } from '@angular/ro
 import { combineLatest, filter } from 'rxjs';
 import { ProductsService } from '../../../core/services/product';
 import {
-  buildCategoryTitle,
   richHouseBrand,
 } from '../../../core/config/site-settings.config';
 import { SeoService } from '../../../core/services/seo.service';
@@ -32,6 +31,7 @@ interface FilterChip {
 
 type CatalogMode = 'shop' | 'offers';
 
+import { PAGE_SEO, categorySeo } from '../../../core/config/locale-seo';
 @Component({
   selector: 'app-product',
   standalone: true,
@@ -412,7 +412,8 @@ export class Product {
           { name: 'Offers', path: '/offers' },
         ],
         image: this.products[0]?.imageUrls[0] ?? null,
-        url: this.router.url,
+        url: this.listingUrl,
+        ar: PAGE_SEO.offers.ar,
       });
       return;
     }
@@ -420,6 +421,7 @@ export class Product {
     if (this.unknownCategory) {
       this.seoService.setPageSeo({
         title: `Category not found | ${richHouseBrand.name}`,
+        ar: { title: 'القسم غير متاح | ريتش هاوس' },
         robots: 'noindex,follow',
         url: this.router.url,
       });
@@ -428,12 +430,8 @@ export class Product {
 
     if (this.selectedCategory) {
       this.seoService.setPageSeo({
-        title: buildCategoryTitle(
-          this.selectedCategory.seoTitle?.trim() || this.selectedCategory.name,
-        ),
-        description:
-          this.selectedCategory.seoDescription?.trim() ||
-          `Browse the Rich House ${this.selectedCategory.name} selection, curated for premium menswear and formalwear shopping.`,
+        ...categorySeo(this.selectedCategory, 'en'),
+        ar: categorySeo(this.selectedCategory, 'ar'),
         keywords: [
           this.selectedCategory.name,
           `${this.selectedCategory.name} ${richHouseBrand.name}`,
@@ -451,7 +449,7 @@ export class Product {
           },
         ],
         image: this.selectedCategory.imageUrl ?? this.products[0]?.imageUrls[0] ?? null,
-        url: this.router.url,
+        url: this.listingUrl,
       });
       return;
     }
@@ -484,8 +482,19 @@ export class Product {
         { name: 'Shop', path: '/shop' },
       ],
       image: this.products[0]?.imageUrls[0] ?? null,
-      url: this.router.url,
+      url: this.listingUrl,
+      ar: this.filters.search
+        ? { title: `بحث: ${this.filters.search.trim()} | ريتش هاوس`, description: PAGE_SEO.shop.ar.description }
+        : PAGE_SEO.shop.ar,
+      // Internal search results are not landing pages.
+      robots: this.filters.search ? 'noindex,follow' : undefined,
     });
+  }
+
+  /** Canonical for a listing: filters and sorting are variations of the same page; pages are not. */
+  private get listingUrl(): string {
+    const path = this.router.url.split(/[?#]/)[0];
+    return this.filters.page > 1 ? `${path}?page=${this.filters.page}` : path;
   }
 
   private navigateWithFilters(page: number): void {

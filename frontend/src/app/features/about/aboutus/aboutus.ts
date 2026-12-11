@@ -12,6 +12,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { SeoService } from '../../../core/services/seo.service';
 import { IconComponent } from '../../../shared/components/icon/icon';
 
+import { PAGE_SEO } from '../../../core/config/locale-seo';
 @Component({
   selector: 'app-aboutus',
   imports: [RouterLink, TranslatePipe, IconComponent],
@@ -40,6 +41,7 @@ export class Aboutus {
         { name: 'About', path: '/about' },
       ],
       image: 'assets/editorial/about-tailor-1400.webp',
+      ar: PAGE_SEO.about.ar,
     });
   }
 

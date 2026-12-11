@@ -4,6 +4,10 @@ import { richHouseBrand } from './core/config/site-settings.config';
 import { authGuard } from './core/guards/auth-guard';
 import { unsavedChangesGuard } from './core/guards/unsaved-changes.guard';
 import { SeoBreadcrumbItem } from './core/services/seo.service';
+import { PAGE_SEO, PageSeoKey } from './core/config/locale-seo';
+
+/** English title/description plus the Arabic copy for /ar pages. */
+const pageSeo = (key: PageSeoKey) => ({ ...PAGE_SEO[key].en, ar: PAGE_SEO[key].ar });
 
 const defaultStoreDescription = 'Premium menswear, suits, shirts and formalwear from Rich House.';
 const browserTitle = richHouseBrand.browserTitle;
@@ -233,6 +237,7 @@ export const routes: Routes = [
     title: richHouseBrand.homeTitle,
     data: {
       seo: {
+        ...pageSeo('home'),
         description: defaultStoreDescription,
         keywords: richHouseBrand.defaultKeywords,
         breadcrumbs: homeBreadcrumbs,
@@ -247,6 +252,7 @@ export const routes: Routes = [
     title: `Shop | ${richHouseBrand.name}`,
     data: {
       seo: {
+        ...pageSeo('shop'),
         description:
           'Browse the Rich House menswear collection, including suits, shirts, elevated essentials, and formalwear.',
         keywords: [
@@ -288,6 +294,7 @@ export const routes: Routes = [
     data: {
       offersOnly: true,
       seo: {
+        ...pageSeo('offers'),
         description:
           'Discover current Rich House offers across premium menswear, tailoring, and formalwear.',
         keywords: [
@@ -449,6 +456,7 @@ export const routes: Routes = [
     title: `Contact | ${richHouseBrand.name}`,
     data: {
       seo: {
+        ...pageSeo('contact'),
         description:
           'Contact Rich House for sizing, availability, styling guidance, and customer support.',
         keywords: [
@@ -475,6 +483,7 @@ export const routes: Routes = [
     title: `About | ${richHouseBrand.name}`,
     data: {
       seo: {
+        ...pageSeo('about'),
         description:
           'Learn about the Rich House menswear brand, its visual direction, and its approach to modern formalwear.',
         keywords: [
@@ -498,6 +507,7 @@ export const routes: Routes = [
       content: sizeGuideContent,
       contentAr: sizeGuideContentAr,
       seo: {
+        ...pageSeo('sizeGuide'),
         description:
           'Use the Rich House size guide for tailoring, shirts, and knitwear across current catalog sizing.',
         keywords: [richHouseBrand.name, 'size guide', 'menswear sizes', 'suits', 'shirts'],
@@ -514,6 +524,7 @@ export const routes: Routes = [
       content: returnsContent,
       contentAr: returnsContentAr,
       seo: {
+        ...pageSeo('returns'),
         description:
           'Review the current Rich House returns and exchanges guidance for menswear orders.',
         keywords: [richHouseBrand.name, 'returns', 'exchanges', 'order support'],
@@ -530,6 +541,7 @@ export const routes: Routes = [
       content: privacyContent,
       contentAr: privacyContentAr,
       seo: {
+        ...pageSeo('privacy'),
         description:
           'Read the current Rich House privacy overview for account, order, and storefront information handling.',
         keywords: [richHouseBrand.name, 'privacy policy', 'customer information', 'orders'],
@@ -546,6 +558,7 @@ export const routes: Routes = [
       content: termsContent,
       contentAr: termsContentAr,
       seo: {
+        ...pageSeo('terms'),
         description: 'Review the current Rich House storefront terms and ordering guidance.',
         keywords: [richHouseBrand.name, 'terms', 'store policy', 'ordering'],
         breadcrumbs: [...homeBreadcrumbs, { name: 'Terms', path: '/terms' }],
@@ -575,7 +588,9 @@ export const routes: Routes = [
   {
     path: '**',
     title: browserTitle,
-    data: { seo: privatePageSeo },
+    data: {
+      seo: { ...privatePageSeo, title: 'Page not found | Rich House', ar: { title: 'الصفحة غير موجودة | ريتش هاوس' } },
+    },
     loadComponent: () => import('./components/not-found/not-found').then((m) => m.NotFound),
   },
 ];

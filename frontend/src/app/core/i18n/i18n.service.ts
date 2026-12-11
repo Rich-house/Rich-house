@@ -2,32 +2,13 @@ import { DOCUMENT } from '@angular/common';
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { AR_DICTIONARY } from './dictionary.ar';
 import { EN_DICTIONARY, TranslationKey } from './dictionary.en';
+import { KNOWN_CATEGORY_NAMES_AR, localizePath, urlLanguage } from '../config/locale-seo';
 
 export type SiteLanguage = 'en' | 'ar';
 
 export type TranslationParams = Record<string, string | number | null | undefined>;
 
 const STORAGE_KEY = 'rich_house_language';
-
-const KNOWN_CATEGORY_NAMES_AR: Record<string, string> = {
-  suits: 'البدل',
-  suit: 'البدل',
-  blazers: 'البليزرات',
-  blazer: 'البليزرات',
-  'wedding suits': 'بدل الزفاف',
-  wedding: 'بدل الزفاف',
-  kids: 'الأطفال',
-  tie: 'الكرافتات',
-  ties: 'الكرافتات',
-  belts: 'الأحزمة',
-  belt: 'الأحزمة',
-  shoes: 'الأحذية',
-  't-shirts': 'التيشيرتات',
-  tshirts: 'التيشيرتات',
-  shirts: 'القمصان',
-  'winter collection': 'مجموعة الشتاء',
-  offers: 'العروض',
-};
 
 const KNOWN_COLOUR_NAMES_AR: Record<string, string> = {
   black: 'أسود',
@@ -183,7 +164,33 @@ export class I18nService {
     root.classList.toggle('rh-lang-ar', this.lang() === 'ar');
   }
 
+  /**
+   * Opens the current page in the other language. The language is part of the URL (/ar), so
+   * this is a full page load; the choice is remembered for links that arrive without /ar.
+   */
+  switchLanguage(language: SiteLanguage): void {
+    try {
+      localStorage.setItem(STORAGE_KEY, language);
+    } catch {
+      // Private mode: the URL still carries the language.
+    }
+
+    const location = this.document.defaultView?.location;
+    if (!location) {
+      this.setLanguage(language);
+      return;
+    }
+
+    location.assign(localizePath(location.pathname + location.search + location.hash, language));
+  }
+
+  /** The URL decides (/ar is Arabic); outside a browser fall back to the stored choice. */
   private readStoredLanguage(): SiteLanguage {
+    const path = this.document?.location?.pathname;
+    if (path) {
+      return urlLanguage(path);
+    }
+
     try {
       return localStorage.getItem(STORAGE_KEY) === 'ar' ? 'ar' : 'en';
     } catch {

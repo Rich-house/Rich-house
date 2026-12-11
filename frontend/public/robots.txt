@@ -1,4 +1,12 @@
 User-agent: *
 Allow: /
+Disallow: /dashboard
+Disallow: /admin
+Disallow: /cart
+Disallow: /create-order
+Disallow: /profile
+Disallow: /ar/cart
+Disallow: /ar/create-order
+Disallow: /ar/profile
 
 Sitemap: https://www.richhouseeg.com/sitemap.xml

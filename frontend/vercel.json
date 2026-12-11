@@ -1,34 +1,143 @@
 {
+  "cleanUrls": true,
+  "trailingSlash": false,
   "headers": [
     {
       "source": "/(chunk|main|styles|polyfills)-([A-Z0-9]{8}).(js|css)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     },
     {
       "source": "/assets/fonts/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
     },
     {
       "source": "/assets/(editorial|brand)/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/(shell|404)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/helpcenter",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/about/vision",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/about/values",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/product",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/ar/home",
+      "destination": "/ar",
+      "permanent": true
+    },
+    {
+      "source": "/ar/helpcenter",
+      "destination": "/ar/contact",
+      "permanent": true
+    },
+    {
+      "source": "/ar/about/:page(vision|values)",
+      "destination": "/ar/about",
+      "permanent": true
+    },
+    {
+      "source": "/ar/product",
+      "destination": "/ar/shop",
+      "permanent": true
     }
   ],
   "rewrites": [
     {
-      "source": "/robots.txt",
-      "destination": "/robots.txt"
+      "source": "/admin",
+      "destination": "/shell"
     },
     {
-      "source": "/sitemap.xml",
-      "destination": "/sitemap.xml"
+      "source": "/admin/:path*",
+      "destination": "/shell"
     },
     {
-      "source": "/browserconfig.xml",
-      "destination": "/browserconfig.xml"
+      "source": "/dashboard",
+      "destination": "/shell"
     },
     {
-      "source": "/((?!(?:chunk|main|styles|polyfills)-[A-Z0-9]{8}\\.(?:js|css)$).*)",
-      "destination": "/index.html"
+      "source": "/dashboard/:path*",
+      "destination": "/shell"
+    },
+    {
+      "source": "/login",
+      "destination": "/shell"
+    },
+    {
+      "source": "/register",
+      "destination": "/shell"
+    },
+    {
+      "source": "/confirmemail",
+      "destination": "/shell"
+    },
+    {
+      "source": "/profile",
+      "destination": "/shell"
+    },
+    {
+      "source": "/cart",
+      "destination": "/shell"
+    },
+    {
+      "source": "/create-order",
+      "destination": "/shell"
+    },
+    {
+      "source": "/ar/profile",
+      "destination": "/shell"
+    },
+    {
+      "source": "/ar/cart",
+      "destination": "/shell"
+    },
+    {
+      "source": "/ar/create-order",
+      "destination": "/shell"
     }
   ]
 }
