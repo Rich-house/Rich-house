@@ -1,0 +1,63 @@
+:host {
+  display: block;
+  /* Cards per view: ~1.2 on phones, 2 on tablets, 4 on desktops. */
+  --pcar-per-view: 1.2;
+  --pcar-gap: 0.75rem;
+}
+
+@media (min-width: 48rem) {
+  :host {
+    --pcar-per-view: 2;
+    --pcar-gap: 1.25rem;
+  }
+}
+
+@media (min-width: 80rem) {
+  :host {
+    --pcar-per-view: 4;
+  }
+}
+
+.pcar__viewport {
+  overflow: hidden;
+  /* clip: never scrollable, even programmatically (e.g. by focus). */
+  overflow: clip;
+  /* Paint containment: slides outside the window never add to the page's scrollable width. */
+  contain: paint;
+  /* Card shadows and focus rings are not clipped by the viewport edge. */
+  padding-block: 4px;
+  margin-block: -4px;
+}
+
+.pcar__track {
+  display: flex;
+  gap: var(--pcar-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  /* Vertical page scrolling stays native; horizontal drags move the rail. */
+  touch-action: pan-y;
+  user-select: none;
+  will-change: auto;
+}
+
+.pcar__slide {
+  flex: 0 0 calc((100% - (var(--pcar-gap) * (var(--pcar-per-view) - 1))) / var(--pcar-per-view));
+  min-width: 0;
+}
+
+/* Images keep their native drag disabled so a swipe never starts a ghost-image drag. */
+.pcar__slide ::ng-deep img,
+.pcar__slide ::ng-deep a {
+  -webkit-user-drag: none;
+}
+
+.pcar__slide ::ng-deep img {
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pcar__track {
+    transition: none !important;
+  }
+}

@@ -8,7 +8,7 @@ import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/
   selector: 'app-admin-theme',
   standalone: true,
   template: '',
-  styleUrl: './admin-theme.css',
+  styleUrls: ['./admin-theme.css', './admin-tables.css'],
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

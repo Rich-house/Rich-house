@@ -199,16 +199,37 @@
               <p class="rh-kicker">{{ rail.kicker | t }}</p>
               <h2 [id]="'rail-' + rail.id">{{ rail.title | t }}</h2>
             </div>
-            <a class="rh-textlink" [routerLink]="rail.link" [queryParams]="rail.queryParams">
-              {{ 'common.viewAll' | t }}
-              <app-icon class="rh-flip-rtl" name="arrow-right" />
-            </a>
+            <div class="rail__end">
+              @if (rail.id === 'best' && carousel()?.canSlide()) {
+                <div class="rail__controls">
+                  <button class="rail__btn" type="button" (click)="carousel()!.previous()" [attr.aria-label]="'carousel.previous' | t" [attr.aria-controls]="'rail-track-' + rail.id">
+                    <app-icon class="rh-flip-rtl" name="arrow-left" />
+                  </button>
+                  @if (!carousel()!.reducedMotion()) {
+                    <button class="rail__btn" type="button" (click)="carousel()!.togglePause()" [attr.aria-pressed]="carousel()!.userPaused()" [attr.aria-label]="(carousel()!.userPaused() ? 'carousel.play' : 'carousel.pause') | t" [attr.aria-controls]="'rail-track-' + rail.id">
+                      <app-icon [name]="carousel()!.userPaused() ? 'play' : 'pause'" />
+                    </button>
+                  }
+                  <button class="rail__btn" type="button" (click)="carousel()!.next()" [attr.aria-label]="'carousel.next' | t" [attr.aria-controls]="'rail-track-' + rail.id">
+                    <app-icon class="rh-flip-rtl" name="arrow-right" />
+                  </button>
+                </div>
+              }
+              <a class="rh-textlink" [routerLink]="rail.link" [queryParams]="rail.queryParams">
+                {{ 'common.viewAll' | t }}
+                <app-icon class="rh-flip-rtl" name="arrow-right" />
+              </a>
+            </div>
           </div>
-          <div class="rh-product-grid rh-product-grid--4">
-            @for (product of rail.products; track product.id) {
-              <app-product-card [product]="product" />
-            }
-          </div>
+          @if (rail.id === 'best') {
+            <app-product-carousel #carousel [products]="rail.products" [label]="rail.title | t" [id]="'rail-track-' + rail.id" />
+          } @else {
+            <div class="rh-product-grid rh-product-grid--4">
+              @for (product of rail.products; track product.id) {
+                <app-product-card [product]="product" />
+              }
+            </div>
+          }
         </div>
       </section>
     }

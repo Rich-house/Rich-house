@@ -7,6 +7,11 @@ export const EN_DICTIONARY = {
   // Common
   'common.brand': 'RICH HOUSE',
   'common.retry': 'Try again',
+  'carousel.previous': 'Previous products',
+  'carousel.next': 'Next products',
+  'carousel.pause': 'Pause automatic sliding',
+  'carousel.play': 'Resume automatic sliding',
+  'carousel.slideOf': '{index} of {total}',
   'campaign.error': 'This collection could not be loaded. Check your connection and try again.',
   'campaign.empty': 'New pieces for this collection are on their way.',
   'campaign.notFoundTitle': 'This collection is not available',

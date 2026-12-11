@@ -1,0 +1,30 @@
+<div
+  class="pcar"
+  role="region"
+  aria-roledescription="carousel"
+  [attr.aria-label]="label()">
+  <div class="pcar__viewport">
+    <ul
+      #track
+      class="pcar__track"
+      [attr.aria-live]="autoplayOn() && !hovered() && !focused() ? 'off' : 'polite'"
+      (pointerdown)="onPointerDown($event)"
+      (pointermove)="onPointerMove($event)"
+      (pointerup)="onPointerUp($event)"
+      (pointercancel)="onPointerUp($event)"
+      (click)="onClickCapture($event)"
+      (wheel)="onWheel($event)"
+      (dragstart)="$event.preventDefault()">
+      @for (product of order(); track product.id; let index = $index) {
+        <li
+          class="pcar__slide"
+          role="group"
+          aria-roledescription="slide"
+          [attr.aria-label]="'carousel.slideOf' | t: { index: slideNumber(product), total: products().length }"
+          [attr.inert]="isInert(index) ? '' : null">
+          <app-product-card [product]="product" />
+        </li>
+      }
+    </ul>
+  </div>
+</div>
