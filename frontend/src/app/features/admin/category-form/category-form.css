@@ -109,7 +109,8 @@
   font-weight: 600;
 }
 
-.admin-form-field input {
+.admin-form-field input,
+.admin-form-field textarea {
   width: 100%;
   border: 1px solid rgba(30, 30, 30, 0.14);
   border-radius: 16px;
@@ -119,6 +120,14 @@
 
 .admin-form-field small {
   color: #b42318;
+}
+
+.admin-form-field .admin-form-hint {
+  color: #5f5a53;
+}
+
+.admin-form-field--full {
+  grid-column: 1 / -1;
 }
 
 .admin-checkbox-field {

@@ -163,6 +163,25 @@
       </div>
     </details>
 
+    <details class="admin-form-section" [open]="sectionOpen.seo" (toggle)="onSectionToggle('seo', $event)">
+      <summary class="admin-form-section__summary">
+        <span class="admin-form-section__title">Search engine listing</span>
+        <span class="admin-form-section__meta">{{ seoSummary }}</span>
+      </summary>
+      <div class="admin-form-grid admin-form-grid--single">
+        <div class="admin-form-field">
+          <label for="product-seo-title">Page title</label>
+          <input id="product-seo-title" type="text" formControlName="seoTitle" maxlength="160" dir="auto" aria-describedby="product-seo-title-hint" />
+          <small id="product-seo-title-hint">Shown in Google results. About 60 characters fit. Leave empty to use the product name. {{ form.controls.seoTitle.value?.length || 0 }}/160</small>
+        </div>
+        <div class="admin-form-field">
+          <label for="product-seo-description">Description</label>
+          <textarea id="product-seo-description" rows="3" formControlName="seoDescription" maxlength="320" dir="auto" aria-describedby="product-seo-description-hint"></textarea>
+          <small id="product-seo-description-hint">About 155 characters fit. Leave empty to use the short description. {{ form.controls.seoDescription.value?.length || 0 }}/320</small>
+        </div>
+      </div>
+    </details>
+
     <details class="admin-form-section" [open]="sectionOpen.gallery" (toggle)="onSectionToggle('gallery', $event)" [class.has-error]="sectionHasError('gallery')">
       <summary class="admin-form-section__summary">
         <span class="admin-form-section__title">Product gallery</span>

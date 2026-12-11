@@ -14,7 +14,11 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { buildWhatsAppUrl, publicSiteSettings } from '../../../core/config/site-settings.config';
+import {
+  buildWhatsAppUrl,
+  publicSiteSettings,
+  richHouseBrand,
+} from '../../../core/config/site-settings.config';
 import { I18nService } from '../../../core/i18n/i18n.service';
 import { CategoryNamePipe, ColourNamePipe, TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { TranslationKey } from '../../../core/i18n/dictionary.en';
@@ -657,10 +661,18 @@ export class Details {
     this.notFound.set(false);
     request.pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
       next: (product) => this.onProduct(product),
-      error: () => {
+      error: (error: { status?: number }) => {
         this.product.set(null);
         this.loading.set(false);
         this.notFound.set(true);
+        // Only a real 404 is hidden from search engines; an outage must not de-index the product.
+        if (error?.status === 404) {
+          this.seoService.setPageSeo({
+            title: `Product not found | ${richHouseBrand.name}`,
+            robots: 'noindex,follow',
+            url: this.router.url,
+          });
+        }
       },
     });
   }
@@ -686,7 +698,7 @@ export class Details {
       this.selectedSize.set(sizes[0].name);
     }
 
-    this.seoService.setProductSeo(product, this.router.url);
+    this.seoService.setProductSeo(product);
     this.loadReviews(product.id);
     this.productService
       .getProductsByCategoryId(product.categoryId)

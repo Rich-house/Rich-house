@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, DestroyRef, computed, effect, inject } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRouteSnapshot, NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { ActivatedRouteSnapshot, NavigationEnd, ResolveEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, map, startWith } from 'rxjs';
 import { Footer } from './shared/components/footer/footer';
 import { Header } from './shared/components/header/header';
@@ -54,14 +54,15 @@ export class App {
     effect(() => this.i18n.setStorefrontActive(this.showCustomerChrome()));
     this.warmInitialStorefrontData();
 
+    // Route defaults are applied before the page component is created. Applying them any later
+    // overwrites the tags of a page whose data was already cached (e.g. a prefetched product).
     this.router.events
       .pipe(
-        filter((event): event is NavigationEnd => event instanceof NavigationEnd),
-        startWith(null),
+        filter((event): event is ResolveEnd => event instanceof ResolveEnd),
         takeUntilDestroyed(this.destroyRef),
       )
-      .subscribe(() => {
-        this.applyRouteSeo();
+      .subscribe((event) => {
+        this.applyRouteSeo(event.state.root, event.urlAfterRedirects);
       });
   }
 
@@ -148,8 +149,8 @@ export class App {
     document.head.appendChild(preload);
   }
 
-  private applyRouteSeo(): void {
-    const activeRoute = this.getDeepestRoute(this.router.routerState.snapshot.root);
+  private applyRouteSeo(root: ActivatedRouteSnapshot, url: string): void {
+    const activeRoute = this.getDeepestRoute(root);
     const seoConfig = (activeRoute.data['seo'] as RouteSeoConfig | undefined) ?? {};
 
     this.seoService.applyRouteSeo(
@@ -157,7 +158,7 @@ export class App {
         ...seoConfig,
         title: activeRoute.title || seoConfig.title,
       },
-      this.router.url,
+      url,
     );
   }
 

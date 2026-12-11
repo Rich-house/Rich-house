@@ -76,6 +76,7 @@ export class Product {
 
   mode: CatalogMode = 'shop';
   categories: CategoryItem[] = [];
+  private categoriesLoaded = false;
   products: ProductCard[] = [];
   loading = true;
   errorMessage = '';
@@ -109,6 +110,7 @@ export class Product {
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((categories) => {
         this.categories = sortCategoriesByBrandPriority(categories ?? []);
+        this.categoriesLoaded = true;
         this.updateCatalogSeo();
         this.cdr.markForCheck();
       });
@@ -161,6 +163,10 @@ export class Product {
 
     if (this.selectedCategory) {
       return this.i18n.categoryName(this.selectedCategory.name);
+    }
+
+    if (this.unknownCategory) {
+      return this.i18n.t('shop.categoryNotFoundTitle');
     }
 
     return this.categorySlug ? this.i18n.t('common.loading') : this.i18n.t('shop.allTitle');
@@ -263,6 +269,11 @@ export class Product {
     this.mobileFiltersOpen = false;
     document.documentElement.style.overflow = '';
     this.cdr.markForCheck();
+  }
+
+  /** The URL names a category that is not in the loaded list. */
+  get unknownCategory(): boolean {
+    return !!this.categorySlug && this.categoriesLoaded && !this.selectedCategory;
   }
 
   get selectedCategory(): CategoryItem | null {
@@ -406,10 +417,23 @@ export class Product {
       return;
     }
 
+    if (this.unknownCategory) {
+      this.seoService.setPageSeo({
+        title: `Category not found | ${richHouseBrand.name}`,
+        robots: 'noindex,follow',
+        url: this.router.url,
+      });
+      return;
+    }
+
     if (this.selectedCategory) {
       this.seoService.setPageSeo({
-        title: buildCategoryTitle(this.selectedCategory.name),
-        description: `Browse the Rich House ${this.selectedCategory.name} selection, curated for premium menswear and formalwear shopping.`,
+        title: buildCategoryTitle(
+          this.selectedCategory.seoTitle?.trim() || this.selectedCategory.name,
+        ),
+        description:
+          this.selectedCategory.seoDescription?.trim() ||
+          `Browse the Rich House ${this.selectedCategory.name} selection, curated for premium menswear and formalwear shopping.`,
         keywords: [
           this.selectedCategory.name,
           `${this.selectedCategory.name} ${richHouseBrand.name}`,

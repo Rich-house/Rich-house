@@ -97,8 +97,8 @@
           [attr.aria-label]="'lang.switchAria' | t"
           [attr.lang]="i18n.isArabic() ? 'en' : 'ar'"
           (click)="toggleLanguage()">
-          <span class="rh-lang__full">{{ 'lang.switchLabel' | t }}</span>
-          <span class="rh-lang__short" aria-hidden="true">{{ i18n.isArabic() ? 'EN' : 'عربي' }}</span>
+          <span class="rh-lang__full rh-lang-label">{{ 'lang.switchLabel' | t }}</span>
+          <span class="rh-lang__short rh-lang-label" aria-hidden="true">{{ i18n.isArabic() ? 'EN' : 'عربي' }}</span>
         </button>
         <a
           class="rh-iconbtn rh-bag"
@@ -188,7 +188,7 @@
       [attr.aria-label]="'lang.switchAria' | t"
       (click)="toggleLanguage()">
       <app-icon name="globe" />
-      <span [attr.lang]="i18n.isArabic() ? 'en' : 'ar'">{{ 'lang.switchLabel' | t }}</span>
+      <span class="rh-lang-label" [attr.lang]="i18n.isArabic() ? 'en' : 'ar'">{{ 'lang.switchLabel' | t }}</span>
     </button>
   </div>
 </aside>

@@ -82,7 +82,7 @@ export class SeoService {
     });
   }
 
-  setProductSeo(product: ProductDetails, url?: string): void {
+  setProductSeo(product: ProductDetails): void {
     const title = buildProductTitle(product.seoTitle?.trim() || product.name);
     const description =
       product.seoDescription?.trim() ||
@@ -90,7 +90,9 @@ export class SeoService {
       product.description?.trim() ||
       this.defaultDescription;
     const primaryImage = resolveImageUrl(product.imageUrls[0]);
-    const productUrl = this.resolvePageUrl(url);
+    // /details/:id and /product/:slug show the same product; both point search engines at the slug.
+    const productPath = product.slug?.trim() ? `/product/${product.slug.trim()}` : `/details/${product.id}`;
+    const productUrl = this.resolvePageUrl(productPath);
     const breadcrumbs: SeoBreadcrumbItem[] = [
       { name: 'Home', path: '/' },
       { name: 'Shop', path: '/shop' },
@@ -103,10 +105,7 @@ export class SeoService {
       });
     }
 
-    breadcrumbs.push({
-      name: product.name,
-      path: product.slug?.trim() ? `/product/${product.slug.trim()}` : `/details/${product.id}`,
-    });
+    breadcrumbs.push({ name: product.name, path: productPath });
 
     this.setSeo({
       breadcrumbs,

@@ -218,6 +218,7 @@ export const AR_DICTIONARY: Record<TranslationKey, string> = {
   'pd.colours': 'الألوان',
   'pd.sizes': 'المقاسات',
   'pd.related': 'قد يعجبك أيضًا',
+  'shop.categoryNotFoundTitle': 'هذا القسم غير متاح',
   'pd.notFoundTitle': 'هذه القطعة غير متاحة',
   'pd.notFoundCopy': 'ربما نفدت الكمية أو أُزيلت من المجموعة.',
   'pd.save': 'وفّر {percent}%',
