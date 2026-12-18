@@ -1,9 +1,14 @@
 /**
- * Advertising and analytics IDs. All empty = every integration is off: no external script is
- * loaded and no event leaves the browser. These are public, client-side IDs only; server-side
- * secrets (e.g. a Meta Conversions API token) never belong in frontend code.
+ * Advertising and analytics IDs. The live values are managed in the admin dashboard
+ * (Dashboard > Overview > Ad tracking) and served at runtime by `GET /api/tracking/config`.
  *
- * To activate one: fill in its ID, set `enabled: true`, deploy.
+ * `TRACKING` below is only the FALLBACK used when that request fails and no previously fetched
+ * copy is cached in the browser. It mirrors the configuration that was live when runtime
+ * management was introduced, so a network failure never switches existing tracking off. Keep it
+ * in step with the dashboard only if you want a different failure-time behaviour.
+ *
+ * These are public, client-side IDs only; server-side secrets (e.g. a Meta Conversions API
+ * token) never belong in frontend code or in the tracking tables.
  */
 export interface TrackingConfig {
   ga4: { enabled: boolean; measurementId: string };

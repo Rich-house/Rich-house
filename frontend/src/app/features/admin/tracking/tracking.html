@@ -1,0 +1,208 @@
+<section class="admin-page trk" [attr.dir]="direction()" [attr.lang]="language()">
+  <header class="admin-page__header">
+    <div>
+      <p class="admin-page__eyebrow">{{ t('eyebrow') }}</p>
+      <h1>{{ t('title') }}</h1>
+      <p class="admin-page__intro">{{ t('intro') }}</p>
+    </div>
+    <div class="admin-page__header-actions">
+      <div class="trk-lang" role="group" [attr.aria-label]="t('language')">
+        <button type="button" lang="en" [class.is-active]="language() === 'en'" [attr.aria-pressed]="language() === 'en'" (click)="setLanguage('en')">English</button>
+        <button type="button" lang="ar" [class.is-active]="language() === 'ar'" [attr.aria-pressed]="language() === 'ar'" (click)="setLanguage('ar')">العربية</button>
+      </div>
+      <a class="admin-page__ghost-button" routerLink="/dashboard/overview">{{ t('back') }}</a>
+    </div>
+  </header>
+
+  @if (loading()) {
+    <div class="admin-state-card" role="status">
+      <div class="spinner-border spinner-border-sm" aria-hidden="true"></div>
+      <span>{{ t('loading') }}</span>
+    </div>
+  } @else if (loadFailed()) {
+    <div class="admin-state-card admin-state-card--error" role="alert">
+      <h2>{{ t('loadError') }}</h2>
+      <div class="admin-state-card__actions">
+        <button class="admin-page__ghost-button" type="button" (click)="load()">{{ t('retry') }}</button>
+      </div>
+    </div>
+  } @else {
+    <p class="trk-summary" role="status">
+      <strong>{{ t('summaryOn', { on: onCount(), total: integrations().length }) }}</strong>
+      <span>
+        @if (lastChange(); as last) {
+          {{ t('summaryLast', { when: formatWhen(last.updatedAt), who: who(last.updatedBy) }) }}
+        } @else {
+          {{ t('summaryNever') }}
+        }
+      </span>
+    </p>
+
+    <div class="trk-grid">
+      @for (card of cards(); track card.key) {
+        <form class="admin-panel trk-card" novalidate (submit)="$event.preventDefault(); save(card.key)" [attr.aria-labelledby]="'trk-name-' + card.key" [attr.data-provider]="card.key">
+          <div class="trk-card__head">
+            <div>
+              <h2 [id]="'trk-name-' + card.key">{{ tk('name', card.key) }}</h2>
+              <p>{{ tk('about', card.key) }}</p>
+            </div>
+            <span class="admin-badge" [class.admin-badge--gold]="card.health.stage === 'enabled'" [class.admin-badge--muted]="card.health.stage !== 'enabled'">{{ stageLabel(card.health) }}</span>
+          </div>
+
+          <label class="trk-switch">
+            <input type="checkbox" role="switch" [checked]="card.draft.isEnabled" (change)="setEnabled(card.key, $any($event.target).checked)" [attr.aria-describedby]="'trk-id-hint-' + card.key" />
+            <span class="trk-switch__track" aria-hidden="true"></span>
+            <span class="trk-switch__text">{{ t('enable', { name: tk('name', card.key) }) }}</span>
+          </label>
+
+          <div class="admin-form-field">
+            <label [for]="'trk-id-' + card.key">{{ tk('idLabel', card.key) }}</label>
+            <input
+              [id]="'trk-id-' + card.key"
+              type="text"
+              dir="ltr"
+              autocomplete="off"
+              spellcheck="false"
+              inputmode="text"
+              [value]="card.draft.primaryId"
+              (input)="setPrimaryId(card.key, $any($event.target).value)"
+              [attr.aria-invalid]="card.idError ? 'true' : null"
+              [attr.aria-describedby]="'trk-id-hint-' + card.key + (card.idError ? ' trk-id-err-' + card.key : '')"
+            />
+            <p class="admin-form-hint" [id]="'trk-id-hint-' + card.key">{{ tk('hint', card.key) }}</p>
+            @if (card.idError) {
+              <p class="trk-error" role="alert" [id]="'trk-id-err-' + card.key">{{ card.idError }}</p>
+            }
+          </div>
+
+          @if (card.key === 'googleAds') {
+            <div class="admin-form-field">
+              <label [for]="'trk-label-' + card.key">{{ t('conversionLabel') }}</label>
+              <input
+                [id]="'trk-label-' + card.key"
+                type="text"
+                dir="ltr"
+                autocomplete="off"
+                spellcheck="false"
+                [value]="card.draft.secondaryValue"
+                (input)="setSecondary(card.key, $any($event.target).value)"
+                [attr.aria-invalid]="card.labelError ? 'true' : null"
+                [attr.aria-describedby]="'trk-label-hint-' + card.key + (card.labelError ? ' trk-label-err-' + card.key : '')"
+              />
+              <p class="admin-form-hint" [id]="'trk-label-hint-' + card.key">{{ t('conversionLabelHint') }}</p>
+              @if (card.labelError) {
+                <p class="trk-error" role="alert" [id]="'trk-label-err-' + card.key">{{ card.labelError }}</p>
+              }
+            </div>
+          }
+
+          <details class="trk-events">
+            <summary>{{ t('eventsTitle') }}</summary>
+            <ul>
+              @for (event of eventKeys(card.key); track event) {
+                <li>{{ t(event) }}</li>
+              }
+            </ul>
+          </details>
+
+          <div class="trk-card__foot">
+            <p class="trk-card__meta">
+              @if (card.integration.updatedBy) {
+                {{ t('updated', { when: formatWhen(card.integration.updatedAt), who: who(card.integration.updatedBy) }) }}
+              } @else {
+                {{ t('neverUpdated') }}
+              }
+            </p>
+            <div class="trk-card__status" role="status" aria-live="polite">
+              @if (card.dirty && !card.message) {
+                <span class="trk-unsaved">{{ t('unsaved') }}</span>
+              }
+              @if (card.message; as message) {
+                <span [class]="message.kind === 'ok' ? 'trk-ok' : 'trk-error'">{{ message.text }}</span>
+              }
+            </div>
+            <div class="trk-card__actions">
+              <button type="button" class="admin-page__ghost-button" [disabled]="!card.dirty || card.saving" (click)="cancel(card.key)">{{ t('cancel') }}</button>
+              <button type="submit" class="admin-page__primary-button" [disabled]="!card.canSave">{{ card.saving ? t('saving') : t('save') }}</button>
+            </div>
+          </div>
+        </form>
+      }
+    </div>
+
+    <section class="admin-panel trk-health" aria-labelledby="trk-health-title">
+      <h2 id="trk-health-title">{{ t('healthTitle') }}</h2>
+      <p class="trk-lead">{{ t('healthIntro') }}</p>
+      <table class="trk-table">
+        <thead>
+          <tr>
+            <th scope="col">{{ t('colProvider') }}</th>
+            <th scope="col">{{ t('colConfigured') }}</th>
+            <th scope="col">{{ t('colEnabled') }}</th>
+            <th scope="col">{{ t('colScript') }}</th>
+            <th scope="col">{{ t('colEvent') }}</th>
+            <th scope="col">{{ t('colVerified') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (card of cards(); track card.key) {
+            <tr [attr.data-health]="card.key">
+              <th scope="row">{{ tk('name', card.key) }}</th>
+              <td [attr.data-label]="t('colConfigured')">{{ card.integration.isConfigured ? t('yes') : t('no') }}</td>
+              <td [attr.data-label]="t('colEnabled')">{{ card.health.stage === 'enabled' ? t('yes') : t('no') }}</td>
+              <td [attr.data-label]="t('colScript')" [class.trk-error]="card.health.script === 'error'">{{ scriptText(card.health) }}</td>
+              <td [attr.data-label]="t('colEvent')">{{ eventText(card.health) }}</td>
+              <td [attr.data-label]="t('colVerified')">
+                <span>{{ t('verifiedNo') }}</span>
+                <span class="trk-links">
+                  {{ t('howToVerify') }}:
+                  @for (link of links(card.key); track link.url; let last = $last) {
+                    <a [href]="link.url" target="_blank" rel="noopener noreferrer">{{ t(link.key) }}</a>@if (!last) {<span aria-hidden="true"> · </span>}
+                  }
+                </span>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+      <p class="trk-lead">
+        @if (sourceText(); as source) {
+          {{ source }}
+        } @else {
+          {{ t('sourceNever') }}
+        }
+        <a href="/" target="_blank" rel="noopener">{{ t('openStorefront') }}</a>
+      </p>
+    </section>
+
+    <div class="trk-lower">
+      <section class="admin-panel" aria-labelledby="trk-notes-title">
+        <h2 id="trk-notes-title">{{ t('notesTitle') }}</h2>
+        <ul class="trk-notes">
+          <li>{{ t('noteExcluded') }}</li>
+          <li>{{ t('noteGtm') }}</li>
+          <li>{{ t('eventsNote') }}</li>
+          <li>{{ t('noteConsent') }}</li>
+          <li>{{ t('noteFallback') }}</li>
+        </ul>
+      </section>
+
+      <section class="admin-panel" aria-labelledby="trk-audit-title">
+        <h2 id="trk-audit-title">{{ t('auditTitle') }}</h2>
+        @if (audit().length === 0) {
+          <p class="trk-lead">{{ t('auditEmpty') }}</p>
+        } @else {
+          <ol class="trk-audit">
+            @for (entry of audit(); track entry.id) {
+              <li>
+                <strong>{{ tk('name', entry.provider) }}</strong>
+                <span>{{ auditText(entry) }}</span>
+                <small>{{ formatWhen(entry.changedAt) }} · {{ t('auditBy', { who: who(entry.changedBy) }) }}</small>
+              </li>
+            }
+          </ol>
+        }
+      </section>
+    </div>
+  }
+</section>

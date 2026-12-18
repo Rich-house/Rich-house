@@ -374,6 +374,12 @@ export const routes: Routes = [
           import('./features/admin/overview/overview').then((m) => m.AdminOverviewComponent),
       },
       {
+        path: 'tracking',
+        loadComponent: () =>
+          import('./features/admin/tracking/tracking').then((m) => m.AdminTrackingComponent),
+        canDeactivate: [unsavedChangesGuard],
+      },
+      {
         path: 'products',
         loadComponent: () =>
           import('./features/admin/products/products').then((m) => m.AdminProductsComponent),

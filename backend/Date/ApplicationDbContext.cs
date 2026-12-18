@@ -27,6 +27,8 @@ namespace Marketify.Date
         public DbSet<CartItem> CartItems { get; set; }
         public DbSet<Order> Orders { get; set; }
         public DbSet<OrderItem> OrderItems { get; set; }
+        public DbSet<TrackingIntegration> TrackingIntegrations { get; set; }
+        public DbSet<TrackingAuditEntry> TrackingAuditEntries { get; set; }
     
 
         
