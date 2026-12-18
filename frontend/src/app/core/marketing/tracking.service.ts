@@ -11,6 +11,10 @@ export interface TrackedItem {
   category?: string | null;
 }
 
+/** Storefront-only measurement: staff screens (admin login, dashboard, profile) are excluded. */
+const PRIVATE_PATH = /^(?:\/ar)?\/(?:admin|dashboard|profile)(?:[/?#]|$)/;
+export const isPrivatePath = (path: string): boolean => PRIVATE_PATH.test(path);
+
 type Gtag = (...args: unknown[]) => void;
 type Fbq = (...args: unknown[]) => void;
 
@@ -42,6 +46,11 @@ export class TrackingService {
 
   start(): void {
     if (this.started || !this.active) {
+      return;
+    }
+
+    // Staff screens are never measured: do not even load third-party scripts there.
+    if (isPrivatePath(this.document.defaultView?.location.pathname ?? '')) {
       return;
     }
 
@@ -85,7 +94,8 @@ export class TrackingService {
   }
 
   pageView(path: string): void {
-    if (!this.started) return;
+    // Admin, dashboard and profile URLs never leave the browser.
+    if (!this.started || isPrivatePath(path)) return;
     this.gtag('event', 'page_view', { page_path: path, ...this.campaign() });
     this.fbq('track', 'PageView');
   }
@@ -147,10 +157,26 @@ export class TrackingService {
     (this.document.defaultView as { fbq?: Fbq } | null)?.fbq?.(...args);
   }
 
+  /**
+   * Third-party scripts are added only after the page has loaded and the browser is idle, so they
+   * can never compete with the hero image or the first render. Events fired meanwhile are queued
+   * by the stubs (fbq / dataLayer) and replayed by the script.
+   */
   private loadScript(src: string): void {
-    const script = this.document.createElement('script');
-    script.async = true;
-    script.src = src;
-    this.document.head.appendChild(script);
+    const add = () => {
+      const script = this.document.createElement('script');
+      script.async = true;
+      script.src = src;
+      this.document.head.appendChild(script);
+    };
+    const win = this.document.defaultView as
+      | (Window & { requestIdleCallback?: (cb: () => void, options?: { timeout: number }) => number })
+      | null;
+    const whenIdle = () => (win?.requestIdleCallback ? win.requestIdleCallback(add, { timeout: 3000 }) : setTimeout(add, 1500));
+    if (this.document.readyState === 'complete') {
+      whenIdle();
+    } else {
+      win?.addEventListener('load', whenIdle, { once: true });
+    }
   }
 }

@@ -15,7 +15,8 @@ export interface TrackingConfig {
 export const TRACKING: TrackingConfig = {
   ga4: { enabled: false, measurementId: '' },
   gtm: { enabled: false, containerId: '' },
-  metaPixel: { enabled: false, pixelId: '' },
+  // Meta Pixel (dataset) ID supplied by the media buyer, 2026-12-18.
+  metaPixel: { enabled: true, pixelId: '1474533898197209' },
   googleAds: { enabled: false, conversionId: '', whatsappLeadLabel: '' },
 };
 
