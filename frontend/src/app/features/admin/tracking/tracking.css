@@ -1,0 +1,362 @@
+/* Ad tracking page. Admin design tokens come from AdminThemeComponent (--a-*). Logical properties
+   keep the layout correct in both left-to-right and right-to-left. */
+.trk-lang {
+  display: inline-flex;
+  border: 1px solid var(--a-line-strong);
+  border-radius: 999px;
+  padding: 2px;
+  background: var(--a-surface);
+}
+
+.trk-lang button {
+  min-height: 36px;
+  padding-inline: 0.9rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--a-muted);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.trk-lang button.is-active {
+  background: var(--a-ink);
+  color: #fff;
+}
+
+.trk-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 1rem;
+  margin: 0;
+  padding: 0.85rem 1.1rem;
+  border: 1px solid var(--a-line);
+  border-radius: var(--a-radius);
+  background: var(--a-surface);
+  font-size: 0.92rem;
+}
+
+.trk-summary strong {
+  font-family: var(--a-font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.trk-summary span {
+  color: var(--a-muted);
+}
+
+.trk-card,
+.trk-health,
+.trk-lower > section {
+  padding: 1.15rem 1.25rem;
+}
+
+.trk-card .admin-form-hint {
+  margin: 0.35rem 0 0;
+  font-size: 0.82rem;
+}
+
+.trk-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+.trk-card {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.trk-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.trk-card__head h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.trk-card__head p {
+  margin: 0.2rem 0 0;
+  color: var(--a-muted);
+  font-size: 0.85rem;
+}
+
+.trk-switch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.trk-switch input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  opacity: 0;
+}
+
+.trk-switch__track {
+  position: relative;
+  flex: 0 0 auto;
+  inline-size: 44px;
+  block-size: 26px;
+  border-radius: 999px;
+  background: var(--a-line-strong);
+  transition: background-color 160ms var(--a-ease);
+}
+
+.trk-switch__track::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 3px;
+  inset-inline-start: 3px;
+  inline-size: 20px;
+  block-size: 20px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(28, 27, 25, 0.3);
+  transition: transform 160ms var(--a-ease);
+}
+
+.trk-switch input:checked + .trk-switch__track {
+  background: var(--a-gold);
+}
+
+.trk-switch input:checked + .trk-switch__track::after {
+  transform: translateX(18px);
+}
+
+.trk[dir='rtl'] .trk-switch input:checked + .trk-switch__track::after {
+  transform: translateX(-18px);
+}
+
+.trk-switch input:focus-visible + .trk-switch__track {
+  outline: 2px solid var(--a-gold);
+  outline-offset: 2px;
+}
+
+.trk-switch__text {
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.trk-error {
+  margin: 0.3rem 0 0;
+  color: var(--a-danger);
+  font-size: 0.85rem;
+}
+
+.trk-ok {
+  color: var(--a-success);
+  font-size: 0.85rem;
+}
+
+.trk-unsaved {
+  color: var(--a-warning);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.trk-events {
+  border-block: 1px solid var(--a-line);
+  padding-block: 0.6rem;
+  font-size: 0.88rem;
+}
+
+.trk-events summary {
+  min-height: 32px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.trk-events ul {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0.5rem 0 0;
+  padding-inline-start: 1.1rem;
+  color: var(--a-muted);
+}
+
+.trk-card__foot {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.trk-card__meta {
+  margin: 0;
+  color: var(--a-muted);
+  font-size: 0.82rem;
+}
+
+.trk-card__status {
+  min-height: 1.25rem;
+}
+
+.trk-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.trk-card__actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.trk-health h2,
+.trk-lower h2 {
+  margin-block: 0 0.4rem;
+}
+
+.trk-lead {
+  margin: 0.4rem 0 0.9rem;
+  color: var(--a-muted);
+  font-size: 0.88rem;
+}
+
+.trk-lead a,
+.trk-links a {
+  display: inline-block;
+  padding-block: 0.3rem;
+  color: var(--a-gold-text);
+}
+
+.trk-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.trk-table th,
+.trk-table td {
+  padding: 0.7rem 0.6rem;
+  border-block-start: 1px solid var(--a-line);
+  text-align: start;
+  vertical-align: top;
+}
+
+.trk-table thead th {
+  border-block-start: 0;
+  color: var(--a-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.trk-table tbody th {
+  font-weight: 600;
+}
+
+.trk-table td .trk-links,
+.trk-table td > span {
+  display: block;
+}
+
+.trk-links {
+  margin-block-start: 0.35rem;
+  font-size: 0.82rem;
+}
+
+.trk-lower {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+.trk-notes,
+.trk-audit {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.88rem;
+}
+
+.trk-notes li {
+  padding-inline-start: 1rem;
+  border-inline-start: 2px solid var(--a-gold-soft);
+}
+
+.trk-audit li {
+  display: grid;
+  gap: 0.1rem;
+  padding-block: 0.5rem;
+  border-block-start: 1px solid var(--a-line);
+}
+
+.trk-audit li:first-child {
+  border-block-start: 0;
+}
+
+.trk-audit small {
+  color: var(--a-muted);
+}
+
+@media (min-width: 64rem) {
+  .trk-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .trk-lower {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Phones and small tablets: each provider row becomes a stacked block with visible labels. */
+@media (max-width: 63.99rem) {
+  .trk-table thead {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .trk-table,
+  .trk-table tbody,
+  .trk-table tr,
+  .trk-table th,
+  .trk-table td {
+    display: block;
+  }
+
+  .trk-table tr {
+    padding-block: 0.6rem;
+    border-block-start: 1px solid var(--a-line);
+  }
+
+  .trk-table tr:first-child {
+    border-block-start: 0;
+  }
+
+  .trk-table th,
+  .trk-table td {
+    padding: 0.3rem 0;
+    border: 0;
+  }
+
+  .trk-table td::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--a-muted);
+    font-size: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trk-switch__track,
+  .trk-switch__track::after {
+    transition: none;
+  }
+}

@@ -22,6 +22,10 @@ export const apiConfig = {
   reviews: buildUrl(environment.api.endpoints.reviews),
   cart: buildUrl(environment.api.endpoints.cart),
   currentUser: buildUrl(environment.api.endpoints.currentUser),
+  /** Public, read-only tracking configuration for the storefront. */
+  tracking: buildUrl('api/tracking'),
+  /** Admin-only management of tracking integrations. */
+  adminTracking: buildUrl('api/admin/tracking'),
 };
 
 export const isApiRequestUrl = (url: string): boolean =>

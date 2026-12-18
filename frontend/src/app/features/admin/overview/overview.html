@@ -142,11 +142,10 @@
               <span class="overview-status__value">{{ feedItems !== null ? feedItems + ' products' : 'Published' }}</span>
               <a href="/feeds/meta-catalog.xml" target="_blank" rel="noopener" aria-label="Open the Meta catalogue feed (new tab)"><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
             </li>
-            <li>
+            <li class="overview-status__row--link">
               <span class="overview-status__name">Ad tracking</span>
-              <span class="admin-badge" [class.admin-badge--muted]="liveIntegrations === 0">
-                {{ liveIntegrations === 0 ? 'Off · not configured' : liveIntegrations + ' of ' + trackingStatus.length + ' on' }}
-              </span>
+              <span class="admin-badge" [class.admin-badge--muted]="liveIntegrations === 0">{{ trackingLabel }}</span>
+              <a routerLink="/dashboard/tracking" aria-label="Open ad tracking settings"><i class="bi bi-arrow-right" aria-hidden="true"></i></a>
             </li>
           </ul>
           <p class="overview-status__note">Pages and feeds refresh automatically when the catalogue changes.</p>

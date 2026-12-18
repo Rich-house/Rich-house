@@ -281,8 +281,20 @@
   background: var(--a-gold-soft);
 }
 
-.overview-status__list li:last-child {
-  grid-template-columns: minmax(0, 1fr) auto;
+/* The whole Ad tracking row opens its settings (the arrow is the focusable link). */
+.overview-status__row--link {
+  position: relative;
+}
+
+.overview-status__row--link a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+}
+
+.overview-status__row--link:hover {
+  background: var(--a-gold-soft);
 }
 
 .overview-status__note {

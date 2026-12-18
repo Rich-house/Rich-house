@@ -2,6 +2,8 @@ import { CanDeactivateFn } from '@angular/router';
 
 export interface HasUnsavedChanges {
   hasUnsavedChanges(): boolean;
+  /** Optional wording for the confirmation; defaults to the product form's text. */
+  unsavedChangesMessage?(): string;
 }
 
 /** Asks before leaving a form with unsaved edits. */
@@ -14,7 +16,7 @@ export const unsavedChangesGuard: CanDeactivateFn<HasUnsavedChanges> = async (co
   const { default: Swal } = await import('sweetalert2');
   const result = await Swal.fire({
     title: 'Leave without saving?',
-    text: 'Your changes to this product have not been saved.',
+    text: component.unsavedChangesMessage?.() ?? 'Your changes to this product have not been saved.',
     icon: 'warning',
     showCancelButton: true,
     confirmButtonText: 'Leave page',

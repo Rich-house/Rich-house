@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { TrackingService } from '../../../core/marketing/tracking.service';
+import { AdminTrackingService, TrackingIntegration } from '../../../core/services/admin-tracking';
+import { enabledCount } from '../tracking/tracking-health';
 import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { AdminCatalogService } from '../../../core/services/admin-catalog';
 import { describeApiError } from '../../../core/utils/http-error';
@@ -38,13 +39,30 @@ export class AdminOverviewComponent {
   errorMessage = '';
   readonly fallbackImage = productPlaceholderImage;
   readonly skeletonCards = Array.from({ length: 7 }, (_, index) => index);
-  readonly trackingStatus = inject(TrackingService).status();
+  private readonly adminTracking = inject(AdminTrackingService);
+  /** Saved tracking configuration (null while loading); the same data as the Ad tracking page. */
+  trackingItems: TrackingIntegration[] | null = null;
+  trackingUnavailable = false;
   /** Products in the published Google feed (read from the site itself). */
   feedItems: number | null = null;
 
   constructor() {
     this.loadSummary();
     this.loadFeedCount();
+    this.loadTracking();
+  }
+
+  private loadTracking(): void {
+    this.adminTracking.list().subscribe({
+      next: (items) => {
+        this.trackingItems = items;
+        this.cdr.markForCheck();
+      },
+      error: () => {
+        this.trackingUnavailable = true;
+        this.cdr.markForCheck();
+      },
+    });
   }
 
   private loadFeedCount(): void {
@@ -139,7 +157,15 @@ export class AdminOverviewComponent {
   }
 
   get liveIntegrations(): number {
-    return this.trackingStatus.filter((integration) => integration.configured && integration.enabled).length;
+    return enabledCount(this.trackingItems ?? []);
+  }
+
+  /** Text of the Ad tracking badge; always reflects what is saved, never a guess. */
+  get trackingLabel(): string {
+    if (this.trackingUnavailable) return 'Unavailable';
+    if (!this.trackingItems) return 'Checking…';
+    if (this.liveIntegrations > 0) return this.liveIntegrations + ' of ' + this.trackingItems.length + ' on';
+    return this.trackingItems.some((item) => item.isConfigured) ? 'Off' : 'Off · not configured';
   }
 
   trackByRecentId(_index: number, item: AdminRecentItem): number {

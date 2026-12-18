@@ -68,6 +68,9 @@ export class Dashboard {
   /** Title of the current section, shown in the compact header on phones and tablets. */
   readonly sectionTitle = computed(() => {
     const path = this.url().split(/[?#]/)[0];
+    if (/^\/dashboard\/tracking/.test(path)) {
+      return 'Ad tracking';
+    }
     return NAV_ITEMS.find((item) => item.matches.test(path))?.label ?? 'Dashboard';
   });
 
